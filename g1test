@@ -1,0 +1,2 @@
+#!/bin/sh
+cd "$(dirname "$0")" && exec "${G1_PYTHON:-${G1_SANDBOX:-../virtual-matrix-sandbox}/.venv/bin/python}" -B -W ignore::ResourceWarning tests/test_harness.py "$@"

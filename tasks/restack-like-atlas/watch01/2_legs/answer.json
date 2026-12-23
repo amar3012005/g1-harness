@@ -1,0 +1,69 @@
+{
+ "seen": [
+  {"time": 116.2, "what": "Stands facing the open side of the rack in a half crouch: knees bent, hips pushed back behind the feet, torso pitched far forward, hands at a low shelf. A clear strip of floor stays between front foot and rack.", "sure": "seen"},
+  {"time": 117.8, "what": "Feet are staggered in the picture, one nearer the rack than the other, both down on the floor while the hands work at the low shelf.", "sure": "seen"},
+  {"time": 119.2, "what": "From 118.2 to 119.2 hips and torso rise and the knees straighten partly while the hands move up to a higher shelf. The near foot keeps about the same place beside the rack.", "sure": "seen"},
+  {"time": 116.8, "what": "The near foot looks slightly closer to the rack than at 116.2, perhaps one small correcting step; the camera also moves, so this is uncertain.", "sure": "guess"},
+  {"time": 132.2, "what": "Side view: already bent over a part lying on the floor just in front of the toes. Both feet flat, close together in this view, toes towards the part.", "sure": "seen"},
+  {"time": 135.2, "what": "Reaches the floor mainly by folding at the hips: torso close to horizontal, hips behind the heels, knees only moderately bent. No deep squat, no knee on the floor.", "sure": "seen"},
+  {"time": 137.8, "what": "From 136.2 the part tilts up at the robot's end while its far end stays low. No foot changes place in any picture from 132.2 to 137.8. The clip ends before it stands up.", "sure": "seen"},
+  {"time": 396.3, "what": "Stands between two racks, close beside one, feet staggered, knees slightly bent, torso upright. From 396.3 to 401.0 the pose of the legs hardly changes: these pictures show standing, not walking past.", "sure": "seen"},
+  {"time": 401.7, "what": "One arm brings a black part out from behind the rack (visible from 399.0) and the torso has turned and shifted, while the visible legs stay staggered and bent.", "sure": "seen"},
+  {"time": 421.5, "what": "From above: after two pictures at an angle to the rack (419.5, 420.5) the body is square to it, with the long part held between chest and rack.", "sure": "seen"},
+  {"time": 423.5, "what": "From 421.5 to 423.5 the gap to the rack grows while the body still faces it: it moves backwards first, with the part in the hands.", "sure": "seen"},
+  {"time": 424.5, "what": "Only when clear of the rack has it turned left by very roughly 45 degrees; at 425.5 it is further left, past the rack corner, part still in front of the body.", "sure": "seen"},
+  {"time": 427.5, "what": "By 426.5 it has turned back and faces the gap between two racks, then goes through with the part held crosswise in front (427.5) and on past a second pair (429.5, 430.5). Heading stays nearly constant and body plus part fill much of the gap.", "sure": "seen"},
+  {"time": 425.5, "what": "It walks with several short steps through the turn instead of pivoting on one foot. The feet are hidden from above, so number and length of steps cannot be read.", "sure": "guess"}
+ ],
+ "do": [
+  "Stop square to the shelf, leave free floor between toes and rack, and have both feet down before the arms start.",
+  "Stand slightly staggered with soft knees while the arms work.",
+  "For low shelves bend knees and hips together and push the hips back; change height with the legs while the feet stay put.",
+  "For a floor part, stop with the part just in front of the toes and keep both feet flat until the part is held and the body is upright again.",
+  "After taking a part, step straight back until the part is clear of the rack, and only then turn.",
+  "Turn with small steps, line up with the gap before entering it, then walk straight through with a steady heading.",
+  "Plan the path for the width of body plus part, not for the body alone."
+ ],
+ "dont": [
+  "Do not turn next to the rack: the long part would sweep into the frame or shelves.",
+  "Do not stand with the toes against the rack: knees and pitched torso then have no room to bend.",
+  "Do not step while the hands are inside a shelf: the part moves with the body and can jam or be pulled out of the grip.",
+  "Do not bend only at the waist with hips above the toes: the weight moves over the toes and we tip forward.",
+  "Do not enter a gap while still turning: the ends of the part can hit the racks.",
+  "Do not lift and start walking in the same moment: the new load should settle first, otherwise the first step can stumble.",
+  "Do not copy the video's pace: playback speed is not confirmed, and rushing costs us balance."
+ ],
+ "body_differs": "The robot in the video looks clearly larger, with longer legs and arms, and folds its torso almost flat to reach the floor. Our G1 is 1.3 m tall with about 45 cm of arm reach, so it should stand closer than the video suggests in proportion, and bend the knees more and the torso less. Find the distance where the shelf is reachable but the knees stay clear of the rack. A long part is also wider and heavier relative to our body: use shorter steps, slower turns and wider clearance, and hold it close to the chest. Shelves or floor parts beyond a stable crouch should be refused at first, not reached by leaning further. All of these adjustments are our own reasoning, not shown in the video.",
+ "skill": {
+  "name": "stand_bend_back_out_and_carry",
+  "when": "A part must be taken from or put into a shelf, or carried from one rack to another.",
+  "start_state": "Upright and still, both feet on the floor, target shelf known, free floor behind and to the turning side.",
+  "steps": [
+   "Walk to a point in front of the target slot and turn square to the rack.",
+   "Take small correcting steps until distance and heading fit, then stop and settle in a slight stagger with soft knees.",
+   "Lower by bending knees and hips together, hips back, until the hands are at shelf height; keep the feet fixed.",
+   "Hold still while hands and arms work.",
+   "Rise with the feet fixed once the hands report that the part is held or released.",
+   "Step straight back until the part is clear of the rack.",
+   "Turn with short steps towards the next gap, line up, and walk straight through.",
+   "At the next rack stop square and repeat."
+  ],
+  "check": "Feet have not slipped or moved during the arm work; weight stays inside both soles; torso is still before the arms start; the part does not touch a rack while backing out or turning; final distance and heading to the shelf are inside the limits found by trials.",
+  "if_it_fails": [
+   "Wrong distance or angle: rise, step back, and approach again instead of leaning further.",
+   "Weight runs to the toes: stop the arms, push the hips back and rise; if that is not enough, take a step with the hands clear of the shelf.",
+   "Part touches the rack in the turn: stop, turn back square, step further back, then turn again.",
+   "Balance lost while carrying: take a quick catching step and stop; continue only when still.",
+   "Floor part out of reach: rise, take a small step closer and bend again; after two failures report it."
+  ]
+ },
+ "unsure": [
+  "How far from the rack must our G1 stand for each shelf height, and how low can it crouch stably with a part in its hands?",
+  "How many steps, and how long, does it take to back out and turn? The feet are hidden from above.",
+  "How far back must we step before our part clears the rack in a turn?",
+  "Which stagger and foot width are most stable for us, and do the feet point exactly at the shelf?",
+  "How does it stand up from the floor with the part? The clip ends before that.",
+  "How does it catch its balance after a push? None of the four moments shows a push or a stumble.",
+  "Are the walking pictures real-time or sped up, and what carrying speed is safe for us?"
+ ]
+}

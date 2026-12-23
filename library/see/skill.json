@@ -1,0 +1,37 @@
+{
+ "name": "see",
+ "owner": "eyes",
+ "about": "Find parts, frames and numbers in the camera pictures and say where they are.",
+ "protected": false,
+ "stable": "v001",
+ "versions": [
+  {
+   "id": "v001",
+   "parent": null,
+   "note": "as used in all set-down tests",
+   "by": "person",
+   "status": "stable",
+   "sha256": "a1dd2987091f48d0bc421f54d4f75287386c7cc15ef00dd259aef709c473fae8",
+   "needs": {},
+   "proof": [],
+   "saved": "2026-12-24 00:48:22"
+  }
+ ],
+ "log": [
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "created"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v001",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v001"
+  }
+ ]
+}

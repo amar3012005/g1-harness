@@ -1,0 +1,68 @@
+{
+ "seen": [
+  {"time": 100.3, "what": "Taking out: the torso is already leaned forward while one hand is at the shelf opening. The other arm is raised and bent, its hand open in front of the rack, not touching.", "sure": "seen"},
+  {"time": 101.7, "what": "Between 101.0 and 101.7 the part comes out toward the body, held at one end by the lower hand, roughly level. The other hand stays up near the rack front.", "sure": "seen"},
+  {"time": 103.0, "what": "Only once the part is outside the shelf does the second hand come down to its other end; at 102.3 it was still clear of the part.", "sure": "seen"},
+  {"time": 106.0, "what": "Seen through the rack (103.7 to 107.7): the head and chest sink lower from picture to picture behind the shelves; the hands are mostly hidden.", "sure": "seen"},
+  {"time": 161.7, "what": "Putting in: the part sticks out of an upright slot. The upper hand is on it with a bent arm; the lower hand is open just below the part's lower end.", "sure": "seen"},
+  {"time": 163.0, "what": "From 161.7 to 163.0 the upper arm stretches out nearly level until its hand is at the slot edge; at 163.7 it is still there. The other hand stays open, elbow bent, in front of the belly, outside the rack.", "sure": "seen"},
+  {"time": 432.7, "what": "From above: from 431.3 to 432.7 the long part swings from slanted to in line with the slot. One hand holds near the rack, the other near the rear end; the torso stands side-on to the rack.", "sure": "seen"},
+  {"time": 434.0, "what": "From 432.7 to 434.0 the part goes in along its own length. The rear hand moves toward the rack, while the front hand stays near the slot opening.", "sure": "seen"},
+  {"time": 434.7, "what": "Within one picture step (434.0 to 434.7) the torso has turned to face the rack; the front hand is off the part and open, the rear hand is at the slot.", "sure": "seen"},
+  {"time": 436.0, "what": "From 435.3 to 436.7 the former rear arm is stretched to the slot with its hand hidden at the rack; the other hand waits open outside. At 437.3 both hands are out, open, in front of the body.", "sure": "seen"},
+  {"time": 472.1, "what": "From 471.2 to 473.8 the torso is side-on, one arm at the rack and the other stretched away from it. The part runs from the slot past the head to the stretched arm's side; posture changes little.", "sure": "seen"},
+  {"time": 477.1, "what": "At 474.6 the torso faces the rack with a hand at the part's end. From 475.4 to 477.1 the arm is stretched to the slot and the torso leans further forward; at 477.9 the hand is out and the torso more upright.", "sure": "seen"},
+  {"time": 472.1, "what": "The stretched-out arm is not a balance arm: it probably holds the far end of the long part. The hand itself is not clearly visible.", "sure": "guess"},
+  {"time": 476.2, "what": "The arm sets the direction and the lean supplies the last bit of depth, as a final push to seat the part.", "sure": "guess"}
+ ],
+ "do": [
+  "Before inserting, line the part up with the slot outside the rack, front hand near the opening and rear hand near the far end.",
+  "Stand side-on for the first part of the insertion so the rear arm has room, and move the rear hand along the slot's straight line.",
+  "When the rear hand nears the rack, open the front hand, take it clear, and turn the waist to face the rack for the last push.",
+  "Finish the depth with a small forward lean while the pushing hand stays on the slot line; correct the arm for the torso's motion all the time.",
+  "Slow down before contact and stop briefly at the end before letting go (our own rule: the video does not show a clear slow-down).",
+  "Keep the free hand open, elbow bent, in front of the body and outside the rack.",
+  "When taking out, lean first, pull the part straight out with one hand, and bring the second hand to it only when it is clear of the shelf."
+ ],
+ "dont": [
+  "Do not start inserting while the part is slanted to the slot; its tip or side can catch on the divider.",
+  "Do not turn the waist while both hands still hold a part that is in the slot; the part would be levered sideways and jam or slip.",
+  "Do not leave the front hand between part and rack during the last push; it can be pinched or block the part.",
+  "Do not lean without correcting the arm; the hand would drop and move forward together with the shoulder and miss the slot.",
+  "Do not lock the elbow straight to gain reach; near full stretch small errors cause joint jumps and shaking. Step closer instead.",
+  "Do not pull the hand back sideways or while still gripping; it can drag the part out again.",
+  "Do not copy the video's times as speed targets; cuts and possible timelapse make the true speed unknown."
+ ],
+ "body_differs": "The robot in the video looks larger and longer-armed than our G1 (1.3 m, about 45 cm reach), and its torso turns from side-on to facing the rack within one picture step. Our G1 should stand closer, use shelves around its chest and belly height, and split the insertion into short pushes with a new grip further back, instead of one long stroke. Use a modest waist turn plus small steps for the change of facing, and only a small lean, with the feet still and the balance checked. If a part is too long to hold at both ends, hold it nearer the middle and rest its tip on the shelf before moving the rear hand. With three fingers, push the end with a closed hand or the finger backs if the grip does not fit into the slot.",
+ "skill": {
+  "name": "line_up_slide_turn_push",
+  "when": "A long part is held in both hands and must go into a narrow slot or shelf within reach.",
+  "start_state": "Standing still close to the rack, torso side-on, front hand near the part's tip, rear hand near its far end, tip just outside the opening, elbows bent.",
+  "steps": [
+   "Swing the part until its long axis matches the slot, still outside; hold until the hands are quiet.",
+   "Move the tip slowly into the opening; the front hand guides and the rear hand follows the same line.",
+   "Slide the part in with the rear hand; let the front hand stay at the opening as a guide.",
+   "When the part rests on the shelf and the rear hand is near the rack, open the front hand and move it back to the belly.",
+   "Turn the waist (and step if needed) to face the rack, keeping the pushing hand in place on the part.",
+   "Push the end straight in, first with the arm, then with a small lean; slow down and stop at contact or at the planned depth.",
+   "Open the hand, draw it straight back out, then bring the torso upright with both hands in front of the body."
+  ],
+  "check": "The part's end is at the planned depth and does not move when the hand withdraws; hand error stayed small with no overshoot, and the torso is upright and still afterwards.",
+  "if_it_fails": [
+   "Tip catches: stop, pull back until the tip is free, line up again and retry slowly.",
+   "Part stops halfway: do not push harder; ease back a little, correct the angle, then push again.",
+   "Arm nearly straight before the depth is reached: hold still, let the part rest, step closer and push again.",
+   "Hand shakes or swings past: stop the torso first, let the arm settle, continue at lower speed.",
+   "Part follows the hand out: open wider, push it back in and withdraw straight."
+  ]
+ },
+ "unsure": [
+  "How fast is the hand far away and close by, and does it slow before contact? Pictures 0.7 to 0.8 s apart and unknown playback speed do not show it.",
+  "Do waist turn and arm push overlap, or does one wait for the other? The turn falls between two pictures.",
+  "Does the rear hand keep its grip through the turn, or let go and take hold again?",
+  "Is the last reach a push on the part's end, a check, or a release? The hand is hidden at the rack.",
+  "How far may our G1 lean and turn with a part in hand before balance or hand accuracy suffers?",
+  "How exact must the angle to the slot be before the part catches?",
+  "Does the front hand carry weight during the slide or only guide?"
+ ]
+}

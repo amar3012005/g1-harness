@@ -1,0 +1,68 @@
+{
+ "set down": {
+  "runs": 45,
+  "seen": {
+   "one finger empty|": {
+    "share": 0.689,
+    "big": 0
+   },
+   "jumped away|reaching": {
+    "share": 0.511,
+    "big": 0.0628
+   },
+   "stopped short|reaching": {
+    "share": 0.844,
+    "big": 0.1352
+   },
+   "swung past|reaching": {
+    "share": 0.289,
+    "big": 0.0632
+   },
+   "hand leaning|": {
+    "share": 0.133,
+    "big": 43.8
+   },
+   "stopped short|moving carefully": {
+    "share": 0.844,
+    "big": 0.0537
+   },
+   "swung past|moving carefully": {
+    "share": 0.178,
+    "big": 0.057
+   },
+   "jumped away|moving carefully": {
+    "share": 0.089,
+    "big": 0.047
+   }
+  }
+ },
+ "pick up": {
+  "runs": 20,
+  "seen": {
+   "stopped short|reaching": {
+    "share": 1.0,
+    "big": 0.2244
+   },
+   "jumped away|moving carefully": {
+    "share": 0.2,
+    "big": 0.044
+   },
+   "stopped short|moving carefully": {
+    "share": 0.2,
+    "big": 0.0737
+   },
+   "jumped away|reaching": {
+    "share": 0.2,
+    "big": 0.0623
+   },
+   "swung past|reaching": {
+    "share": 0.25,
+    "big": 0.0606
+   },
+   "swung past|moving carefully": {
+    "share": 0.1,
+    "big": 0.0506
+   }
+  }
+ }
+}

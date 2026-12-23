@@ -1,0 +1,72 @@
+"""./g1 skills                                   all skills, who owns them, which version is stable
+./g1 history SKILL                          every version with its test results
+./g1 rollback SKILL [--to vNNN] [--together] [--why TEXT]
+./g1 test "set down"|"pick up" [--rooms N] [--use SKILL=vNNN ...]     run versions on the robot in the simulator
+./g1 watch TASK VIDEO [--about TEXT]        learn a task from a video
+./g1 rewatch TASK [--round RUNFOLDER]       watch again, with the failures from practice
+./g1 use TASK N                             go back to an earlier watching
+./g1 go TASK|RUNFOLDER                      next step: takes the answers that are there, says what is still open
+./g1 improve "set down"|"pick up" [--rooms N]    one round: test, hand out the failures
+   add --agents claude to watch, rewatch, go or improve to let command line agents fill the open jobs"""
+import os, sys, json, glob, argparse
+from . import ROOT, runner
+from .library import Library
+
+
+def _open(state, todo): print("%s: %s" % (state, "finished" if not todo else "%d open job(s)" % len(todo))); [print("  " + os.path.join(os.path.relpath(f, ROOT), "BRIEF.md")) for f in todo]
+
+
+def _watch(W, agents):
+    from . import watch
+    while True:
+        state, todo = watch.step(W)
+        if state == "done" or agents == "desk": return _open("watching, step '%s'" % state, todo)
+        left = runner.run(todo, agents)
+        if left: return _open("the agents left something open, step '%s'" % state, left)
+
+
+def _round(d, agents):
+    from . import coordinator as C
+    J = [j["folder"] for j in json.load(open(os.path.join(d, "round.json")))["jobs"].values()]; left = runner.run(J, agents)
+    if left: return _open("round " + os.path.relpath(d, ROOT), left)
+    for r in C.finish(d): print("%s, %s %s: %s%s" % (r["owner"], r["skill"], r["version"] or "", "ACCEPTED" if r["accepted"] else "not accepted", " (%d of %d, was %d) %s" % (r["right"], r["of"], r["was"], "; ".join(r["why"])) if r["version"] else ": " + r["why"][0]))
+
+
+def main(a=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest="c", required=True); s.add_parser("help"); s.add_parser("skills"); q = s.add_parser("history"); q.add_argument("skill")
+    q = s.add_parser("rollback"); q.add_argument("skill"); q.add_argument("--to"); q.add_argument("--why", default=""); q.add_argument("--together", action="store_true")
+    q = s.add_parser("test"); q.add_argument("step"); q.add_argument("--rooms", type=int); q.add_argument("--use", action="append", default=[]); q.add_argument("--all", action="store_true", help="show the report of every failure")
+    q = s.add_parser("watch"); q.add_argument("task"); q.add_argument("video"); q.add_argument("--about", default="")
+    q = s.add_parser("rewatch"); q.add_argument("task"); q.add_argument("--round")
+    q = s.add_parser("use"); q.add_argument("task"); q.add_argument("number", type=int); q = s.add_parser("go"); q.add_argument("what"); q = s.add_parser("improve"); q.add_argument("step"); q.add_argument("--rooms", type=int)
+    for n in ("watch", "rewatch", "go", "improve"): s.choices[n].add_argument("--agents", choices=("desk", "claude"), default="desk")
+    a = p.parse_args(a); L = Library()
+    if a.c == "help": print(__doc__)
+    elif a.c == "skills":
+        for n in L.names(): b = L.book(n); print("%-11s %-5s %s of %d%s  %s" % (n, b["owner"], b["stable"], len(b["versions"]), "  protected" if b["protected"] else "", b["about"]))
+    elif a.c == "history":
+        for e in L.book(a.skill)["versions"]:
+            print("%s  %-11s %s  %s%s" % (e["id"], e["status"], e["saved"][:10], e["note"], "  needs " + ", ".join("%s %s" % x for x in e["needs"].items()) if e["needs"] else ""))
+            for t in e["proof"]: print("      %s against %s: %s" % ("passed" if t.get("passed") else "not passed", t.get("against"), t.get("note")))
+    elif a.c == "rollback": print("%s is back at %s" % (a.skill, L.rollback(a.skill, a.to, a.why, a.together)))
+    elif a.c == "test":
+        from . import bench, coordinator as C; from .report import Report
+        R = bench.run(L, a.step, [dict(u.split("=") for u in a.use)], bench.rooms(a.step, a.rooms))[0]; print("%d of %d right.  %s" % (sum(r["right"] for r in R), len(R), "  ".join("%s %d/%d" % (c, sum(v), len(v)) for c, v in C.by_case(R).items())))
+        for r in [r for r in R if not r["right"]][:None if a.all else 3]: print("\n%s, room %d\n%s" % (r["part"], r["room"], Report(**r["report"]).text()))
+    elif a.c == "watch": from . import watch; _watch(watch.start(a.task, a.video, a.about), a.agents)
+    elif a.c == "rewatch":
+        from . import watch; from .report import Report
+        W = sorted(glob.glob(os.path.join(watch.TASKS, a.task, "watch[0-9]*"))); w = json.load(open(os.path.join(W[-1], "watch.json"))); f = None
+        if a.round: f = "\n\n".join(Report(**r["report"]).text() for r in json.load(open(os.path.join(a.round, "stable.json"))) if not r["right"])[:9000]
+        _watch(watch.start(a.task, os.path.join(ROOT, w["video"]), w["about"], failures=f), a.agents)
+    elif a.c == "use": from . import watch; watch.use(a.task, a.number); print("%s now follows watching %d" % (a.task, a.number))
+    elif a.c == "go":
+        from . import watch
+        if os.path.exists(os.path.join(a.what, "round.json")): _round(os.path.abspath(a.what), a.agents)
+        else: _watch(sorted(glob.glob(os.path.join(watch.TASKS, a.what, "watch[0-9]*")))[-1], a.agents)
+    elif a.c == "improve": from . import coordinator as C; _round(C.begin(a.step, L, take=a.rooms), a.agents)
+
+
+if __name__ == "__main__":
+    try: main()
+    except (KeyError, ValueError, PermissionError, RuntimeError, FileNotFoundError) as x: sys.exit("not done: %s" % (x.args[0] if x.args else x))

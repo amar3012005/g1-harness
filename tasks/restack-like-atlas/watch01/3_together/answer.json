@@ -1,0 +1,146 @@
+{
+ "task": "Goal: five car parts stand in the left rack; each has a number and must stand upright in the frame with that number on the right rack (places 1 to 3 on the lower shelf, 4 to 6 on the upper one). The video shows a bigger robot doing the same kind of job with long parts and two hands. What we take from it is the order of things, not its two-handed grips.\n\nStart: standing between the racks, hands empty, both racks not yet looked at.\n\n1. **Look first** (eyes, `see`). Turn until the whole rack is in the picture; note every part, every number and which places are free. Check: five parts and five numbers have a place. Done when each part has a target.\n2. **Stop square, one arm's length away** (legs, `walk`). Feet down, body still, floor free between toes and rack. Check: heading and distance measured, body lean steady. Done when two measurements in a row agree.\n3. **Pick up** (hand, `pick-up`). Fingers open until the hand is really there; close; feel all fingers. Check: thumb and both fingers carry load, and the load stays while lifting. Done when the part is at the chest.\n4. **Back straight away, then turn** (legs, `walk`). First step back facing the rack, turn only when the part is clear of it. Check: load unchanged, distance to the rack grown. Seen at 421 to 426 s.\n5. **Carry low** (hand and eyes). Part below the camera's line of sight, face ahead and slightly down. Check: load steady; the racks stay in the picture. Seen at 143 to 150 s.\n6. **Stop, look, measure the part in the hand again** (eyes, `see`). It may have moved during the walk. Check: place of the part's foot and of the frame both seen in the same picture.\n7. **Line up outside, then move in on one straight line** (arm, `arm-motion`). Check: hand error under 1 cm and quiet before it goes down.\n8. **Set down** (hand, `set-down`). Down upright, feel the shelf, open, go straight back out, never sideways. Check: touch felt before opening; fingers read zero before leaving.\n9. **Look again before turning away** (eyes, `see`). Check: the part stands in its frame in a new picture, the hand is empty, nothing lies on the floor. Then the next part.\n\nException: a part is on the floor. Report it and go on with the others; picking up from the floor comes later.",
+ "do": [
+  "Step straight back until the part is clear of the rack, and only then turn (legs, seen)",
+  "Keep the feet planted while the hand works in the rack; change height with knees and hips, hips pushed back (legs, seen)",
+  "Line the part up outside the frame, then move in along one straight line (arm, seen)",
+  "Hold the part below the camera's view while walking and look ahead and slightly down (eyes, seen)",
+  "Keep hand, part and target in one picture before reaching (eyes, seen)",
+  "After opening, draw the hand straight back out before moving it anywhere else (hand and arm, guess: the release itself is never visible)",
+  "Look again at the finished place before turning away (eyes, guess: the pictures cut before that is clear)",
+  "Measure how the part sits in the hand again after every walk (eyes, guess)",
+  "Keep the free hand open and bent in front of the body, outside the rack (arm, seen)"
+ ],
+ "dont": [
+  "Do not turn next to the rack: the part or the arm sweeps into the frame (legs, guess; the video always backs off first)",
+  "Do not step while the hand is inside a shelf (legs, seen: the feet stay)",
+  "Do not start going in while the part is still crooked to its place (arm, seen: it is straightened outside first)",
+  "Do not stretch the arm until the elbow is straight; step closer instead (arm, guess, and our own experience on the lower rack)",
+  "Do not turn away while the fingers open (eyes, guess)",
+  "Do not lift the part in front of the camera (eyes, seen at 209.8 s that it covers the face)",
+  "Do not copy the two-handed grips or the pace: our parts are short, and the playback speed of the video is unknown (hand, arm and legs)"
+ ],
+ "behaviour": "- One phase at a time: feet, then arm, then fingers. The video never shows a step while a hand is inside a rack (seen).\n- Quiet before contact. Wait until the hand is still; do not go on because time has passed.\n- Every phase ends with a check that can say no. If it says no, go back one phase, not on to the next.\n- Distances wrong: rise, step back, come again. Do not lean further.\n- After two failed tries with the same part, put it back or leave it, note why, take the next one, and return to it at the end.\n- Walking and balance run by themselves; no other part of the team changes them.\n- What the video cannot teach: how a slip is noticed, how a bad grip is repaired, how the fingers let go. For these our own trials count more than the video.",
+ "skills": [
+  {
+   "name": "back out then turn",
+   "owner": "legs",
+   "new": "yes",
+   "when": "A part has just been taken from a rack, or a hand has just left one.",
+   "start_state": "Square to the rack, feet still, part at the chest or hand empty and clear.",
+   "steps": [
+    "Step straight back, still facing the rack, until the part is clear of it",
+    "Turn on the spot with small steps",
+    "Line up with the next rack, then walk straight"
+   ],
+   "check": "Finger load is the same as before; the measured distance to the rack is larger than the part is long before the turn starts.",
+   "if_it_fails": [
+    "Load drops: stop, look at the hand",
+    "Distance does not grow: stop, look for contact, do not turn"
+   ]
+  },
+  {
+   "name": "look place look again",
+   "owner": "eyes",
+   "new": "no",
+   "when": "Before and after every pick-up and set-down.",
+   "start_state": "Standing still about one step from the rack.",
+   "steps": [
+    "Whole target in the picture",
+    "Store the place of the frame",
+    "Measure the part's foot under the hand",
+    "After the hand is out: a new picture, compare"
+   ],
+   "check": "Two pictures in a row agree.",
+   "if_it_fails": [
+    "Hidden: lower the part or step back and look again",
+    "Part neither in the place nor in the hand: look at the floor and report"
+   ]
+  },
+  {
+   "name": "line up then go in",
+   "owner": "arm",
+   "new": "no",
+   "when": "The part is above or in front of its place.",
+   "start_state": "Standing still, hand outside the frame.",
+   "steps": [
+    "Bring the hand over the place with a margin",
+    "Wait until it is quiet",
+    "One straight small move in"
+   ],
+   "check": "Hand error under 1 cm before going down and no swing past the goal.",
+   "if_it_fails": [
+    "Error stays above 2 cm: step closer, do not stretch",
+    "Hand swings: wait, then use the small steady move"
+   ]
+  },
+  {
+   "name": "pick up",
+   "owner": "hand",
+   "new": "no",
+   "when": "A part stands on the left rack.",
+   "start_state": "Hand open beside the part.",
+   "steps": [
+    "Close only when the hand is there",
+    "Feel thumb and both fingers",
+    "Lift, feel again, bring it to the chest"
+   ],
+   "check": "All fingers carry load and the thumb is bent around the part.",
+   "if_it_fails": [
+    "One finger empty: open, go a little deeper, close again",
+    "Load falls while lifting: put it back at once"
+   ]
+  },
+  {
+   "name": "set down",
+   "owner": "hand",
+   "new": "no",
+   "when": "The part hangs quietly over its frame.",
+   "start_state": "Hand upright, part measured.",
+   "steps": [
+    "Down until the shelf is felt",
+    "Upright once more",
+    "Open slowly, wait until every finger reads zero",
+    "Straight back out"
+   ],
+   "check": "Part stands in the frame in a new picture.",
+   "if_it_fails": [
+    "No touch felt: do not open; up, look, again",
+    "Crooked and still in the hand: up and once more"
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "what": "take a filter and step straight back before turning",
+   "owner": "legs",
+   "right_when": "the finger load does not change by more than a tenth"
+  },
+  {
+   "what": "small moves over the frame until the hand is quiet",
+   "owner": "arm",
+   "right_when": "error under 1 cm in 9 of 10 tries"
+  },
+  {
+   "what": "set down and look again in all five parts",
+   "owner": "hand",
+   "right_when": "the judge and the robot's own look agree"
+  },
+  {
+   "what": "one part from rack to rack",
+   "owner": "hand",
+   "right_when": "right in 9 of 10 unseen rooms"
+  },
+  {
+   "what": "all five parts",
+   "owner": "hand",
+   "right_when": "five of five in half of the unseen rooms, then more"
+  }
+ ],
+ "open": [
+  "Does backing out before turning reduce lost parts for us? Our old way turns earlier; compare in the same rooms",
+  "How far must we stand off for each shelf",
+  "Does the part move in the hand during the walk, and how much",
+  "How fast may we carry"
+ ]
+}

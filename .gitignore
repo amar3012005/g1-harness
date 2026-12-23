@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+runs/
+# frames of videos stay on this computer: they belong to whoever made the video
+tasks/**/sheets/
+tasks/**/frames/
+*.mp4
+*.pkl
+.env*

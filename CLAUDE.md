@@ -1,0 +1,1 @@
+Read README.md, then owners/RULES.md. Never edit library/*/versions, memory/usual.json, g1harness/ or owners/ while a round is open. Changes to a skill go through `./g1 improve` and `./g1 go`, not by hand.

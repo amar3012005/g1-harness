@@ -1,0 +1,115 @@
+{
+ "name": "arm-motion",
+ "owner": "arm",
+ "about": "Bring the hand to a place: reach, small steady moves, press, open and close without moving.",
+ "protected": false,
+ "stable": "v003",
+ "versions": [
+  {
+   "id": "v001",
+   "parent": null,
+   "note": "steady small moves, press goes straight down",
+   "by": "person",
+   "status": "earlier",
+   "sha256": "695326123c408d668185e07cb8a076fd3fb8488f0acf4dcbf1081f288e4d4a2c",
+   "needs": {},
+   "proof": [],
+   "saved": "2026-12-24 00:48:22"
+  },
+  {
+   "id": "v002",
+   "parent": "v001",
+   "note": "level carrying, no more pushing after a touch",
+   "by": "person",
+   "status": "earlier",
+   "sha256": "5f8d71fa3e2acf2d1d2ac4e4254068a9071b226690f360244cb02d94878d158e",
+   "needs": {},
+   "proof": [
+    {
+     "kind": "gate",
+     "passed": true,
+     "against": "v001",
+     "source": "run in the sandbox on 2026-12-23/24, before this harness existed",
+     "note": "taken over with set-down v003; old and new set-down were both tested on it",
+     "sha256": "5f8d71fa3e2acf2d1d2ac4e4254068a9071b226690f360244cb02d94878d158e",
+     "time": "2026-12-24 00:48:22"
+    }
+   ],
+   "saved": "2026-12-24 00:48:22"
+  },
+  {
+   "id": "v003",
+   "parent": "v002",
+   "note": "small moves no longer swing past the goal (waits for the arm, which follows 0.25 s late); new: squeeze",
+   "by": "person",
+   "status": "stable",
+   "sha256": "57021b20b3c023f368d01f3295a17ba5b348d12cfb32ff2fad0c65e6d1fc27c7",
+   "needs": {},
+   "proof": [
+    {
+     "kind": "gate",
+     "passed": true,
+     "against": "v002",
+     "source": "run in the sandbox on 2026-12-23/24, before this harness existed",
+     "note": "16 rooms, all five parts: 15 right with the same single failure as before",
+     "right": 15,
+     "of": 16,
+     "sha256": "57021b20b3c023f368d01f3295a17ba5b348d12cfb32ff2fad0c65e6d1fc27c7",
+     "time": "2026-12-24 00:48:22"
+    }
+   ],
+   "saved": "2026-12-24 00:48:22"
+  }
+ ],
+ "log": [
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "created"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v001",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v001"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v002",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "tested",
+   "version": "v002",
+   "passed": true
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v002"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v003",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "tested",
+   "version": "v003",
+   "passed": true
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v003"
+  }
+ ]
+}

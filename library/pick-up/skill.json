@@ -1,0 +1,123 @@
+{
+ "name": "pick-up",
+ "owner": "hand",
+ "about": "Take a part out of the left rack and bring it to the chest.",
+ "protected": false,
+ "stable": "v003",
+ "versions": [
+  {
+   "id": "v001",
+   "parent": null,
+   "note": "first version of the coding agent",
+   "by": "person",
+   "status": "earlier",
+   "sha256": "ab398addc9e7cb4c856a963319a8efa237d80bd1c616840f44e95ee851706abd",
+   "needs": {
+    "see": "v001"
+   },
+   "proof": [],
+   "saved": "2026-12-24 00:48:22"
+  },
+  {
+   "id": "v002",
+   "parent": "v001",
+   "note": "several holds per part, picks the one that worked best before",
+   "by": "person",
+   "status": "earlier",
+   "sha256": "87f07b66fa171e27b205e6efae949681d9f9b7ccc9b0e3f0fbc772984d943515",
+   "needs": {
+    "see": "v001"
+   },
+   "proof": [
+    {
+     "kind": "gate",
+     "passed": true,
+     "against": "v001",
+     "source": "run in the sandbox on 2026-12-23/24, before this harness existed",
+     "note": "installed after the grip repair; its numbers are not in this repository",
+     "sha256": "87f07b66fa171e27b205e6efae949681d9f9b7ccc9b0e3f0fbc772984d943515",
+     "time": "2026-12-24 00:48:22"
+    }
+   ],
+   "saved": "2026-12-24 00:48:22"
+  },
+  {
+   "id": "v003",
+   "parent": "v002",
+   "note": "filter: steady approach, closes only when the hand is there, feels whether all fingers carry",
+   "by": "person",
+   "status": "stable",
+   "sha256": "56edf24406a19a87381e91e434c3002f5303feee5ab1679ac96adbebe92a6792",
+   "needs": {
+    "see": "v001",
+    "arm-motion": "v003"
+   },
+   "proof": [
+    {
+     "kind": "gate",
+     "passed": true,
+     "against": "v002",
+     "source": "run in the sandbox on 2026-12-23/24, before this harness existed",
+     "note": "30 unused rooms, filter: picked up 30, was 27; standing right at the end 24, was 21 (p = .55, not proven)",
+     "right": 30,
+     "of": 30,
+     "was": 27,
+     "sha256": "56edf24406a19a87381e91e434c3002f5303feee5ab1679ac96adbebe92a6792",
+     "time": "2026-12-24 00:48:22"
+    }
+   ],
+   "saved": "2026-12-24 00:48:22"
+  }
+ ],
+ "log": [
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "created"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v001",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v001"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v002",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "tested",
+   "version": "v002",
+   "passed": true
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v002"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v003",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "tested",
+   "version": "v003",
+   "passed": true
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v003"
+  }
+ ]
+}

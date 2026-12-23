@@ -1,0 +1,129 @@
+{
+ "name": "set-down",
+ "owner": "hand",
+ "about": "Put the part upright into its frame on the lower or upper shelf, let go, leave without touching it.",
+ "protected": false,
+ "stable": "v003",
+ "versions": [
+  {
+   "id": "v001",
+   "parent": null,
+   "note": "first version of the coding agent",
+   "by": "person",
+   "status": "earlier",
+   "sha256": "2f3f4cf28eb0f811be5c3f008e2b54dd838dd77907070e44db78642d76771801",
+   "needs": {
+    "see": "v001",
+    "pick-up": "v001"
+   },
+   "proof": [],
+   "saved": "2026-12-24 00:48:22"
+  },
+  {
+   "id": "v002",
+   "parent": "v001",
+   "note": "looks once more at the touch, leans the hand against a crooked part",
+   "by": "person",
+   "status": "earlier",
+   "sha256": "75a332b900573952b9aae3b131c1e137cb08f9c935d3b340d093c146acac9f81",
+   "needs": {
+    "see": "v001",
+    "pick-up": "v001"
+   },
+   "proof": [
+    {
+     "kind": "gate",
+     "passed": true,
+     "against": "v001",
+     "source": "run in the sandbox on 2026-12-23/24, before this harness existed",
+     "note": "practice rooms: 37 of 40, was 32",
+     "right": 37,
+     "of": 40,
+     "was": 32,
+     "sha256": "75a332b900573952b9aae3b131c1e137cb08f9c935d3b340d093c146acac9f81",
+     "time": "2026-12-24 00:48:22"
+    }
+   ],
+   "saved": "2026-12-24 00:48:22"
+  },
+  {
+   "id": "v003",
+   "parent": "v002",
+   "note": "one procedure per shelf: feels the shelf before it opens, steps up again when it stands too far back",
+   "by": "person",
+   "status": "stable",
+   "sha256": "1cd0f1eb466765cb6eaac72c4d4658928ad5157a9d1380ec02d8c75f64580cbf",
+   "needs": {
+    "see": "v001",
+    "pick-up": "v002",
+    "arm-motion": "v002"
+   },
+   "proof": [
+    {
+     "kind": "gate",
+     "passed": true,
+     "against": "v002",
+     "source": "run in the sandbox on 2026-12-23/24, before this harness existed",
+     "note": "gate rooms: upper 21, was 13; lower 22, was 19 (of 25 each). 60 unused rooms: 52, was 48 (p = .42)",
+     "right": 52,
+     "of": 60,
+     "was": 48,
+     "sha256": "1cd0f1eb466765cb6eaac72c4d4658928ad5157a9d1380ec02d8c75f64580cbf",
+     "time": "2026-12-24 00:48:22"
+    }
+   ],
+   "saved": "2026-12-24 00:48:22"
+  }
+ ],
+ "log": [
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "created"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v001",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v001"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v002",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "tested",
+   "version": "v002",
+   "passed": true
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v002"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "saved",
+   "version": "v003",
+   "by": "person"
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "tested",
+   "version": "v003",
+   "passed": true
+  },
+  {
+   "time": "2026-12-24 00:48:22",
+   "what": "promoted",
+   "version": "v003"
+  }
+ ]
+}

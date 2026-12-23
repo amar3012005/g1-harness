@@ -1,0 +1,67 @@
+{
+ "seen": [
+  {"time": 126.3, "what": "A left/right pair of round wide-angle pictures, seen from above the robot's own arms, shows both hands, the part between them, the floor and several racks in one view.", "sure": "seen"},
+  {"time": 127.7, "what": "The view has tilted down: the racks move to the top edge and the robot's own legs come into view, with the part still between the hands. By 129.0 s the view is almost only floor, part, hands and legs.", "sure": "seen"},
+  {"time": 128.3, "what": "This view looks computer-made (smooth surfaces, a 'text_tag' label), so it is probably a simulated camera and not a real recording.", "sure": "guess"},
+  {"time": 131.0, "what": "Bent forward in front of a rack with tall upright slots, the face points down towards its hands and the lower part of the slots; one hand is stretched out with no part visible in it.", "sure": "seen"},
+  {"time": 138.6, "what": "Standing at the open wooden shelf, the face points at the shelf while the part's far end is over it. At 141.1 s the part rests tilted on the middle shelf, the hands are clear of it and the face still points that way.", "sure": "seen"},
+  {"time": 143.6, "what": "While carrying (143.6 to 149.9 s) the face points ahead and slightly down, the same way as the part, not straight down at the hands. The part is held out in front at about chest height, below the face.", "sure": "seen"},
+  {"time": 146.1, "what": "Racks carry printed names (such as 'NE1a - CTR PLR LWR LH 05') and blue corner posts; square black-and-white markers hang on the wall.", "sure": "seen"},
+  {"time": 146.1, "what": "The robot may use the wall markers or rack names to know where it is; nothing in the pictures shows that it does.", "sure": "guess"},
+  {"time": 205.2, "what": "The first picture already shows the robot bent low beside the rack with its face down towards the part and a hand at it; the part is dark, long, with one wide forked end, and lies on a light floor.", "sure": "seen"},
+  {"time": 206.8, "what": "As it rises, the face comes up with the body. From 207.8 to 208.8 s it stands with the part slanted across its body and the face forward and slightly down.", "sure": "seen"},
+  {"time": 209.2, "what": "The part's pose changes strongly in about a second: level at 209.2 s, upright and partly in front of the face at 209.8 s, slanted again at 210.2 s. The face stays forward.", "sure": "seen"},
+  {"time": 210.8, "what": "Close-up after a cut: a hand touches a part lying on the floor beside the rack base, and a second part lies just behind it.", "sure": "seen"},
+  {"time": 271.3, "what": "Camera pair next to a simulated robot between two grey boxes, one of them with shelves. The camera pictures show the shelf fronts, both hands and the part; the simulated robot stands at the shelved box.", "sure": "seen"},
+  {"time": 272.7, "what": "From 272.0 to 275.3 s the dark part covers a growing piece of the picture and hides some shelves, while the left hand moves along it and the other shelf edges stay visible.", "sure": "seen"}
+ ],
+ "do": [
+  "Before reaching, turn head and waist until the target slot, the part and both hands are in one picture.",
+  "Look down at a part on the floor, and find its wide forked end and its narrow end before choosing the grip.",
+  "While walking, look ahead and slightly down so that the path, the target rack and the top of the part stay in view.",
+  "Hold the part below the camera's line of sight, and measure again how it sits in the hands after every turn or change of grip.",
+  "Find the slot from the light shelf edges and the rack frame, because dark parts in dark slots stand out poorly.",
+  "Keep looking at the shelf until the hands are clear, then compare a new picture with the one before: the part lies there and the hands are empty.",
+  "After a pick from the floor, look at the floor again for a second part."
+ ],
+ "dont": [
+  "Do not stare at the hands while walking; otherwise the racks leave the picture, as in the downward view at 129.0 s.",
+  "Do not lift the part in front of the camera; otherwise it hides the slot, as it partly covers the face at 209.8 s.",
+  "Do not turn away as the fingers open; otherwise a part that slides or hangs on a finger goes unnoticed.",
+  "Do not trust the part position from before the grip; it can shift in the hand and the end then hits the shelf edge.",
+  "Do not count shelves from a picture where the part covers some of them; otherwise the part goes into the wrong slot.",
+  "Do not search for the part by darkness alone; shadows and other black parts would be mistaken for it.",
+  "Do not treat the video's camera pictures as proof of what the robot decides from; they show the view, not the reasoning."
+ ],
+ "body_differs": "The video robot has a head that visibly changes direction and a wide left/right camera view that holds hands, part and rack together. A standard G1 has no neck joint, so our looking must come from waist, knees and stepping back, and our picture may be narrower. At 1.3 m tall we see upper shelves from below and a carried part hides more of the view: carry it lower, stop about one step before the rack for a clear look, then move in. With about 45 cm of reach the camera is close to the slot at set-down, so remember the slot position from that clear look and add a wrist camera if we have one.",
+ "skill": {
+  "name": "look_place_look_again",
+  "when": "Before and after every pick, set-down or floor pick-up.",
+  "start_state": "Standing still about one step from the rack or part, hands in view, target rack known.",
+  "steps": [
+   "Turn body and waist until the whole target area is in the picture.",
+   "Find the rack frame and shelf edges, choose the slot, and store its position and whether it is empty.",
+   "Find the part: its two ends, which way it points and which side is up.",
+   "Move in and keep part end and slot opening in view together; correct the position until the end lines up.",
+   "During the carry, look ahead and slightly down, and check now and then that the part has not shifted.",
+   "At the slot, measure the part in the hands again, then guide it in.",
+   "Keep looking while the hands open and pull back, then take a new picture and compare."
+  ],
+  "check": "After a pick: the part moves with the hands and its old place is empty. After a set-down: the part stays in the chosen slot in two pictures in a row, the hands are empty and clear, and nothing new lies on the floor.",
+  "if_it_fails": [
+   "Slot or part hidden: lower the part or step back, then look again before moving on.",
+   "Part not in the slot and not in the hands: look at the floor in front of the rack first, then beside it.",
+   "Part crooked in the slot: keep or take the grip again, pull back a little, line up again.",
+   "Two looks disagree: stand still and take a third; do not reach on a doubtful position."
+  ]
+ },
+ "unsure": [
+  "Does the robot look back at the slot after letting go? The pictures end or cut before that is clear.",
+  "How does it notice a part on the floor? At 205.2 s it is already bent over it.",
+  "How does it choose the slot, and does it read rack names or wall markers?",
+  "Does it look again after a mistake? No failed try and second look is visible in these pictures.",
+  "Where do the eyes point inside the head? Only the direction of the face can be seen.",
+  "How far from the rack can our G1 camera still see slot, part and both hands together?",
+  "Can our camera tell a black part from a dark slot in our light?"
+ ]
+}

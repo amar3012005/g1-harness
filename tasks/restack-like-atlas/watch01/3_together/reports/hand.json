@@ -1,0 +1,70 @@
+{
+ "seen": [
+  {"time": 109.2, "what": "One hand is closed around the near end of a black part at the rack edge; the other hand is empty, its fingers straight, waiting next to it.", "sure": "seen"},
+  {"time": 110.2, "what": "The first hand keeps the end while the part is partly out of the rack. The second hand arrives further along the part wide open: one finger side above the part, the other below it.", "sure": "seen"},
+  {"time": 110.8, "what": "The second hand is now close against the part, far from the first hand; at 111.2 the part is clear of the rack edge in view and held at two places far apart.", "sure": "seen"},
+  {"time": 113.5, "what": "After a cut, a hand beside a rack is empty and wide open, thumb up and fingers straight (113.2 to 113.8). It has probably just let go of a part; the release itself is not visible.", "sure": "guess"},
+  {"time": 170.9, "what": "The part stands tilted in front of the body. The near hand is open beside it and no longer closed on it; from 171.6 this hand is stretched out empty while the part stays up beside the other hand.", "sure": "seen"},
+  {"time": 174.6, "what": "From about 173 to 177 the part hangs steeply down and hardly changes its position, with the near hand empty. One hand is therefore probably carrying it alone.", "sure": "guess"},
+  {"time": 208.2, "what": "Between 207.4 and 209.9 the part goes from hanging down, to slanted, to nearly level, to upright in front of the body, with the hands changing place on it.", "sure": "seen"},
+  {"time": 210.8, "what": "Floor part: two fingers together point straight down onto the edge of a narrow arm of the part, near its end, not onto the wide middle. At 211.6 the hand is bent over that edge.", "sure": "seen"},
+  {"time": 212.4, "what": "The part is already raised at one end with another hand behind it. The near hand is not yet holding: thumb spread wide to the side, two fingers straight down next to the part.", "sure": "seen"},
+  {"time": 213.2, "what": "The near hand is across the long section of the raised, slanted part, thumb side on one side of it. A second part remains on the floor. By 214.9 the part is up at the body with hands at two places.", "sure": "seen"},
+  {"time": 293.6, "what": "At the shelf the fingers go in straight and flat at the end of the part, while the thumb stays outside, pointing straight up in front of the shelf opening.", "sure": "seen"},
+  {"time": 294.5, "what": "The end of the part is already outside the shelf at the fingers while the thumb is still wide open; the same at 294.9 and 295.3. The part comes out before the thumb closes.", "sure": "seen"},
+  {"time": 294.7, "what": "The fingers probably pull the part by hooking behind a rib or edge, or by pressing on it from one side. The contact surface is hidden.", "sure": "guess"},
+  {"time": 295.7, "what": "Only now, with the end in the open, are thumb and fingers closed on opposite sides of the end. At 296.1 the other hand is still open; at 296.5 it is open under the middle of the part, with its thumb up on the far side.", "sure": "seen"}
+ ],
+ "do": [
+  "Go into the narrow shelf with the two fingers straight and flat, and leave the thumb open outside the slot.",
+  "First draw the end of the part a little out of the shelf with the fingers, then close the thumb around the end in free space.",
+  "Keep the first hand closed on the end and bring the second hand, wide open, to a place far along the part before the part is completely out.",
+  "Place the second hand with fingers under and thumb over the part, then close; only after that let the first hand change its grip.",
+  "Pick a floor part by a narrow arm or edge, fingers from above, raise that end first, and then take the long section with the second hand.",
+  "Turn the part only in free space in front of the body, with always at least one hand closed on it.",
+  "When letting go, open wide and take the hand straight back out before moving it sideways."
+ ],
+ "dont": [
+  "Do not push the whole open hand with the thumb into the slot; the thumb would probably hit the shelf above or push the part deeper.",
+  "Do not close thumb and fingers inside the slot if there is no room; they may take the shelf cloth or only the tip of the part.",
+  "Do not pull the part all the way out with fingers alone; without the thumb the end can drop once the shelf no longer carries it.",
+  "Do not hold a long part only at its end while walking; it would tip and turn in the grip.",
+  "Do not open the first hand before the second one has proven its hold; otherwise the part falls.",
+  "Do not grab the wide, smooth middle of a floor part from above; the hand may not reach around it and would slide off.",
+  "Do not copy the one-hand hold at 171 to 177 s as a carrying grip; the video does not show how secure it is."
+ ],
+ "body_differs": "The robot in the video is larger, has longer arms and also shows two fingers next to each other and an opposing thumb, but its thumb swings much wider than ours may. Our reach is about 45 cm, so we must stand closer to the rack, step back to draw the part out instead of pulling with the arm alone, and set the second hand nearer to the first. If our thumb cannot stay outside the slot, turn the wrist so that thumb and fingers lie flat beside each other, or grip only an end that already sticks out. For the floor we must squat or bend deeply; if the hand does not reach the floor safely, report the part instead of trying. Finger strength and part weight are not known from the video; begin with a light part.",
+ "skill": {
+  "name": "draw_out_then_close",
+  "when": "A long part lies in a narrow shelf, its end is near the opening, and there is no room for a closed grip inside.",
+  "start_state": "Standing stably close to the rack, the part's end seen, first hand open in front of the slot at the height of the part, second hand open and free.",
+  "steps": [
+   "Open the first hand fully: two fingers straight, thumb away from the fingers.",
+   "Move the fingers flat into the slot along the end of the part; the thumb stays outside.",
+   "Lay the fingers on a rib or edge of the part and draw the end out slowly until the thumb has room.",
+   "Stop and close the thumb against the fingers around the end.",
+   "Pull a short test distance and check that part and hand move together.",
+   "Draw the part further out by stepping back or turning the body, while the shelf still carries the far end.",
+   "Bring the open second hand to the long section, fingers below and thumb above, and close it.",
+   "Take the far end out of the shelf, bring the part close to the body, and only then turn or carry it."
+  ],
+  "check": "The fingers stop before they are fully closed and stay there; in the test pull the part's end moves as far as the hand and does not turn; the camera shows both hands on the part and the slot empty.",
+  "if_it_fails": [
+   "Fingers slide without moving the part: go back out, come in again at another rib or from the other face.",
+   "Thumb touches the shelf: stop, draw the part a bit further out with the fingers, then close.",
+   "Part slips or turns in the test pull: push it back onto the shelf, open, and grip further along the part.",
+   "Second hand misses: keep the first hand closed, leave the far end on the shelf, and try the second hand again.",
+   "Part falls: open both hands, step back, look again, then use the floor pick-up at a narrow arm.",
+   "After three failed tries: leave the part and report it."
+  ]
+ },
+ "unsure": [
+  "Do the fingers pull by hooking behind a rib, or by friction, and from above or from below?",
+  "How far must the end be out before our thumb can close without touching the shelf?",
+  "Can our two fingers pull the part without the thumb, and how much force does that need?",
+  "How far apart must our two hands be so that the part does not tip while walking?",
+  "How are the fingers opened and withdrawn at the set-down, and is the part pushed in at the end? No release can be followed in these pictures.",
+  "What does the robot do after a bad grip? No clear slip or second try is visible in these moments.",
+  "Can our hand reach the floor and get a finger under a narrow arm that lies flat?"
+ ]
+}

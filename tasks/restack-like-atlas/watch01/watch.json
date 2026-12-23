@@ -1,0 +1,9 @@
+{
+ "task": "restack-like-atlas",
+ "video": "../virtual-matrix-sandbox/teach/out/restack/atlas/full.mp4",
+ "seconds": 522.730542,
+ "about": "A humanoid sorts car parts from one rack into another. We want our G1 to do the same kind of job, and better.",
+ "failures": null,
+ "number": 1,
+ "made": "2026-12-24 00:54:31"
+}

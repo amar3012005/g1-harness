@@ -1,0 +1,50 @@
+{
+ "what": "A humanoid takes long black car parts one at a time out of racks with many narrow shelves, carries them across an open floor between several racks, and puts each one into the right place of another rack. It also deals with exceptions, such as a part lying on the floor. Most of the video is an interview; the work is shown in short cuts, some of them as timelapse, so whole cycles are rarely visible without a cut.",
+ "phases": [
+  {
+   "start": 100,
+   "end": 120,
+   "what": "takes parts out of low and high shelves, crouching for the low ones"
+  },
+  {
+   "start": 125,
+   "end": 132,
+   "what": "view through the robot's own cameras, part on the floor and in the hands"
+  },
+  {
+   "start": 132,
+   "end": 154,
+   "what": "bends to the floor, then carries a part between the racks"
+  },
+  {
+   "start": 160,
+   "end": 178,
+   "what": "reaches into a rack and turns a part in the hands"
+  },
+  {
+   "start": 206,
+   "end": 217,
+   "what": "exception: a part on the floor"
+  },
+  {
+   "start": 270,
+   "end": 277,
+   "what": "simulation next to the camera pictures"
+  },
+  {
+   "start": 395,
+   "end": 402,
+   "what": "walks between two racks"
+  },
+  {
+   "start": 419,
+   "end": 438,
+   "what": "from above: carries and inserts a part"
+  },
+  {
+   "start": 471,
+   "end": 480,
+   "what": "one hand at the rack, the other arm out"
+  }
+ ]
+}
