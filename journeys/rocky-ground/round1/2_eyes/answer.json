@@ -1,0 +1,38 @@
+{
+ "plan": [
+  "I take one look and one feel per call, let no time pass, and always hand over every agreed field.",
+  "I leave my own hands, knees and swinging feet out of the picture and do not trust a single wrong pixel.",
+  "I work out how high I stand now from the ground I see again (median over at least 60 cells), and take out the quick tilt of a look that comes from my swaying.",
+  "I turn the look into room cells of 5 cm and add it to my memory; near looks count more than far ones, and what I do not see now stays remembered.",
+  "I compare each cell with its neighbours and with the usual height within 0.6 m, and call it good, poor, loose, hole, tall or unknown.",
+  "I also call a dark gap a hole, when my line of sight should reach the ground there but nothing comes back; a gap that a rock hides stays unknown.",
+  "I search for something orange, narrow and upright: far away I give only its direction, and after three matching depth measurements its place."
+ ],
+ "i_watch": [
+  "Step to a neighbour cell: below 2 cm is good, more is poor (up to 1.5 cm more allowed far away, where I see roughly); slope above about 12 degrees is poor.",
+  "A lump narrower than 0.25 m that stands out more than 3.5 cm is loose.",
+  "Ground more than 10 cm below the usual height around it is a hole; more than 15 cm above it is tall.",
+  "A dark gap at least 10 cm long, 0.5 to 2.2 m ahead, seen in 3 looks is a hole.",
+  "Ground nearer than 2 m that jumps more than 3 cm beyond its old surroundings in 3 looks in a row has moved: loose for 8 s.",
+  "Look unusable: less than 30 % of the ground ahead seen, lean above 20 degrees, tipping above 100 degrees/s, or typical misfit to memory above 3.5 cm.",
+  "Pole: at least 0.35 m tall by depth, not wider than 0.35 m, at least 6 depth points, 3 measurements within 0.40 m of each other."
+ ],
+ "if_it_fails": [
+  "Picture unusable: I report map_ok False and keep handing over the remembered map.",
+  "Memory does not fit for more than 1 s: I map the ground in view again and keep the rest.",
+  "Pole not seen: I keep its last place, or the guess (7, 0), and say honestly that it is a guess or only a direction.",
+  "Pole suddenly seen somewhere else: I believe it only after 8 matching measurements.",
+  "An error in my own thinking: I keep the last map, report map_ok False, and note it once so that it can be found."
+ ],
+ "changed": "first version",
+ "unsure": [
+  "Whether the real depth camera shows a hole as low ground, as a dark gap, or as something in between.",
+  "How rough the ordinary ground is: if small bumps are everywhere, my 2 cm and 3.5 cm limits may leave too little good ground.",
+  "Whether a loose stone looks different from a firm narrow rock; by shape alone I call both loose, and a wide loose stone would look firm to me.",
+  "How much the look shakes and tilts while I walk, and whether my correction of quick tilt fits it.",
+  "What 'the ground under my feet' means while one foot stands on a rock and the other does not.",
+  "Whether my hands, knees and feet appear in the look at the places where I leave them out.",
+  "How the orange looks in the real light, and from which distance the pole gives a depth.",
+  "Edges higher than 5 cm have no kind of their own; I call them poor, so the legs must also read the heights."
+ ]
+}

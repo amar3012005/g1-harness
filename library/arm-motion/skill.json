@@ -59,6 +59,29 @@
     }
    ],
    "saved": "2026-12-24 00:48:22"
+  },
+  {
+   "id": "v004",
+   "parent": "v003",
+   "note": "One statement at the end of press() in arms.py, only after a real touch: the sag memory is set to the free sag measured before lowering (self.sag = six copies of free). The next halt() then holds the arm at 'encoders + free sag', exactly what press() had just released to, so the push is not put back before the fingers open. Reach, nudge, squeeze and their gains are untouched, and the pick-up skill never calls press.",
+   "by": "arm",
+   "status": "draft",
+   "sha256": "9e76e485939dd4fe24be33a3f7e60eb41c339c5a61c8ff27fffdd131a4fc10a4",
+   "needs": {},
+   "proof": [
+    {
+     "kind": "gate",
+     "passed": false,
+     "against": "v003",
+     "right": 62,
+     "was": 71,
+     "of": 80,
+     "note": "62 of 80 right, stable had 71. set down, filter got worse (14, was 16 of 20); set down, gear got worse (16, was 18 of 20); set down, shock got worse (12, was 18 of 20); not more right in total",
+     "sha256": "9e76e485939dd4fe24be33a3f7e60eb41c339c5a61c8ff27fffdd131a4fc10a4",
+     "time": "2026-12-24 01:24:55"
+    }
+   ],
+   "saved": "2026-12-24 01:16:06"
   }
  ],
  "log": [
@@ -110,6 +133,18 @@
    "time": "2026-12-24 00:48:22",
    "what": "promoted",
    "version": "v003"
+  },
+  {
+   "time": "2026-12-24 01:16:06",
+   "what": "saved",
+   "version": "v004",
+   "by": "arm"
+  },
+  {
+   "time": "2026-12-24 01:24:55",
+   "what": "tested",
+   "version": "v004",
+   "passed": false
   }
  ]
 }

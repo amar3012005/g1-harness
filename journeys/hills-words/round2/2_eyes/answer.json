@@ -1,0 +1,31 @@
+{
+ "plan": [
+  "I put every look into the room map and work out the height under my feet from the ground I already know, so the zero of the map stays the start even after a climb.",
+  "I compare each cell with the cells beside it on a 2.4 m line along the slope or step, not only with everything around it, because slopes and steps run right across the way and rocks and holes do not.",
+  "I call treads and slopes good or poor, and rocks, holes and stones on them tall, hole or loose as before.",
+  "I call a dark gap a hole only when a step down of at most 13 cm cannot have hidden that much ground.",
+  "I also give map_ground (height of the slope or tread a cell belongs to) and map_rise (how far the cell stands above or below it), so the legs need not compare for themselves.",
+  "I measure the orange pole as before."
+ ],
+ "i_watch": [
+  "A cell more than 0.15 m above its line or its 0.6 m surroundings: tall.",
+  "A cell more than 0.10 m below its line: hole.",
+  "A lump narrower than 0.25 m that also stands 0.02 m above the ground beside it: loose.",
+  "A jump of more than 0.16 m within 10 cm right across the way: no step but a wall, tall.",
+  "A dark gap longer than drop x distance / eye height + 0.08 m, or with a drop of 0.13 m or more behind it: hole.",
+  "New look against memory: median misfit above 0.035 m means map_ok False."
+ ],
+ "if_it_fails": [
+  "If fewer than 7 of 17 places on the line are known, I compare with the 0.6 m surroundings as before.",
+  "If a look does not fit the memory, I keep the old map and ground_here; after 1 s I map the ground in view again.",
+  "If a gap stays unclear it stays unknown, never good."
+ ],
+ "changed": "Main cause, from the old code and my invented ground, not proven in the runs: the detours on 1012, 1013 and 1020 fit the legs' own comparison (_usual, limits +0.05 / -0.06 m), which overrides my map_kind and turns steps into bars: with three steps of 8 cm it barred 58 % (up) and 84 % (down) of the width, with my new map_rise 0 %. My own map_kind already called over 99 % of slopes and treads within 2 m walkable, so the falls on 7 to 8 cm steps are not explained by it. My smaller share: false loose cells at tread edges and false dark holes behind step edges and rocks. Changed: comparison along the step, loose only if above the ground beside it, hidden ground behind a step no longer a hole, walls of 20 cm across stay forbidden, new fields map_ground and map_rise. On 14 unused steep grounds: wrongly forbidden cells per look 9.8 -> 3.7, false loose on steps 1.01 -> 0.26 %, false dark hole cells 760 -> 446, step cells beyond the 5 to 6 cm limits 9.4 -> 0.7 % with map_rise; rocks missed 0 -> 0, holes not yet marked 5 -> 5 of 227 sightings. Request to the legs: use map_rise instead of map_height - _usual.",
+ "unsure": [
+  "Whether the legs take over map_rise; without it the bars on steps of 7 to 8 cm mostly remain.",
+  "Small loose stones of 4 to 7 cm are not marked in about a third of the sightings, before and now.",
+  "On one other set of 12 steep grounds holes not marked in time went from 4 to 8 of 268 sightings, nearly all their cells still unknown.",
+  "Whether the real camera sees step edges and leans like my invented one.",
+  "Steps turned more than about 30 degrees from right across are compared less well."
+ ]
+}

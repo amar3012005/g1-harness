@@ -1,0 +1,2 @@
+#!/bin/sh
+cd /Users/amar/Downloads/Heliostics/g1-harness && exec ../virtual-matrix-sandbox/.venv/bin/python -W ignore -B -m homes.try_take "$@" 2>&1 < /dev/null | grep -vE "ARB|parent has|Attach"

@@ -1,0 +1,65 @@
+{
+ "what": "A Unitree G1, the same robot as ours, walks on paving and runs over railway sleepers and ballast, loose stones, bushy and grassy slopes and down a few stone steps, without a visible fall. Our robot is to get to an orange pole about seven metres away over ground with loose stones, slopes and steps, on its feet. The video shows steps only downwards; going up steps is not shown.",
+ "phases": [
+  {
+   "start": 0,
+   "end": 12,
+   "what": "walking on level paving"
+  },
+  {
+   "start": 12,
+   "end": 17,
+   "what": "running on railway sleepers and ballast"
+  },
+  {
+   "start": 17,
+   "end": 22,
+   "what": "running over a bed of loose stones"
+  },
+  {
+   "start": 22,
+   "end": 26,
+   "what": "running on a slope with dry plants"
+  },
+  {
+   "start": 26,
+   "end": 30,
+   "what": "running on a grassy slope"
+  },
+  {
+   "start": 30,
+   "end": 32.4,
+   "what": "running down stone steps with a landing between them"
+  },
+  {
+   "start": 32.4,
+   "end": 36.4,
+   "what": "running sideways to a slope"
+  },
+  {
+   "start": 36.4,
+   "end": 40.5,
+   "what": "standing or stepping on the spot on paving"
+  },
+  {
+   "start": 40.5,
+   "end": 46,
+   "what": "running on uneven stone slabs beside a person"
+  },
+  {
+   "start": 46,
+   "end": 55,
+   "what": "two robots running on level road"
+  },
+  {
+   "start": 55,
+   "end": 64.8,
+   "what": "running over a grassy hill"
+  },
+  {
+   "start": 64.8,
+   "end": 66.8,
+   "what": "end titles"
+  }
+ ]
+}

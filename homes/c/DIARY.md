@@ -1,0 +1,2 @@
+# My diary
+- HOME 1 "Put the basketball on the bed": ball lay between a beanbag and the wall. Walked there around the bin, saw it, bent down over it. Bending moves my pelvis 0.25 m back, and far reaches made me step back 0.3 m more, so the hands ended 0.2 m short. Then I ordered step_to while bent deep: FELL. Not done. Stopped by: hands (reach when bent) and deciding. Rules now: never step while bent; stand up first. Ball should be about 0.25-0.32 ahead before bending; at most 0.5 ahead when bent.

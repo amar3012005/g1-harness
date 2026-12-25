@@ -1,0 +1,36 @@
+{
+ "plan": [
+  "I stand half a second, take the first map and go at once, on the level exactly as before.",
+  "I compare every cell with the cells beside it along the contour, so that a slope or a tread right across the way counts as ground and only what sticks out of it counts as rock or hole.",
+  "I plan the cheapest way to the pole; moving along a slope or edge costs more than going straight over it, and over an edge I want a wide lane.",
+  "When it goes up more than 3.5 cm within the next 0.9 m, I change before the rise to lift 0.16, period 0.9, bend 0.1 and ask 0.60 m/s; if a step edge lies ahead, the lift is 0.18 in the same rhythm.",
+  "I run up an even slope as soon as 1.2 m are free, because walking there almost stands still; at a step up I never run, I walk again about 0.4 m before it.",
+  "On an edge I turn at most 0.27 rad/s, hardly step sideways and do not stop on a tread.",
+  "I measure how much of the asked speed the slope leaves me and plan my curves with that.",
+  "At the pole I stop at 0.52 m plus the way I still roll, and stand one calm second."
+ ],
+ "i_watch": [
+  "Rise ahead: more than 0.035 m within 0.9 m starts the climbing steps; they end 0.6 s after the rise is over.",
+  "Step edge: 15 cm that rise more than 0.035 m, and at least 0.03 m more than the slope around them.",
+  "Rock or hole on a relief: 0.05 m above or 0.06 m below the ground beside it, with 10 cm of tolerance at an edge.",
+  "My real speed uphill: below 60 % of what I ask, I ask 0.68 m/s and turn at most 0.27 rad/s.",
+  "Tipping: on the level lean 11 deg and 17 deg expected, on slopes and steps 15 and 24 deg, so that normal climbing gives no alarm.",
+  "Free way: 2.9 m to start running on the level, 1.2 m on an even slope up; braking at 1.65 m and 0.6 m."
+ ],
+ "if_it_fails": [
+  "I tip on a slope or step: I take the next step onwards at 0.40 m/s or more and towards the side I fall to; only if I fall backwards by more than 12 deg do I step back.",
+  "An edge holds me for 2.5 s: one second back, then again with lift 0.18 and 0.68 m/s; after the third time in the same place I block it and go beside it.",
+  "The eyes are blind for a moment on a relief: I walk on up to 3 s instead of standing on a tread.",
+  "I stopped too far from the pole: I go on until I am really nearer, not only until I believe it.",
+  "The clock passes 84 s: I stand and note 'not reached'."
+ ],
+ "changed": "Causes in the reports: (1) I compared heights with the median within 0.6 m all around, so treads and the rims of slopes became rocks and holes; I turned and side-stepped on the stairs (1011, 1014, 1020) or wandered (1012, 1013). (2) With 0.28 to 0.35 m/s and lift 0.12 I had no push uphill. (3) The tipping alarm fired in normal climbing and its side step made things worse. Changed: ground height along the contour, the eyes' map_ground only where I know too few cells; climbing steps before the rise; running on even slopes, never at steps up; straight over edges; curves planned with my real speed uphill; higher alarm on a relief; no second early stop at the pole. Practice on the ten grounds, median time of those that arrived: try 1 7 reached, 3 fell, 18 s; try 2 7, 3, 18 s; try 3 5, 5, 18 s; try 4 9, 1, 18 s; try 5 8, 2, 18 s; try 6 8, 2, 18 s. I hand in the code of try 4 unchanged; the additions of tries 5 and 6 (staying with a turn once begun, a price for turning round, slowing to get straight before an edge) did not help and are taken out. Both level grounds arrived in every try, in 18 to 19 s. VIDEO, helped: not slowing for a slope (running up 13 deg gave about 0.9 m/s, walking 0.1 to 0.3); turning straight to the edge early; a quick rhythm, period 0.9 with the height changed instead of the rhythm (with 0.18 at period 1.1 I got stuck or fell more often, though other things changed too). Built in but not tested alone: going on in rhythm after a bad landing, no stop on a tread, trunk near upright (bend 0.1). VIDEO, did not help: running over everything without slowing; running at 8 cm steps up made me fall on 1012 in try 1. One single rhythm for all grounds: on the level I keep 1.1 because it works there. Could not use: 3 landings per second at will, knee height and foot path, one foot per tread, sole in the middle of the tread, soft knee and pushing from the rear leg, because I command only speed, lift and period; the arm swing is not mine.",
+ "unsure": [
+  "Try 4 is the best of six on the same ten grounds, and its neighbours with small changes reached 8 of 10: on new grounds I expect less than 9 of 10.",
+  "Three steps of 8 cm up remain partly luck; the body itself managed them in only 1 to 2 of 3 measured tries.",
+  "Turning on the spot between a rock and a hole, mostly near the pole, is my open weakness: I change my mind, drift and tread into the hole (1014 in try 4, 1012 in try 6). My two attempts to cure it did not.",
+  "The new eyes with map_ground and map_rise: tested only with numbers I invented, never on the robot; I use map_ground only where I know too few cells myself, and map_rise not at all.",
+  "Edges that run more than about 30 deg askew to my starting direction, and relief that is not the same right across the way, may again look like rocks.",
+  "Whether running down steps of 8 cm is safe was not measured separately."
+ ]
+}

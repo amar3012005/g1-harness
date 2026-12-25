@@ -1,0 +1,42 @@
+[
+ {
+  "world": "table-box-1",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 35.5,
+  "version": 1,
+  "at": 1798156714.9517272
+ },
+ {
+  "world": "table-vase-2",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 27.6,
+  "version": 1,
+  "at": 1798156773.4146812
+ },
+ {
+  "world": "table-bigroll-3",
+  "ok": false,
+  "why": "lifted it 8 cm, then lost it",
+  "seconds": 19.6,
+  "version": 1,
+  "at": 1798156789.023884
+ },
+ {
+  "world": "table-apple-4",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.6,
+  "version": 1,
+  "at": 1798156797.7943838
+ },
+ {
+  "world": "table-box-1",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 37.1,
+  "version": 2,
+  "at": 1798157160.3760371
+ }
+]

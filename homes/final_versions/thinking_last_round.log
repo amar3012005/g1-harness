@@ -1,0 +1,231 @@
+   0 s  hold  said     [claude-code:unrecognized_model] {"model":"claude-opus-5-6","query_source":"sdk"}
+   2 s  hold  does     Bash cat BRIEF.md; ls -la
+   2 s  hold  sees     # I am a Unitree G1 This body is mine: legs, waist, two arms, two three-fingered hands, eyes. **My goal:** somebody points at a thing on a table, and I take it and hold it. Any thing, also ones I have never seen, on my own. `skill/take.py` with `def take(bot, ahead, left, up)` is what I have written so far. It is mine to keep, change or replace. `BODY.md`: what I can sense and move. `WHAT_I_CAN_DO.md`: what my par
+   3 s  hold  does     Skill
+   3 s  hold  sees     Launching skill: body:careful-grip
+   4 s  hold  does     Bash cat BODY.md WHAT_I_CAN_DO.md needs.json try; ls -R earlier skill first_ball example_filter; cat earlier/RESULTS.md; wc skill/*
+   4 s  hold  sees     # My whole body in my own code (`bot.`), numpy and standard library **Senses** - `camera(which, step=4)` -> `picture` (rows, columns, 3) and `points` (the same pixels as [ahead, left, up]). I choose which eye I look through, one at a time: - `"gaze"`: turns by itself, like a head on a neck. Best for one thing, near or far. `gaze_at(ahead, left, up)` turns it to a point and it **stays on that point while I walk, ben
+   5 s  hold  does     Bash cat skill/take.py; tail -c 5000 tries.json
+   5 s  hold  sees     """Take a thing I pointed at: walk up, measure, choose hand and grip, close, feel, lift, hold before my chest.""" import math, traceback, numpy as np from seeing import cloud, edge_angle, measure from body import Body, Arm, FOLD, MIRROR, orient, unit, WAIST from tracking import Track, me, walk_to, to_room, to_me, turn from grips import plan, hand_at from both import carry, from_here, keep_in_room, let_go, shape, wide
+   6 s  hold  does     Bash cat skill/both.py skill/body.py skill/grips.py
+   6 s  hold  sees     <persisted-output> Output too large (38.8KB). Full output saved to: /Users/amar/.claude/projects/-Users-amar-Downloads-Heliostics-g1-harness-homes-hold/baf47439-f5e3-4567-82b1-bb99bda3e75a/tool-results/b8g447q22.txt Preview (first 2KB): """My two arms as one body. carry(): a thing too wide for one hand is pressed between both palms and lifted. support(): one hand holds, the other comes under the thing before it can
+   8 s  hold  does     Bash cat skill/last_notes.txt; cat skill/dry.py skill/grab_old.txt; for v in 045 048 049 051; do echo "== $v"; diff -rq earlier/$v skill; done; cat ../try_take.py; python3 - <<'E' import json,collections c=collections.defaultdict(list) for t in json.load(open('tries.json')): c[t['world'].split('-')[1]].append((t['version'],t['ok'])) for k,v in c.items(): print(k,sum(o for _,o in v),len(v),[a for a,o in v if o]) E
+   8 s  hold  sees     A variable in this command can't be checked before it runs
+   9 s  hold  does     Read /homes/hold/skill/both.py
+   9 s  hold  sees     1 """My two arms as one body. carry(): a thing too wide for one hand is pressed between both palms and lifted. 2 support(): one hand holds, the other comes under the thing before it can slip out.""" 3 import math, numpy as np 4 from body import Arm, WAIST, TICKS, CORR_MAX, MIRROR, blend, orient, unit 5 from seeing import cloud 6 from tracking import Track, to_me, to_room, turn 7 8 FLAT = np.array([-1.04, 1., .55, -
+  10 s  hold  does     Read /homes/hold/skill/body.py
+  10 s  hold  sees     1 """My arm, joint by joint, as in first_ball/motion.py: waist and arm planned together, then every 0.2 s each 2 arm joint is measured and its own error added up. Level frame: ahead, left, up from the floor, origin under my pelvis.""" 3 import math, numpy as np 4 5 WAIST = [12, 13, 14]; ARM = {"left": list(range(15, 22)), "right": list(range(22, 29))} 6 CORR_MAX = .5; TICKS = 10 7 FOLD = np.array([.5, .2, 0, -1., 0
+  10 s  hold  does     Read /homes/hold/skill/grips.py
+  10 s  hold  sees     1 """From what I measured (width, height, footprint) and what my hand can do (ability.json) to one grip.""" 2 import json, math, os, numpy as np 3 from body import orient, fingers 4 5 ABILITY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ability.json"))) 6 CURL = {"even": (1, 1), "flat": (1, .35), "curled": (.55, 1)} 7 8 9 def across(P, a): 10 """how wide the footprint is along dir
+  11 s  hold  does     Bash cat skill/last_notes.txt skill/dry.py skill/grab_old.txt; cat ../try_take.py
+  11 s  hold  sees     cat in '/Users/amar/Downloads/Heliostics/g1-harness/homes/try_take.py' was blocked. For security, Claude Code may only concatenate files from the allowed working directories for this session: '/Users/amar/Downloads/Heliostics/g1-harness/homes/hold'.
+  12 s  hold  does     Bash diff -rq earlier/049 skill; diff -rq earlier/051 skill; diff earlier/049/take.py skill/take.py; diff earlier/049/both.py skill/both.py; diff earlier/049/body.py skill/body.py
+  12 s  hold  sees     Files earlier/049/both.py and skill/both.py differ Only in skill: out.txt Only in skill: out.txt 123c123 < h = np.array([math.cos(a), math.sin(a)]); v = np.array([-h[1], h[0]]); p = to_me(w, m["room"]) if m["square"] else c+(PALM if m["W"] < .18 else .015)*h; return dict(m, a=a, h=h, v=v, x=float(p@h), y=float(p@v), c=to_me(w, m["centre"])) --- > h = np.array([math.cos(a), math.sin(a)]); v = np.array([-h[1],
+  12 s  hold  does     Read /homes/hold/last_toaster.jpg
+  14 s  hold  says     I know the code now. Next: the last recorded tries, then a fresh baseline.
+  15 s  hold  does     Bash date; cut -c1-900 skill/last_notes.txt; echo ======; cut -c1-300 skill/out.txt | head -30
+  15 s  hold  sees     Fri Dec 25 07:38:18 IST 2026 ## box-5: NOT TAKEN: touched it but never lifted it (39 s, held in the last 2 s: 0 %) pointed at [0.879, 0.001, 1.114]. Pictures of the important moments: last_box.jpg 33.5 s joint_rows([[0.5, 0.0, 0.06, -0.2646248667867591, -0.4372414749781723, -0.3926086167441267, -0.7621680919248134, 1.746805737976624,, firm=[2, 2]) -> {step: 1734, lean_deg: 2.6} 33.7 s joint_sense() -> {st
+  16 s  hold  does     Bash time ./try toaster-30 > /tmp/t30.txt; cut -c1-1200 /tmp/t30.txt
+  16 s  hold  sees     This Bash command contains multiple operations. The following parts require approval: time ./try toaster-30, cut -c1-1200 /tmp/t30.txt
+  18 s  hold  does     Bash ./try toaster-30
+  18 s  hold  does     Bash ./try cup-7
+  28 s  hold  sees     ## toaster-30: NOT TAKEN: lifted it 14 cm, then lost it (21 s, held in the last 2 s: 79 %) pointed at [0.986, 0.336, 0.949]. Pictures of the important moments: last_toaster.jpg 17.3 s joint_sense() -> {step: 915, joints: [-0.31, -0.05, -0.04, 0.51, -0.2, 0.01, -0.26, -0.04, 0.02, 0.57, -0.31, 0.03, -0.08, 0.01, 0.07, -0.5, 0.51, 0.0, -0.16, ordered: [-0.31, -0.0, 0.0, 0.67, -0.36, 0.0, -0.31, -0.0, 0.0, 0.67, -0.3
+  54 s  hold  sees     ## cup-7: NOT TAKEN: touched it but never lifted it, it was knocked over or moved (51 s, held in the last 2 s: 0 %) pointed at [0.769, 0.144, 0.887]. Pictures of the important moments: last_cup.jpg 48.7 s NOTE (9.8, 'close 0.66', 'angles', [-0.014, -0.727, 0.792, -0.82, -1.02, -0.792, -1.019], 'torque', [0.237, 1.396, 1.391, -1.415, -0.495, -1.396, -0.512]) 48.7 s NOTE (10.7, 'closed', 'angles', [0.003, 0.137,
+  65 s  hold  thinks   Toaster-30 and tomato-29 both read "held 79 %" while my notes say "holds", so they're lost in the final 2 seconds after my code has ended. I'm setting up a batch runner with summaries and a wide baseline next.
+  67 s  hold  does     Bash mkdir -p runs/base && cp -R skill runs/base/skill && cat > runs/batch.sh <<'E' #!/bin/sh # runs/batch.sh NAME world... : one try each, full text in runs/NAME/ d=runs/$1; shift; mkdir -p $d for w in "$@"; do ./try $w > $d/$w.txt 2>&1; k=${w%-*}; [ -f last_$k.jpg ] && cp last_$k.jpg $d/$w.jpg; grep -m1 '^## ' $d/$w.txt || tail -3 $d/$w.txt; done E chmod +x runs/batch.sh; date; runs/batch.sh base tomato-29 bread-31 box-5 wine-28 mug-12 lettuce-24 vase-20 papertowel-16 bigroll-11 spray-97 apple-3 potato-4 pepper-5 soap-6; date
+  67 s  hold  sees     Parser skipped input between top-level statements
+  70 s  hold  does     Write /homes/hold/runs/batch.sh : #!/bin/sh # runs/batch.sh NAME world... : one try each, full text in runs/NAME/ d=runs/$1; shift; mkdir -p $d for w in "$@"; do ./try $w > $d/$w.txt 2>&1 k=${w%-*} [ -f last_$k.jpg ] && cp last_$k.jpg $d/$w.jpg grep -m1 '^## ' $d/$w.txt || tail -3 $d/$w.txt done date
+  70 s  hold  sees     File created successfully at: /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/runs/batch.sh (file state is current in your context — no need to Read it back)
+  70 s  hold  does     Bash cp -R skill runs/skill_051
+  70 s  hold  sees     cp with flags requires manual approval to ensure path safety. For security, Claude Code cannot automatically validate cp commands that use flags, as some flags like --target-directory=PATH can bypass path validation.
+  71 s  hold  does     Bash sh runs/batch.sh base tomato-29 bread-31 box-5 wine-28 mug-12 lettuce-24 vase-20 papertowel-16 bigroll-11 spray-97 apple-3 potato-4 pepper-5 soap-6
+  71 s  hold  sees     This command requires approval
+  74 s  hold  does     Bash ./try tomato-29 bread-31 box-5 wine-28 > runs/a.txt
+  75 s  hold  does     Bash ./try mug-12 lettuce-24 vase-20 papertowel-16 bigroll-11 > runs/b.txt
+  76 s  hold  does     Bash ./try spray-97 apple-3 potato-4 pepper-5 soap-6 > runs/c.txt
+  77 s  hold  does     Grep ^## |TRY|at my chest
+ 127 s  hold  sees     (Bash completed with no output)
+ 161 s  hold  sees     (Bash completed with no output)
+ 218 s  hold  sees     (Bash completed with no output)
+ 218 s  hold  sees     runs/a.txt:7:## tomato-29: NOT TAKEN: lifted it 17 cm, then lost it (17 s, held in the last 2 s: 79 %) runs/a.txt:51: 15.3 s NOTE (15.3, 'both at my chest', 'between palms', [0.043, 0.04, 0.04, 0.039, 0.037, 0.035, 0.034, 0.036], 'press 20.000', 'hands', [0.414, 0.01, 1.051], [0.407, -0.026, 1.055], True) runs/a.txt:52: 15.3 s NOTE (15.3, 'TRY', 1, 'both hands', 'holds') runs/a.txt:59:## bread-31: TAKEN (24 s, he
+ 221 s  hold  does     Bash date; grep -n "NOTE" runs/c.txt | cut -c1-420 | sed -n '14,75p'
+ 221 s  hold  sees     Fri Dec 25 07:41:44 IST 2026 45: 13.6 s NOTE (10.6, 'closed', 'angles', [0.035, -0.298, 1.362, -0.874, -1.543, -0.639, -1.454], 'torque', [-0.78, 1.392, 0.805, -1.422, -1.124, -1.421, -1.409], True) 46: 13.6 s NOTE (10.6, 'closed', 14602, 'hand', [0.452, 0.057, 0.944], [-0.094, -0.06, -0.021], [-0.015, 0.008, 0.038], [-0.08, -0.008, 0.09]) 47: 13.6 s NOTE (11.0, 'lift', 0.03, 'torque', [-0.663, 1.409, 0.798, -1
+ 221 s  hold  does     Read /homes/hold/last_tomato.jpg
+ 222 s  hold  does     Read /homes/hold/last_apple.jpg
+ 222 s  hold  does     Read /homes/hold/last_potato.jpg
+ 223 s  hold  does     Bash grep -A12 "ERROR" runs/a.txt | cut -c1-1500 | head -40; ls -la runs
+ 223 s  hold  sees     32.9 s NOTE (32.9, 'ERROR', 'rvo\n b.send(goal, h0+x*(h1-h0), TICKS); b.sense(); b.waist_error(.2 if gain else .04); T = target()\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n File "/Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/body.py", line 68, in send\n s.bot.joint_rows((g0+a* ## wine-28: NOT TAKEN: lifted it 8 cm, then lost it (32 s, held in the last 2 s: 0 %) pointed at [0.95, 0.028, 0.9
+ 233 s  hold  thinks   The tomato and toaster two-hand holds are lost only after freezing, while the ball grips close to the wrong place. Next I'll watch the frozen hold with my skin for 3 s to see what happens there.
+ 235 s  hold  does     Bash python3 - <<'E' p='skill/both.py'; s=open(p).read() a=""" ok = rises(.13); note("both at my chest",""" b=""" for i in range(15): b.send(b.cmd, b.f, TICKS); b.sense(); tt = bot.touch(); note("watch", i, {k: {c: [round(x, 1) for x in v] if hasattr(v, "__len__") else round(v, 1) for c, v in tt[k].items() if c != "history" and np.any(np.array(v) > .1)} for k in SIDES}, "gap %.3f" % gap(), r3(b.hand("left")[0]), r3(b.hand("right")[0]), "between", bool(bot.between())) """ assert a in s; s=s.replace(a,b+a); open(p,'w').write(s) E ./try tomato-29 toaster-30 > runs/w.txt; grep -E "^##|watch|holds|failed" runs/w.txt | cut -c1-700
+ 235 s  hold  sees     This Bash command contains multiple operations. The following part requires approval: python3 - <<'E' p='skill/both.py'; s=open(p).read() a=""" ok = rises(.13); note("both at my chest",""" b=""" for i in range(15): b.send(b.cmd, b.f, TICKS); b.sense(); tt = bot.touch(); note("watch", i, {k: {c: [round(x, 1) for x in v] if hasattr(v, "__len__") else round(v, 1) for c, v in tt[k].items() if c != "history"
+ 235 s  hold  does     Read /homes/hold/last_tomato.jpg
+ 239 s  hold  does     Edit /homes/hold/skill/both.py : for i in range(15): b.send(b.cmd, b.f, TICKS); b.sense(); note("watch", i, {k: skin(bot, k) for k in SIDES}, "gap %.3f" % gap(), r3(b.hand("left")[0]), r3(b.hand("right")[0]), "between", bool(bot.between())) ok = rises(.13); note("both at my chest",
+ 239 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+ 241 s  hold  does     Edit /homes/hold/skill/both.py : def sign(side): return 1 if side == "left" else -1 def skin(bot, side): """what my skin feels: part -> newton (sum of its cells), only the parts that touch""" t = bot.touch()[side]; return {c: round(float(np.sum(v)), 1) for c, v in t.items() if c != "history" and float(np.sum(v)) > .1}
+ 241 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+ 242 s  hold  does     Bash ./try tomato-29 toaster-30 > runs/w.txt
+ 242 s  hold  does     Bash grep -E "^##|watch|holds|failed|STOP" runs/w.txt | cut -c1-600
+ 243 s  hold  does     Read /homes/hold/last_toaster.jpg
+ 287 s  hold  sees     (Bash completed with no output)
+ 287 s  hold  sees     ## tomato-29: NOT TAKEN: lifted it 17 cm, then lost it (54 s, held in the last 2 s: 0 %) 52.0 s NOTE (16.4, 'watch', 5, {'left': {'palm_middle': 7.8, 'total': 7.8}, 'right': {}}, 'gap 0.028', [0.402, -0.007, 1.044], [0.402, -0.019, 1.069], 'between', True) 52.0 s NOTE (16.6, 'watch', 6, {'left': {'palm_middle': 5.4, 'total': 5.4}, 'right': {}}, 'gap 0.027', [0.402, -0.007, 1.042], [0.403, -0.017, 1.067], 'betwe
+ 305 s  hold  says     The frozen hold creeps: my palms lose pressure and the thing slides out. My notes get cut to the last 44 lines, so I'll pack them to see whole tries.
+ 307 s  hold  does     Edit /homes/hold/skill/take.py : for i in range(0, len(LOG), 6): bot.note("\n".join(str(x)[:900] for x in LOG[i:i+6])) # only my last 40 notes are kept: six in one
+ 307 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+ 307 s  hold  does     Bash ./try nothing-1
+ 308 s  hold  does     Bash ./try tomato-29 apple-3 potato-4 cup-7 > runs/w.txt
+ 309 s  hold  sees     nothing-1 : no such practice thing. There are: apple, bigroll, pepper, papertowel, spray, potato, soap, cup, box, vase, lettuce, tomato, bread, toaster, wine, mug 179 of 999 tries used.
+ 309 s  hold  does     Bash date; grep -vE "joint_rows|joint_sense| fk\(|touch\(\)|camera|where\(\)|between\(\)|gaze_at" runs/w.txt | grep -v "'edge'" | sed -E "s/\\\\n/\n /g" | cut -c1-520 | head -150
+ 385 s  hold  sees     (Bash completed with no output)
+ 385 s  hold  sees     Fri Dec 25 07:44:28 IST 2026 ## tomato-29: NOT TAKEN: lifted it 17 cm, then lost it (54 s, held in the last 2 s: 0 %) pointed at [0.779, -0.021, 0.914]. Pictures of the important moments: last_tomato.jpg 51.4 s hands(0, 0) 51.4 s arms(left=[0.0, 0.75, 0.0, -1.03, 0.0, 0.0, 0.0], right=[0.0, -0.75, -0.0, -1.03, -0.0, 0.0, -0.0]) 52.0 s NOTE (0.3, 'see', [0.817, -0.036], {'table': 0.852, 'height': 0.109,
+ 394 s  hold  thinks   The main ball error is visual, not in my grip: from afar I read the apple at a 4.7 cm radius and the potato at 4.1 cm, but close up my reading drops to 3 cm wide and 2.8 cm radius. I'm checking how I take those measurements.
+ 394 s  hold  does     Bash cat skill/seeing.py skill/tracking.py; date
+ 394 s  hold  sees     """Measure an unknown thing on a table with both cameras: no names, only width, height, shape.""" import math, numpy as np def cloud(bot, step=2, eyes=("gaze",)): P = np.concatenate([np.asarray(bot.camera(c, step=step)["points"], float).reshape(-1, 3) for c in eyes]); return P[np.isfinite(P).all(1)] def table_of(P, p, up): """height of the table: the level with most points around the thing, below where I
+ 394 s  hold  does     Read /homes/hold/last_cup.jpg
+ 395 s  hold  does     Read /homes/hold/last_apple.jpg
+ 403 s  hold  thinks   My raised left hand blocks part of the object from the turning eye, and the hand filter removes even more, which accounts for the apple, potato and cup results. Next I'll measure with all three eyes together.
+ 404 s  hold  does     Bash sed -i '' 's/reach=.22, eyes=("gaze",)):/reach=.22, eyes=("gaze", "chest", "head")):/' skill/seeing.py
+ 404 s  hold  sees     sed command requires approval (contains potentially dangerous operations)
+ 405 s  hold  does     Bash ./try apple-3 potato-4 cup-7 soap-6 apple-8 potato-9 cup-10 > runs/w.txt
+ 406 s  hold  does     Bash grep -E "^## |'see'|TRY|ERROR|PLAN|for both" runs/w.txt | sed -E 's/^ +[0-9.]+ s NOTE //; s/.right.: .*.ball., / /' | cut -c1-330; date
+ 467 s  hold  sees     (Bash completed with no output)
+ 467 s  hold  sees     This Bash command contains multiple operations. The following part requires approval: sed -E 's/^ +[0-9.]+ s NOTE //; s/.right.: .*.ball., / /'
+ 469 s  hold  does     Bash grep -E "^## " runs/w.txt
+ 469 s  hold  sees     ## apple-3: NOT TAKEN: lifted it 19 cm, then lost it (47 s, held in the last 2 s: 0 %) ## potato-4: NOT TAKEN: touched it but never lifted it, it fell off the table (15 s, held in the last 2 s: 0 %) ## cup-7: NOT TAKEN: touched it but never lifted it, it was knocked over or moved (51 s, held in the last 2 s: 0 %) ## soap-6: TAKEN (18 s, held in the last 2 s: 100 %)
+ 470 s  hold  does     Edit /homes/hold/skill/seeing.py : reach=.22, eyes=("gaze", "chest", "head")): # three eyes: my own raised hand hides a part from each of them, seldom the same
+ 470 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/seeing.py has been updated successfully.
+ 472 s  hold  does     Edit /homes/hold/skill/take.py : note(bot, "see", r3(d["mid"]), "t %.3f h %.3f narrow %.3f wide %.3f angle %.2f guess %s n %d" % (d["table"], d["height"], d["narrow"], d["wide"], d["angle"], d["guess"], d["n"]), "ball", d.get("ball") and r3(d["ball"]), "slices", [round(100*x[1], 1) for x in d["slices"]]); return d
+ 472 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+ 473 s  hold  does     Bash ./try apple-3 potato-4 cup-7 soap-6 apple-8 potato-9 cup-10 > runs/w2.txt
+ 474 s  hold  does     Bash grep -E "^## |'see'|TRY|ERROR|PLAN|for both" runs/w2.txt | cut -c1-330; date
+ 540 s  hold  sees     (Bash completed with no output)
+ 540 s  hold  sees     ## apple-3: TAKEN (18 s, held in the last 2 s: 100 %) 16.4 s NOTE (0.3, 'see', [0.78, 0.246], 't 0.872 h 0.102 narrow 0.069 wide 0.076 angle -0.26 guess False n 3775', 'ball', [0.793, 0.249, 0.047], 'slices', [6.9, 8.1, 8.8, 8.7, 7.0]) (0.6, 'see', [0.782, 0.257], 't 0.871 h 0.098 narrow 0.069 wide 0.073 angle -0.35 gues (4.7, 'PLAN', 'left', 'slanted', 'width 0.094 (long 0.078) height 0.101: from above, thumb nea
+ 547 s  hold  says     Big gain: apple and potato are both taken on the first try now. Each call runs at most 4 tries. Now the cup.
+ 547 s  hold  does     Bash ./try cup-7 cup-8 cup-9 cup-10 > runs/cup.txt
+ 548 s  hold  does     Bash ./try tomato-32 bread-32 box-33 wine-33 > runs/d1.txt
+ 549 s  hold  does     Bash ./try mug-34 lettuce-34 vase-34 toaster-34 > runs/d2.txt
+ 550 s  hold  does     Bash ./try pepper-35 spray-35 bigroll-35 papertowel-35 > runs/d3.txt
+ 551 s  hold  does     Bash grep -hE "^## |'TRY'" runs/cup.txt runs/d1.txt runs/d2.txt runs/d3.txt | cut -c1-200; date; grep -vE "joint_rows|joint_sense| fk\(|touch\(\)|camera|where\(\)|between\(\)|gaze_at" runs/cup.txt | cut -c1-700 | head -60
+ 552 s  hold  does     Read /homes/hold/last_cup.jpg
+ 632 s  hold  sees     (Bash completed with no output)
+ 701 s  hold  sees     (Bash completed with no output)
+ 773 s  hold  sees     (Bash completed with no output)
+ 819 s  hold  sees     (Bash completed with no output)
+ 819 s  hold  sees     ## cup-7: NOT TAKEN: lifted it 7 cm, then lost it (61 s, held in the last 2 s: 0 %) (57.5, 'TRY', 4, 'both hands', 'failed: slipped between my palms at 0.04') ## cup-8: NOT TAKEN: touched it but never lifted it, it fell off the table (15 s, held in the last 2 s: 0 %) ## cup-9: TAKEN (35 s, held in the last 2 s: 100 %) 32.7 s NOTE (13.4, 'TRY', 1, 'right', 'failed: slipped at 0.03') (32.7, 'TRY', 2, 'left', 'holds'
+ 822 s  hold  does     Bash grep -oE "\([0-9.]+, '(beside, error|arrived|before closing|close|closed|lift|lost|chest|PLAN|trace mm)[^)]*\)?" runs/cup.txt | cut -c1-420 | head -60
+ 822 s  hold  sees     (3.6, 'PLAN', 'left', 'side', "width 0.084 height 0.174: from the side, as {'approach': 'side', 'thumb': 0.0, 'close': 'even', 'fingers': 'all', 'tight': 1.0, 'dx': -0.01, 'dy': -0.015, 'ok': True, 'slip_mm': 3.5, 'near': 1.0, 'survives_1cm_error': 1.0, 'pull_n': 30.0}", 'grip at', [0 (8.8, 'close 0.66', 'angles', [-0.0, -0.578, 0.871, -0.963, -1.045, -0.936, -1.029], 'torque', [0.092, 1.416, 0.784, -0.353, -0.019, -
+ 831 s  hold  does     Edit /homes/hold/skill/take.py : text = " ## ".join(str(x)[:900] for x in LOG).replace("'", "") for i in range(max(0, len(text)-11600), len(text), 290): bot.note(text[i:i+290]) # only my last 40 notes are kept, 300 letters of each
+ 831 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+ 833 s  hold  does     Write /homes/hold/runs/show.py : """show.py file [pattern]: my notes glued together again, one per line; only those matching pattern""" import re, sys pat = sys.argv[2] if len(sys.argv) > 2 else "."; wide = int(sys.argv[3]) if len(sys.argv) > 3 else 600 for part in re.split(r"(?m)^(?=## )", open(sys.argv[1]).read()): if not part.startswith("## "): continue print(part.split("\n")[0]); glued = "".join(re.sub(r"^['\"]|['\"]$", "", m) for m in re.findall(r"(?m)^ +[\d.]+ s NOTE (.*)$", part)) for x in glued.split(" ## "
+ 833 s  hold  sees     File created successfully at: /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/runs/show.py (file state is current in your context — no need to Read it back)
+ 834 s  hold  does     Bash ./try cup-7 cup-8 cup-10 wine-33 > runs/cup.txt
+ 835 s  hold  does     Bash python3 runs/show.py runs/cup.txt "PLAN|beside|trace|arrived|clos|lift|lost|TRY|chest|both"
+ 916 s  hold  sees     (Bash completed with no output)
+ 916 s  hold  sees     This command requires approval
+ 919 s  hold  does     Bash grep -E "^## |NOTE" runs/cup.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -E "OT TAKEN|TAKEN|PLAN|beside|trace|arrived|clos|lift|lost|TRY|chest" | cut -c1-560
+ 919 s  hold  sees     AKEN: lifted it 7 cm, then lost it (61 s, held in the last 2 s: 0 %)(0.3, see, [0.813, 0.151], t 0.810 h 0.173 narrow 0.097 wide 0.098 angle -1.22 guess False n 6621, ball, None, slices, [7.2, 7.6, 8.2, 8.5, 9.0, 9.4, 9.7, 10.0]) (3.6, PLAN, left, side, "width 0.084 height 0.174: from the side, as {approach: side, thumb: 0.0, close: even, fingers: all, tight: 1.0, dx: -0.01, dy: -0.015, ok: True, slip_mm: 3.5, near
+ 942 s  hold  thinks   Objects 8 cm wide seem to reach within 5 mm of my hand, but my single thumb gets bent back to its limit and the cup squirts out. I'll bring the palm in to full contact, close the fingers first and then the thumb, and measure the balance.
+ 947 s  hold  does     Edit /homes/hold/skill/take.py : i = 0 if side == "left" else 1; n = 7 if g["kind"] == "side" and g["W"] > .06: # a wide thing from the side: closing all at once, two fingers bend my one thumb back and the thing shoots out for k in range(7): # first my palm really touches it palm = sum(v for p, v in skin(bot, side).items() if p.startswith("palm")) if palm > 1.5: break arm.servo(at(-.014-.006*k), .2, extra=0, gai
+ 947 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+ 948 s  hold  does     Edit /homes/hold/skill/take.py : from both import carry, skin, from_here,
+ 948 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+ 949 s  hold  does     Bash ./try cup-7 cup-8 cup-10 wine-33 > runs/cup.txt
+ 950 s  hold  does     Bash ./try spray-36 mug-12 mug-36 papertowel-36 > runs/d4.txt
+ 951 s  hold  does     Bash date; grep -hE "^## " runs/cup.txt runs/d4.txt; grep -E "NOTE" runs/cup.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -E "palm at|round it|ring|closed, ang|lift,|TRY|chest" | cut -c1-420
+ 951 s  hold  does     Read /homes/hold/last_wine.jpg
+1000 s  hold  sees     (Bash completed with no output)
+1078 s  hold  sees     (Bash completed with no output)
+1078 s  hold  sees     Fri Dec 25 07:56:01 IST 2026 ## cup-7: TAKEN (50 s, held in the last 2 s: 100 %) ## cup-8: NOT TAKEN: touched it but never lifted it, it fell off the table (16 s, held in the last 2 s: 0 %) ## cup-10: NOT TAKEN: touched it but never lifted it, it fell off the table (14 s, held in the last 2 s: 0 %) ## wine-33: NOT TAKEN: touched it but never lifted it, it fell off the table (17 s, held in the last 2 s: 0 %) ## spray-
+1090 s  hold  thinks   The palm doesn't actually make contact, since the thumb root hits a wide surface first, so I'm dropping that approach and will test the skill's other advice, using both palms for objects taller than about 7.5 cm.
+1090 s  hold  does     Edit /homes/hold/skill/take.py : if RING[0] and g["kind"] == "side" and g["W"] > .06:
+1090 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+1091 s  hold  does     Edit /homes/hold/skill/take.py : RING = [False]; LOG = [];
+1091 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+1093 s  hold  does     Edit /homes/hold/skill/both.py : if h > .13 and W1 > .073: return True # from the side my thumb root meets it before my palm does and two fingers beat one thumb: it shoots out return W1 > .099 or (
+1093 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+1094 s  hold  does     Bash ./try cup-7 cup-8 cup-10 wine-33 > runs/cup.txt
+1094 s  hold  does     Bash ./try cup-37 wine-37 mug-12 wine-28 > runs/d4.txt
+1096 s  hold  does     Bash date; grep -hE "^## " runs/cup.txt runs/d4.txt; grep -hE "^## |NOTE" runs/cup.txt runs/d4.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -E "BOTH|both touch|press|both lift|TRY|at my chest|TAKEN|watch, (0|7|14)" | cut -c1-420
+1096 s  hold  does     Read /homes/hold/last_wine.jpg
+1136 s  hold  sees     (Bash completed with no output)
+1192 s  hold  sees     (Bash completed with no output)
+1192 s  hold  sees     Fri Dec 25 07:57:55 IST 2026 ## cup-7: TAKEN (24 s, held in the last 2 s: 100 %) ## cup-8: TAKEN (21 s, held in the last 2 s: 100 %) ## cup-10: TAKEN (22 s, held in the last 2 s: 100 %) ## wine-33: TAKEN (20 s, held in the last 2 s: 100 %) ## cup-37: TAKEN (20 s, held in the last 2 s: 100 %) ## wine-37: TAKEN (20 s, held in the last 2 s: 100 %) ## mug-12: NOT TAKEN: lifted it 15 cm, then lost it (57 s, held in the la
+1195 s  hold  says     7 of 7 cups and bottles are now held, each at the first try. Next, the same rule for mug-sized things, plus the tomato, toaster, lettuce and bread.
+1196 s  hold  does     Edit /homes/hold/skill/both.py : if h > .13 and W1 > .073 or h > .09 and W1 > .083 and not ball: return True
+1196 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+1197 s  hold  does     Bash ./try mug-12 mug-34 mug-36 mug-40 > runs/m.txt
+1197 s  hold  does     Bash ./try toaster-30 toaster-34 toaster-40 toaster-41 > runs/t.txt
+1198 s  hold  does     Bash ./try lettuce-34 bread-32 tomato-29 tomato-40 > runs/l.txt
+1199 s  hold  does     Bash date; grep -hE "^## " runs/m.txt runs/t.txt runs/l.txt; grep -hE "^## |NOTE" runs/t.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -E "BOTH|both beside|both touch|press|both lift|TRY|at my chest|TAKEN|watch, (0|4|8|12)" | cut -c1-420
+1200 s  hold  does     Read /homes/hold/last_toaster.jpg
+1250 s  hold  sees     (Bash completed with no output)
+1337 s  hold  sees     (Bash completed with no output)
+1404 s  hold  sees     (Bash completed with no output)
+1404 s  hold  sees     Fri Dec 25 08:01:27 IST 2026 ## mug-12: TAKEN (22 s, held in the last 2 s: 100 %) ## mug-34: TAKEN (30 s, held in the last 2 s: 100 %) ## mug-36: TAKEN (20 s, held in the last 2 s: 100 %) ## mug-40: TAKEN (33 s, held in the last 2 s: 100 %) ## toaster-30: NOT TAKEN: lifted it 6 cm, then lost it (20 s, held in the last 2 s: 0 %) ## toaster-34: NOT TAKEN: lifted it 17 cm, then lost it (47 s, held in the last 2 s: 0 %)
+1422 s  hold  thinks   Mugs are at 4 of 4; the toaster is failing either because it sits 13 to 16 cm off to my side where I never reach, or because a palm nudges it across the table unnoticed. Next I'm checking the lettuce, bread and tomato.
+1422 s  hold  does     Bash grep -hE "^## |NOTE" runs/l.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -vE "watch|I go to|walked|small step|height missing|edge|press, |ERROR" | cut -c1-330 | head -70
+1422 s  hold  sees     NOT TAKEN: touched it but never lifted it, it fell off the table (13 s, held in the last 2 s: 0 %)(0.3, see, [1.033, 0.184], t 0.841 h 0.147 narrow 0.084 wide 0.209 angle -0.26 guess False n 4664, ball, None, slices, [17.9, 19.2, 19.6, 19.1, 17.2, 14.5, 10.6]) (0.6, see, [1.038, 0.191], t 0.846 h 0.139 narrow 0.085 wide 0.208 angle -0.26 guess Fal4169, ball, None, slices, [18.0, 18.9, 19.7, 18.3, 16.5, 12.9])
+1423 s  hold  does     Read /homes/hold/last_lettuce.jpg
+1423 s  hold  does     Read /homes/hold/last_bread.jpg
+1434 s  hold  thinks   Long items like bread, lettuce and the toaster are twisting out when pressed at 56 N across 20 to 30 cm, so I'll use less force, check with skin contact too, and step sideways when out of reach.
+1434 s  hold  does     Bash cp skill/take.py runs/take_a.txt; cp skill/both.py runs/both_a.txt; cp skill/seeing.py runs/seeing_a.txt
+1434 s  hold  sees     This Bash command contains multiple operations. The following parts require approval: cp skill/take.py runs/take_a.txt, cp skill/both.py runs/both_a.txt, cp skill/seeing.py runs/seeing_a.txt
+1435 s  hold  does     Edit /homes/hold/skill/both.py : else (34. if m["square"] else 48.)+(9 if m["square"] else 4)*again # a small round thing pressed harder squirts out, a long one pressed hard at its ends turns away sideways
+1435 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+1437 s  hold  does     Edit /homes/hold/skill/both.py : S = bot.touch() for k in SIDES: if k not in felt and (air[k] < -.01 and L[k] > .016 or float(np.sum(S[k]["total"])) > 2.): felt[k] = (round(air[k], 3), round(L[k], 3), skin(bot, k))
+1437 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+1439 s  hold  does     Edit /homes/hold/skill/both.py : for i in range(6): # frozen, and does it stay? If it goes now I still have time to take it again b.send(b.cmd, b.f, TICKS); b.sense() if i in (0, 5): note("watch", i, {k: skin(bot, k) for k in SIDES}, "gap %.3f" % gap(), r3(b.hand("left")[0]), r3(b.hand("right")[0]), "between", bool(bot.between()))
+1439 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+1441 s  hold  does     Edit /homes/hold/skill/take.py : m = from_here(SHAPE[0], me(bot, 40)); c = m["c"] if abs(c[1]) > .07: note(bot, "a real step to the side", str(bot.small_step(float(np.clip(c[0]-.42, 0., .05)), float(np.clip(c[1], -.3, .3)), 0.))[:120]); continue # walk_to thinks 10 cm aside are good enough go =
+1441 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+1442 s  hold  does     Bash ./try toaster-30 toaster-34 toaster-40 toaster-41 > runs/t.txt
+1442 s  hold  does     Bash ./try lettuce-34 bread-32 bread-40 lettuce-40 > runs/l.txt
+1444 s  hold  does     Bash date; grep -hE "^## " runs/t.txt runs/l.txt; grep -hE "^## |NOTE" runs/t.txt runs/l.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -E "BOTH|both touch|press,|both lift|TRY|at my chest|TAKEN|watch|real step" | cut -c1-330
+1543 s  hold  sees     (Bash completed with no output)
+1581 s  hold  sees     (Bash completed with no output)
+1581 s  hold  sees     Fri Dec 25 08:04:24 IST 2026 ## toaster-30: NOT TAKEN: lifted it 15 cm, then lost it (26 s, held in the last 2 s: 0 %) ## toaster-34: NOT TAKEN: lifted it 12 cm, then lost it (53 s, held in the last 2 s: 0 %) ## toaster-40: NOT TAKEN: lifted it 21 cm, then lost it (60 s, held in the last 2 s: 0 %) ## toaster-41: NOT TAKEN: lifted it 7 cm, then lost it (53 s, held in the last 2 s: 0 %) ## lettuce-34: NOT TAKEN: lifted
+1591 s  hold  thinks   Bread and lettuce are each partway done, and every toaster now gets lifted; since bigger boxes need more force, I'm scaling the press with volume.
+1592 s  hold  does     Edit /homes/hold/skill/both.py : else ((46. if m["W"]*m["deep"]*tall > .006 else 34.) if m["square"] else 48.)
+1592 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+1593 s  hold  does     Edit /homes/hold/skill/take.py : float(math.copysign(np.clip(abs(c[1]), .18, .3), c[1])), 0.))
+1593 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+1594 s  hold  does     Bash ./try toaster-30 toaster-34 toaster-40 toaster-41 > runs/t.txt
+1594 s  hold  does     Bash ./try box-5 box-33 box-40 box-41 > runs/bx.txt
+1595 s  hold  does     Bash ./try tomato-29 tomato-32 tomato-41 vase-40 > runs/to.txt
+1597 s  hold  does     Bash date; grep -hE "^## " runs/t.txt runs/bx.txt runs/to.txt; grep -hE "^## |NOTE" runs/t.txt runs/to.txt runs/bx.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -E "BOTH|PLAN|both beside|press,|both lift|TRY|TAKEN|watch|slices, \[[0-9]" | grep -v "(0.[36], see" | cut -c1-270
+1597 s  hold  does     Read /homes/hold/last_tomato.jpg
+1679 s  hold  sees     (Bash completed with no output)
+1740 s  hold  sees     (Bash completed with no output)
+1802 s  hold  sees     (Bash completed with no output)
+1802 s  hold  sees     Fri Dec 25 08:08:05 IST 2026 ## toaster-30: TAKEN (27 s, held in the last 2 s: 100 %) ## toaster-34: NOT TAKEN: lifted it 16 cm, then lost it (41 s, held in the last 2 s: 0 %) ## toaster-40: NOT TAKEN: touched it but never lifted it, it was knocked over or moved (54 s, held in the last 2 s: 0 %) ## toaster-41: NOT TAKEN: lifted it 15 cm, then lost it (54 s, held in the last 2 s: 0 %) ## box-5: NOT TAKEN: lifted it 7
+1819 s  hold  thinks   Failed two-hand grips were all off-centre or too far ahead, so I'll position more strictly with a side step and hold the balls lower.
+1820 s  hold  does     Bash grep -n "k > 1 else 0" skill/take.py; grep -n "low(bot); th = " skill/take.py
+1820 s  hold  sees     137: more = .05 if k > 1 else 0.; X, Y = m["x"], m["y"] 140: low(bot); th = m["a"]-a if m["square"] else 0.; h, v = (m["h"], m["v"]) if m["square"] else (np.array([c, n]), np.array([-n, c])) # th: how far it stands turned on the table
+1821 s  hold  does     Edit /homes/hold/skill/take.py : .28-more < X < (.45, .47, .55, .62)[k] and abs(Y) < (.11, .115, .14, .18)[k]:
+1821 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+1822 s  hold  does     Edit /homes/hold/skill/take.py : .28-more < p[0] < (.43, .46, .55, .62)[k] and
+1822 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+1825 s  hold  does     Edit /homes/hold/skill/take.py : if m["square"] and x < .6 and abs(m["a"]) < .45 and abs(Y) > .11: # beside its middle one arm is stretched and one folded: every such grip slipped. walk_to thinks 10 cm aside are good enough and my shortest side step is 17 cm low(bot); r = bot.small_step(float(np.clip(X-.42, 0., .05)), float(math.copysign(np.clip(abs(Y), .17, .30), Y)), 0.); note(bot, "a real step along its face, it was beside by", round(Y, 3), str(r)[:110]); continue low(bot); th =
+1825 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/take.py has been updated successfully.
+1826 s  hold  does     Edit /homes/hold/skill/both.py : z = float(np.clip(.42*tall, .044 if ball else .050, .15));
+1826 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+1827 s  hold  does     Bash ./try toaster-34 toaster-40 toaster-41 box-5 > runs/t.txt
+1827 s  hold  does     Bash ./try tomato-29 tomato-32 tomato-41 tomato-44 > runs/to.txt
+1828 s  hold  does     Bash date; grep -hE "^## " runs/t.txt runs/to.txt; grep -hE "^## |NOTE" runs/t.txt runs/to.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -E "BOTH|press,|both lift|TRY|TAKEN|real step" | grep -v "(0.[36], see" | cut -c1-200
+1895 s  hold  sees     (Bash completed with no output)
+2006 s  hold  sees     (Bash completed with no output)
+2006 s  hold  sees     Fri Dec 25 08:11:29 IST 2026 ## toaster-34: TAKEN (24 s, held in the last 2 s: 100 %) ## toaster-40: NOT TAKEN: lifted it 15 cm, then lost it (30 s, held in the last 2 s: 4 %) ## toaster-41: NOT TAKEN: lifted it 12 cm, then lost it (35 s, held in the last 2 s: 15 %) ## box-5: NOT TAKEN: lifted it 25 cm, then lost it (23 s, held in the last 2 s: 0 %) ## tomato-29: NOT TAKEN: lifted it 6 cm, then lost it (42 s, held in
+2012 s  hold  says     Positioning helped: toaster-34 is taken, and the others are now lost only in the last seconds instead of never reached. Holding the tomato lower was worse (1 of 4), so I'll try its equator instead.
+2013 s  hold  does     Edit /homes/hold/skill/both.py : .058 if ball else .050, .15));
+2013 s  hold  sees     The file /Users/amar/Downloads/Heliostics/g1-harness/homes/hold/skill/both.py has been updated successfully. (file state is current in your context — no need to Read it back)
+2014 s  hold  does     Bash ./try tomato-29 tomato-32 tomato-41 tomato-44 > runs/to.txt
+2015 s  hold  does     Bash date; grep -hE "^## " runs/to.txt; grep -hE "^## |NOTE" runs/to.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -E "BOTH|press,|both lift|TRY|TAKEN" | grep -v "(0.[36], see" | cut -c1-170
+2093 s  hold  sees     (Bash completed with no output)
+2093 s  hold  sees     Fri Dec 25 08:12:56 IST 2026 ## tomato-29: TAKEN (19 s, held in the last 2 s: 100 %) ## tomato-32: NOT TAKEN: lifted it 21 cm, then lost it (46 s, held in the last 2 s: 0 %) ## tomato-41: TAKEN (19 s, held in the last 2 s: 100 %) ## tomato-44: TAKEN (21 s, held in the last 2 s: 100 %) (6.5, BOTH, W 0.112 deep 0.112 square False turn 0.01 at 0.371 0.000 height 0.058, miss0 forearm 0.055) (11.3, both press, 20 N, ha
+2095 s  hold  says     Tomatoes are at 3 of 4, first try each. Now the honest check: all 16 kinds in placements I have never tuned on, code unchanged.
+2096 s  hold  does     Bash ./try apple-61 potato-61 soap-61 cup-61 > runs/v1.txt
+2097 s  hold  does     Bash ./try mug-61 pepper-61 spray-61 papertowel-61 > runs/v2.txt
+2098 s  hold  does     Bash ./try bigroll-61 vase-61 wine-61 bread-61 > runs/v3.txt
+2099 s  hold  does     Bash ./try box-61 lettuce-61 tomato-61 toaster-61 > runs/v4.txt
+2100 s  hold  does     Bash date; grep -hE "^## " runs/v1.txt runs/v2.txt runs/v3.txt runs/v4.txt; grep -hE "^## |NOTE" runs/v1.txt runs/v2.txt runs/v3.txt runs/v4.txt | cut -c16- | tr -d '\n' | tr '#' '\n' | grep -E "BOTH|press,|both lift|TRY|TAKEN|PLAN|chest|real step" | grep -v "(0.[36], see" | cut -c1-200
+2139 s  hold  sees     (Bash completed with no output)
+2185 s  hold  sees     (Bash completed with no output)

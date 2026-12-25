@@ -1,0 +1,29 @@
+{
+ "plan": [
+  "I look once per call, take out my own feet, arms and single wrong pixels, and lay the look level on the ground I remember, so my sway does not bend it.",
+  "I put every look into the room map; near looks count more, and when five equally near looks in a row say something else, I believe the new looks.",
+  "I judge the ground on heights smoothed over the nearest cells, so grain and bumps of a few centimetres stay good, and I use the highest point of each cell to find small stones.",
+  "I call dark gaps and deep places holes, separate lumps loose, and high things tall, as agreed.",
+  "I give the direction of the orange pole from the start and its measured place after three looks with depth, from about 4.9 m.",
+  "I keep the points of the pole out of the ground map and mark only a disc of 8 cm radius as tall."
+ ],
+ "i_watch": [
+  "Difference of a look to my memory: above 3.5 cm (middle value) after levelling, the look is not used and map_ok is False; after 1 s I map the ground in view again.",
+  "A jump of more than 3 cm beyond everything remembered next to it: believed after 3 looks; called loose for 1.5 s only when it now sticks out or sinks by more than 3 cm.",
+  "A dark gap between seen ground: a hole after 2 looks.",
+  "Lean above 20 deg or tipping above 100 deg/s: I do not use this look.",
+  "Very high points within 0.40 m of the measured pole: they belong to the pole, not to the ground."
+ ],
+ "if_it_fails": [
+  "When looks do not fit my memory for 1 s, I forget the part in view and map it again.",
+  "When the pole is out of view, I keep its last measured place; when it is seen somewhere else, I believe that after 8 looks.",
+  "When a look is empty or broken, I return the remembered map with map_ok False and never leave a field out."
+ ],
+ "changed": "Main cause seen in the reports, and it is not the eyes: all five runs stalled 0.7 to 1.3 m before the pole (run 13 then also fell), about where the old legs switch to 'arrive' (below 1.2 m) and command only 0.15 m/s; in run 15 a forward command was set 82 % of the last 10 s and I moved less than 0.2 m. With the old eyes and old legs together on invented ground I reached the pole in 42 to 47 s (6 of 6); when I let commands below 0.17 m/s have no effect, 5 of 5 runs failed with stalls of 18 to 28 s although only 0.1 to 0.6 false bad cells lay within 1 m; with the new eyes that variant fails too (3 of 3). That is a likely explanation, not a proof, because the reports do not contain seen. My own faults, found in invented tests: (1) a false danger seen in 3 looks stayed 'loose' for 7 to 8 s, now at most 1.4 s; (2) the pole smeared up to 0.30 m, now at most about 0.10 m; (3) looks in which a false danger shut the way: 1 to 7 % before, 0 to 2 % now; (4) loose stones only called poor instead of loose: about half (11 to 16 of 24), now 2 to 6 of 24, and stones missed entirely 0 to 3, now 0. Harmless ground was already called good: 97.4 to 98.5 % before, 97.6 to 98.6 % now, so 'harmless ground called poor' was not the cause in my tests. Holes (20) and rocks (26): 0 missed before and now. One call takes about 8 ms on a calm machine.",
+ "unsure": [
+  "Whether the real ground and depth picture are as I invented them; I could not see what I really saw in the five runs.",
+  "Whether something real that my tests lack (for example my swinging feet in the picture) made false danger at x 1.2 in run 14 or at the start in run 13; writing the number of cells of kind 3 to 5 within 1 m into the report would settle it.",
+  "Whether loose stones smaller than about 4 cm radius are always told from a harmless bump.",
+  "Whether legs that walk faster (0.35 to 0.5 m/s) sway more than the 5 deg I tested."
+ ]
+}

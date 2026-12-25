@@ -1,0 +1,46 @@
+{
+ "plan": [
+  "I stand for 1 s with lift 0.12, period 1.1 and crouch 0 while the eyes fill the first map.",
+  "I walk the first 0.4 m slowly (command 0.15, really about 0.13 m/s) and learn my usual lean and tremble.",
+  "Twice a second I plan the long way on a 10 cm grid where the tracks of BOTH feet, 0.12 m left and right of the body line, lie on good ground and the body has 0.30 m room beside tall things.",
+  "Every 0.1 s I compare about 80 small choices of speed, sideways and turn, predict the next four landings of each with the really measured speeds and the 0.25 s delay, and take the one whose whole soles plus 4 cm land best.",
+  "I walk with command 0.22 (really about 0.20) on good ground and 0.15 where a landing is poor, raised, lowered or near something bad.",
+  "I set foot_height for each foot from the map before it lifts, and lift 0.16 instead of 0.12 before a raised spot.",
+  "When no next step is good I stand still instead of stepping on the spot, because stepping carries me backwards.",
+  "Below 1.2 m from the measured pole I go slowly, stop at 0.50 m so that I roll to about 0.45 m, stand, and say done after 1 s of calm.",
+  "At 80 s I stand on ground that carries me and honestly note not_reached."
+ ],
+ "i_watch": [
+  "Kind of ground under each planned sole: never on purpose on unknown, loose, hole or tall; a sole more than one third unknown counts as forbidden",
+  "Height change from one landing to the next: costs from 0.02 m, strongly from 0.06 m, forbidden above 0.10 m",
+  "Loose or tall things half way through the swing of a foot, because the foot really rises only about 7 cm",
+  "Lean more than 15 deg away from my usual lean",
+  "Tipping above 60 deg/s (or 1.6 times my usual tremble, at most 95) that lasts 3 samples of 0.02 s or adds to a lean above 6 deg",
+  "Progress: less than 0.10 m and less than 0.35 rad in 3 s, or no shorter way left for 10 s",
+  "How far a command really carries me and how stepping on the spot drifts, measured again with bot.where over each whole step",
+  "map_ok False for more than 1 s",
+  "Distance to the pole: 0.50 m stop, 0.35 to 0.60 m counts as there",
+  "The clock: 80 s"
+ ],
+ "if_it_fails": [
+  "Tipping: I step towards the fall for about 0.3 s, then step on the spot until 0.5 s calm (lean below 8 deg, tipping below 25 deg/s or my usual tremble), and avoid that landing spot for 15 s",
+  "Still crooked after 4 s: I take part of the lean as usual and walk off the spot",
+  "Stuck: I go back about 0.10 m over known ground, block the spot for 25 s and plan another way",
+  "Stuck at the same place again: I forget my blocks, turn about 0.55 rad to both sides to look, then accept poor but never bad spots for a while",
+  "No way over allowed ground: I look to both sides, plan again, and otherwise stay standing",
+  "Pole not seen after 3 m, or not at the guessed place: I look around, then search a little farther and to the sides; I never arrive on a guess",
+  "Map missing or not ok for 1 s: I stand until it is good again",
+  "Stopped too near, too far or not calm: I correct and stand again"
+ ],
+ "changed": "first version. Different from the coordinator's plan because of the measured body: crouch 0 instead of 0.04; commanded 0.15 where the plan says 0.12 m/s (smallest forward command that works, really 0.13); backing off uses command -0.30 (really -0.18; -0.20 does nothing), which is above the 0.25 command limit but below it in real speed; sideways alone uses 0.20 (really 0.10; 0.10 alone does nothing), sideways 0.10 only together with walking forward; lift 0.16 instead of 0.15 before raised spots; standing instead of stepping on the spot while waiting or when the map is lost, because stepping on the spot drifts; turning on the spot is mixed with short forward steps against the drift.",
+ "unsure": [
+  "Whether the speeds measured on a flat floor hold on rough ground, with lift 0.16, and with small turns and sideways parts at command 0.15",
+  "Whether my predicted landing spots are right: I assume a foot lands ahead of the body by half its stance and 0.12 m to the side, and I cannot feel the real place",
+  "Whether foot_height works on real height differences and which foot 'under my feet now' means",
+  "Whether 15 deg and 60 deg/s are early enough, and whether stepping towards the fall saves me; my own test cannot fall, it only checks that the reflex starts and ends",
+  "Whether stand() is safe in the middle of a step on uneven ground, and how far I then roll on",
+  "Whether a single forbidden map cell is a wrong pixel (I treat it as poor) or a real small stone",
+  "How wide the eyes really mark stones and holes; with very dense stones, 4 of 20 of my invented courses ran out of time",
+  "Which way stepping and turning on the spot drift sideways; I learn it on the way"
+ ]
+}

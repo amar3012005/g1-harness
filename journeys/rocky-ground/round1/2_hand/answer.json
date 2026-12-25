@@ -1,0 +1,23 @@
+{
+ "plan": [
+  "At the first call I close both hands halfway (0.5, 0.5), so no finger sticks out and none is clenched.",
+  "I remember in mem['hand'] that I sent it, and I send nothing more for the whole run.",
+  "I stay half closed in every phase, also while recovering and beside the pole, because I hold nothing and do not grip the pole.",
+  "If we do fall, I land with the fingers already tucked in and do not try to move them on the way down."
+ ],
+ "i_watch": [
+  "Only whether my grip has been sent: if mem['hand']['grip'] is not 0.5, I send 0.5 for both hands once.",
+  "Lean and tipping I leave to legs and arm: there is no number at which I change my grip."
+ ],
+ "if_it_fails": [
+  "If my memory entry is missing or broken, I create it anew and send the same grip again, which changes nothing in the body.",
+  "If bot raises RuntimeError the run is over, and I let it through.",
+  "If the reports show fingers hitting the ground, a rock or the pole, I try another fixed grip next round, sent at the start."
+ ],
+ "changed": "first version",
+ "unsure": [
+  "Whether half closed protects the fingers better than a full fist when we fall; I have no feeling in the hands to tell me.",
+  "Whether the fingers really reach and keep half closed after one command, since I get no answer back.",
+  "Whether the half closed hands touch the thighs or the pole when the arms are close."
+ ]
+}

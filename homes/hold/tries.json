@@ -1,0 +1,2362 @@
+[
+ {
+  "world": "table-apple-1",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 5.1,
+  "version": 1,
+  "at": 1798151716.723349
+ },
+ {
+  "world": "table-spray-2",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 4.5,
+  "version": 1,
+  "at": 1798151719.7229319
+ },
+ {
+  "world": "table-papertowel-3",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 5.5,
+  "version": 1,
+  "at": 1798151722.535009
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 4.7,
+  "version": 1,
+  "at": 1798151726.929722
+ },
+ {
+  "world": "table-apple-1",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 101.0,
+  "version": 2,
+  "at": 1798151875.913599
+ },
+ {
+  "world": "table-spray-2",
+  "ok": true,
+  "why": "taken",
+  "seconds": 36.7,
+  "version": 2,
+  "at": 1798151886.24416
+ },
+ {
+  "world": "table-papertowel-3",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 101.0,
+  "version": 2,
+  "at": 1798151913.387413
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "lifted it 6 cm, then lost it",
+  "seconds": 101.0,
+  "version": 2,
+  "at": 1798151937.443087
+ },
+ {
+  "world": "table-apple-1",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 101.0,
+  "version": 3,
+  "at": 1798152017.849279
+ },
+ {
+  "world": "table-papertowel-3",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 101.0,
+  "version": 3,
+  "at": 1798152044.982033
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 95.0,
+  "version": 3,
+  "at": 1798152066.8675451
+ },
+ {
+  "world": "table-soap-5",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 101.0,
+  "version": 3,
+  "at": 1798152089.1349802
+ },
+ {
+  "world": "table-apple-1",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 101.0,
+  "version": 4,
+  "at": 1798152183.219938
+ },
+ {
+  "world": "table-papertowel-3",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 92.8,
+  "version": 4,
+  "at": 1798152203.85713
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 101.0,
+  "version": 4,
+  "at": 1798152226.5043032
+ },
+ {
+  "world": "table-spray-2",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 101.0,
+  "version": 4,
+  "at": 1798152246.214308
+ },
+ {
+  "world": "table-apple-1",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 76.7,
+  "version": 5,
+  "at": 1798152344.148606
+ },
+ {
+  "world": "table-papertowel-3",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 79.6,
+  "version": 5,
+  "at": 1798152360.965716
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 83.1,
+  "version": 5,
+  "at": 1798152380.5219
+ },
+ {
+  "world": "table-spray-2",
+  "ok": false,
+  "why": "lifted it 6 cm, then lost it",
+  "seconds": 65.3,
+  "version": 5,
+  "at": 1798152394.573206
+ },
+ {
+  "world": "table-apple-1",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 54.1,
+  "version": 6,
+  "at": 1798152472.818013
+ },
+ {
+  "world": "table-papertowel-3",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 27.1,
+  "version": 6,
+  "at": 1798152479.743758
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 24.4,
+  "version": 6,
+  "at": 1798152488.203991
+ },
+ {
+  "world": "table-spray-2",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 34.3,
+  "version": 6,
+  "at": 1798152496.975391
+ },
+ {
+  "world": "table-apple-1",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 32.9,
+  "version": 7,
+  "at": 1798152569.29603
+ },
+ {
+  "world": "table-papertowel-3",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 37.5,
+  "version": 7,
+  "at": 1798152585.2480462
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 56.5,
+  "version": 7,
+  "at": 1798152606.4542441
+ },
+ {
+  "world": "table-spray-2",
+  "ok": false,
+  "why": "I fell",
+  "seconds": 2.1,
+  "version": 7,
+  "at": 1798152610.167295
+ },
+ {
+  "world": "table-apple-1",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 31.5,
+  "version": 8,
+  "at": 1798152697.46669
+ },
+ {
+  "world": "table-papertowel-3",
+  "ok": true,
+  "why": "taken",
+  "seconds": 41.1,
+  "version": 8,
+  "at": 1798152711.978071
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "touched it but never lifted it",
+  "seconds": 34.0,
+  "version": 8,
+  "at": 1798152725.2492092
+ },
+ {
+  "world": "table-spray-2",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 23.5,
+  "version": 8,
+  "at": 1798152734.1427321
+ },
+ {
+  "world": "table-apple-6",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 24.0,
+  "version": 9,
+  "at": 1798152766.886537
+ },
+ {
+  "world": "table-cup-7",
+  "ok": true,
+  "why": "taken",
+  "seconds": 33.1,
+  "version": 9,
+  "at": 1798152778.9008052
+ },
+ {
+  "world": "table-bigroll-8",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 29.2,
+  "version": 9,
+  "at": 1798152786.708996
+ },
+ {
+  "world": "table-spray-9",
+  "ok": true,
+  "why": "taken",
+  "seconds": 32.3,
+  "version": 9,
+  "at": 1798152795.3061278
+ },
+ {
+  "world": "table-apple-6",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 32.2,
+  "version": 10,
+  "at": 1798152821.3131351
+ },
+ {
+  "world": "table-pepper-10",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 25.1,
+  "version": 10,
+  "at": 1798152827.980881
+ },
+ {
+  "world": "table-bigroll-8",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 32.8,
+  "version": 10,
+  "at": 1798152838.7508328
+ },
+ {
+  "world": "table-potato-11",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 27.4,
+  "version": 10,
+  "at": 1798152846.161589
+ },
+ {
+  "world": "table-apple-20",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 92.5,
+  "version": 11,
+  "at": 1798153918.9903412
+ },
+ {
+  "world": "table-spray-21",
+  "ok": true,
+  "why": "taken",
+  "seconds": 49.0,
+  "version": 11,
+  "at": 1798153944.09059
+ },
+ {
+  "world": "table-soap-22",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 84.2,
+  "version": 11,
+  "at": 1798153961.2739031
+ },
+ {
+  "world": "table-bigroll-23",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 70.6,
+  "version": 11,
+  "at": 1798153980.266697
+ },
+ {
+  "world": "table-apple-6",
+  "ok": false,
+  "why": "lifted it 10 cm, then lost it",
+  "seconds": 72.1,
+  "version": 12,
+  "at": 1798154092.2879019
+ },
+ {
+  "world": "table-cup-7",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 54.5,
+  "version": 12,
+  "at": 1798154108.7081401
+ },
+ {
+  "world": "table-pepper-10",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.3,
+  "version": 12,
+  "at": 1798154116.7978501
+ },
+ {
+  "world": "table-papertowel-3",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.2,
+  "version": 12,
+  "at": 1798154124.346733
+ },
+ {
+  "world": "table-apple-6",
+  "ok": true,
+  "why": "taken",
+  "seconds": 42.2,
+  "version": 13,
+  "at": 1798154195.0183969
+ },
+ {
+  "world": "table-cup-7",
+  "ok": true,
+  "why": "taken",
+  "seconds": 26.7,
+  "version": 13,
+  "at": 1798154207.1320179
+ },
+ {
+  "world": "table-bigroll-8",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 47.2,
+  "version": 13,
+  "at": 1798154226.2279592
+ },
+ {
+  "world": "table-spray-9",
+  "ok": true,
+  "why": "taken",
+  "seconds": 21.6,
+  "version": 13,
+  "at": 1798154237.071999
+ },
+ {
+  "world": "table-spray-2",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 2.0,
+  "version": 14,
+  "at": 1798154277.3259299
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 2.0,
+  "version": 14,
+  "at": 1798154279.951317
+ },
+ {
+  "world": "table-potato-12",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 2.0,
+  "version": 14,
+  "at": 1798154281.671854
+ },
+ {
+  "world": "table-soap-13",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 2.0,
+  "version": 14,
+  "at": 1798154283.2384892
+ },
+ {
+  "world": "table-spray-2",
+  "ok": false,
+  "why": "touched it but never lifted it",
+  "seconds": 52.4,
+  "version": 15,
+  "at": 1798154311.061728
+ },
+ {
+  "world": "table-bigroll-4",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 66.2,
+  "version": 15,
+  "at": 1798154335.827359
+ },
+ {
+  "world": "table-potato-12",
+  "ok": true,
+  "why": "taken",
+  "seconds": 31.5,
+  "version": 15,
+  "at": 1798154347.312023
+ },
+ {
+  "world": "table-soap-13",
+  "ok": true,
+  "why": "taken",
+  "seconds": 53.0,
+  "version": 15,
+  "at": 1798154364.9981089
+ },
+ {
+  "world": "table-spray-14",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 6.6,
+  "version": 16,
+  "at": 1798154417.363889
+ },
+ {
+  "world": "table-bigroll-15",
+  "ok": true,
+  "why": "taken",
+  "seconds": 62.2,
+  "version": 16,
+  "at": 1798154452.5463629
+ },
+ {
+  "world": "table-papertowel-16",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 38.7,
+  "version": 16,
+  "at": 1798154468.607862
+ },
+ {
+  "world": "table-cup-17",
+  "ok": false,
+  "why": "lifted it 9 cm, then lost it",
+  "seconds": 77.2,
+  "version": 16,
+  "at": 1798154496.351989
+ },
+ {
+  "world": "table-cup-17",
+  "ok": false,
+  "why": "lifted it 25 cm, then lost it",
+  "seconds": 97.5,
+  "version": 17,
+  "at": 1798154609.4885278
+ },
+ {
+  "world": "table-bigroll-15",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 87.7,
+  "version": 17,
+  "at": 1798154638.37186
+ },
+ {
+  "world": "table-spray-2",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.6,
+  "version": 17,
+  "at": 1798154684.799823
+ },
+ {
+  "world": "table-papertowel-24",
+  "ok": true,
+  "why": "taken",
+  "seconds": 41.5,
+  "version": 17,
+  "at": 1798154710.50821
+ },
+ {
+  "world": "table-cup-17",
+  "ok": true,
+  "why": "taken",
+  "seconds": 22.1,
+  "version": 18,
+  "at": 1798154793.8921092
+ },
+ {
+  "world": "table-bigroll-15",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 69.2,
+  "version": 18,
+  "at": 1798154815.3723059
+ },
+ {
+  "world": "table-papertowel-24",
+  "ok": true,
+  "why": "taken",
+  "seconds": 23.0,
+  "version": 18,
+  "at": 1798154827.409483
+ },
+ {
+  "world": "table-soap-22",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 80.2,
+  "version": 18,
+  "at": 1798154850.0419898
+ },
+ {
+  "world": "table-bigroll-15",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 83.0,
+  "version": 19,
+  "at": 1798154918.0170581
+ },
+ {
+  "world": "table-apple-1",
+  "ok": true,
+  "why": "taken",
+  "seconds": 25.2,
+  "version": 19,
+  "at": 1798154948.809147
+ },
+ {
+  "world": "table-pepper-25",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 35.5,
+  "version": 19,
+  "at": 1798154966.506738
+ },
+ {
+  "world": "table-soap-26",
+  "ok": true,
+  "why": "taken",
+  "seconds": 27.3,
+  "version": 19,
+  "at": 1798154990.0482838
+ },
+ {
+  "world": "table-bigroll-15",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 73.9,
+  "version": 20,
+  "at": 1798155106.4095428
+ },
+ {
+  "world": "table-bigroll-8",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 69.8,
+  "version": 20,
+  "at": 1798155224.4922261
+ },
+ {
+  "world": "table-potato-9",
+  "ok": true,
+  "why": "taken",
+  "seconds": 61.8,
+  "version": 20,
+  "at": 1798155332.846615
+ },
+ {
+  "world": "table-pepper-7",
+  "ok": true,
+  "why": "taken",
+  "seconds": 22.1,
+  "version": 20,
+  "at": 1798155342.596023
+ },
+ {
+  "world": "table-bigroll-30",
+  "ok": true,
+  "why": "taken",
+  "seconds": 55.7,
+  "version": 21,
+  "at": 1798155448.580417
+ },
+ {
+  "world": "table-potato-31",
+  "ok": true,
+  "why": "taken",
+  "seconds": 36.7,
+  "version": 21,
+  "at": 1798155463.930201
+ },
+ {
+  "world": "table-cup-32",
+  "ok": true,
+  "why": "taken",
+  "seconds": 84.1,
+  "version": 21,
+  "at": 1798155519.9750028
+ },
+ {
+  "world": "table-spray-33",
+  "ok": true,
+  "why": "taken",
+  "seconds": 23.1,
+  "version": 21,
+  "at": 1798155533.078749
+ },
+ {
+  "world": "table-cup-34",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 3.4,
+  "version": 22,
+  "at": 1798155550.715724
+ },
+ {
+  "world": "table-apple-35",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 3.3,
+  "version": 22,
+  "at": 1798155553.903085
+ },
+ {
+  "world": "table-soap-36",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 4.1,
+  "version": 22,
+  "at": 1798155556.615516
+ },
+ {
+  "world": "table-pepper-37",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 3.4,
+  "version": 22,
+  "at": 1798155559.931875
+ },
+ {
+  "world": "table-cup-34",
+  "ok": true,
+  "why": "taken",
+  "seconds": 34.1,
+  "version": 23,
+  "at": 1798155600.169688
+ },
+ {
+  "world": "table-apple-41",
+  "ok": true,
+  "why": "taken",
+  "seconds": 30.2,
+  "version": 24,
+  "at": 1798155618.80239
+ },
+ {
+  "world": "table-soap-42",
+  "ok": true,
+  "why": "taken",
+  "seconds": 22.3,
+  "version": 24,
+  "at": 1798155632.5023801
+ },
+ {
+  "world": "table-bigroll-43",
+  "ok": false,
+  "why": "lifted it 15 cm, then lost it",
+  "seconds": 68.1,
+  "version": 24,
+  "at": 1798155677.9155781
+ },
+ {
+  "world": "table-papertowel-44",
+  "ok": true,
+  "why": "taken",
+  "seconds": 30.1,
+  "version": 24,
+  "at": 1798155693.8038661
+ },
+ {
+  "world": "table-vase-1",
+  "ok": false,
+  "why": "touched it but never lifted it",
+  "seconds": 79.5,
+  "version": 25,
+  "at": 1798155979.153457
+ },
+ {
+  "world": "table-vase-1",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 101.0,
+  "version": 26,
+  "at": 1798156087.502142
+ },
+ {
+  "world": "table-vase-2",
+  "ok": true,
+  "why": "taken",
+  "seconds": 16.3,
+  "version": 27,
+  "at": 1798156517.316622
+ },
+ {
+  "world": "table-cup-45",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 55.3,
+  "version": 28,
+  "at": 1798156583.566487
+ },
+ {
+  "world": "table-box-5",
+  "ok": false,
+  "why": "touched it but never lifted it",
+  "seconds": 38.8,
+  "version": 29,
+  "at": 1798156696.5838988
+ },
+ {
+  "world": "table-bread-51",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 56.2,
+  "version": 30,
+  "at": 1798162149.4067378
+ },
+ {
+  "world": "table-toaster-52",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 43.4,
+  "version": 31,
+  "at": 1798162183.5805771
+ },
+ {
+  "world": "table-toaster-53",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 40.2,
+  "version": 32,
+  "at": 1798162273.502319
+ },
+ {
+  "world": "table-bread-54",
+  "ok": false,
+  "why": "lifted it 7 cm, then lost it",
+  "seconds": 52.2,
+  "version": 33,
+  "at": 1798162312.239418
+ },
+ {
+  "world": "table-toaster-55",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 58.9,
+  "version": 33,
+  "at": 1798162337.9938262
+ },
+ {
+  "world": "table-tomato-56",
+  "ok": false,
+  "why": "touched it but never lifted it",
+  "seconds": 52.0,
+  "version": 33,
+  "at": 1798162355.6207008
+ },
+ {
+  "world": "table-wine-57",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 24.2,
+  "version": 33,
+  "at": 1798162370.053483
+ },
+ {
+  "world": "table-bread-58",
+  "ok": false,
+  "why": "lifted it 8 cm, then lost it",
+  "seconds": 43.6,
+  "version": 34,
+  "at": 1798162443.561515
+ },
+ {
+  "world": "table-toaster-59",
+  "ok": false,
+  "why": "lifted it 18 cm, then lost it",
+  "seconds": 18.1,
+  "version": 34,
+  "at": 1798162452.12333
+ },
+ {
+  "world": "table-tomato-60",
+  "ok": false,
+  "why": "lifted it 18 cm, then lost it",
+  "seconds": 45.9,
+  "version": 34,
+  "at": 1798162469.116371
+ },
+ {
+  "world": "table-wine-61",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 42.9,
+  "version": 34,
+  "at": 1798162491.943043
+ },
+ {
+  "world": "table-bread-62",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 55.3,
+  "version": 35,
+  "at": 1798162570.303864
+ },
+ {
+  "world": "table-toaster-63",
+  "ok": false,
+  "why": "lifted it 19 cm, then lost it",
+  "seconds": 15.9,
+  "version": 35,
+  "at": 1798162581.218248
+ },
+ {
+  "world": "table-tomato-64",
+  "ok": false,
+  "why": "lifted it 27 cm, then lost it",
+  "seconds": 33.6,
+  "version": 35,
+  "at": 1798162596.633706
+ },
+ {
+  "world": "table-wine-65",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 48.6,
+  "version": 35,
+  "at": 1798162621.3763041
+ },
+ {
+  "world": "table-bread-66",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 43.5,
+  "version": 36,
+  "at": 1798162755.629566
+ },
+ {
+  "world": "table-toaster-67",
+  "ok": false,
+  "why": "lifted it 14 cm, then lost it",
+  "seconds": 20.7,
+  "version": 36,
+  "at": 1798162765.3684502
+ },
+ {
+  "world": "table-tomato-68",
+  "ok": true,
+  "why": "taken",
+  "seconds": 26.5,
+  "version": 36,
+  "at": 1798162776.628903
+ },
+ {
+  "world": "table-wine-69",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 54.9,
+  "version": 36,
+  "at": 1798162797.222254
+ },
+ {
+  "world": "table-bread-70",
+  "ok": false,
+  "why": "touched it but never lifted it",
+  "seconds": 54.7,
+  "version": 37,
+  "at": 1798162871.1388102
+ },
+ {
+  "world": "table-toaster-71",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 46.3,
+  "version": 37,
+  "at": 1798162896.2739189
+ },
+ {
+  "world": "table-wine-72",
+  "ok": true,
+  "why": "taken",
+  "seconds": 52.8,
+  "version": 37,
+  "at": 1798162917.5962691
+ },
+ {
+  "world": "table-mug-73",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 51.6,
+  "version": 37,
+  "at": 1798162944.951285
+ },
+ {
+  "world": "table-bread-74",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 52.7,
+  "version": 38,
+  "at": 1798163019.806138
+ },
+ {
+  "world": "table-toaster-75",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 52.1,
+  "version": 38,
+  "at": 1798163048.8970282
+ },
+ {
+  "world": "table-lettuce-76",
+  "ok": false,
+  "why": "lifted it 13 cm, then lost it",
+  "seconds": 51.1,
+  "version": 38,
+  "at": 1798163071.4572642
+ },
+ {
+  "world": "table-mug-77",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.1,
+  "version": 38,
+  "at": 1798163080.5258849
+ },
+ {
+  "world": "table-bread-78",
+  "ok": false,
+  "why": "lifted it 8 cm, then lost it",
+  "seconds": 55.0,
+  "version": 39,
+  "at": 1798163143.9628952
+ },
+ {
+  "world": "table-toaster-79",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 51.5,
+  "version": 39,
+  "at": 1798163164.556672
+ },
+ {
+  "world": "table-lettuce-80",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 54.6,
+  "version": 39,
+  "at": 1798163183.249753
+ },
+ {
+  "world": "table-vase-81",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 48.6,
+  "version": 39,
+  "at": 1798163196.8835762
+ },
+ {
+  "world": "table-bread-82",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 29.3,
+  "version": 40,
+  "at": 1798163338.467818
+ },
+ {
+  "world": "table-toaster-83",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 54.4,
+  "version": 40,
+  "at": 1798163365.0144682
+ },
+ {
+  "world": "table-lettuce-84",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 23.0,
+  "version": 40,
+  "at": 1798163374.890015
+ },
+ {
+  "world": "table-vase-85",
+  "ok": false,
+  "why": "lifted it 17 cm, then lost it",
+  "seconds": 17.8,
+  "version": 40,
+  "at": 1798163382.520743
+ },
+ {
+  "world": "table-bread-86",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 57.8,
+  "version": 41,
+  "at": 1798163434.3611252
+ },
+ {
+  "world": "table-toaster-87",
+  "ok": false,
+  "why": "lifted it 12 cm, then lost it",
+  "seconds": 48.8,
+  "version": 41,
+  "at": 1798163457.123074
+ },
+ {
+  "world": "table-lettuce-88",
+  "ok": false,
+  "why": "lifted it 9 cm, then lost it",
+  "seconds": 46.0,
+  "version": 41,
+  "at": 1798163473.523476
+ },
+ {
+  "world": "table-vase-89",
+  "ok": false,
+  "why": "lifted it 12 cm, then lost it",
+  "seconds": 46.6,
+  "version": 41,
+  "at": 1798163501.7371678
+ },
+ {
+  "world": "table-lettuce-90",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.3,
+  "version": 42,
+  "at": 1798163536.430539
+ },
+ {
+  "world": "table-toaster-91",
+  "ok": false,
+  "why": "lifted it 8 cm, then lost it",
+  "seconds": 59.6,
+  "version": 42,
+  "at": 1798163561.210995
+ },
+ {
+  "world": "table-tomato-92",
+  "ok": false,
+  "why": "lifted it 23 cm, then lost it",
+  "seconds": 56.6,
+  "version": 42,
+  "at": 1798163590.088202
+ },
+ {
+  "world": "table-vase-93",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.2,
+  "version": 42,
+  "at": 1798163660.2687402
+ },
+ {
+  "world": "table-tomato-94",
+  "ok": true,
+  "why": "taken",
+  "seconds": 40.4,
+  "version": 43,
+  "at": 1798163769.086356
+ },
+ {
+  "world": "table-toaster-95",
+  "ok": false,
+  "why": "lifted it 9 cm, then lost it",
+  "seconds": 56.5,
+  "version": 43,
+  "at": 1798163804.192522
+ },
+ {
+  "world": "table-bread-96",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 59.9,
+  "version": 43,
+  "at": 1798163838.436634
+ },
+ {
+  "world": "table-spray-97",
+  "ok": true,
+  "why": "taken",
+  "seconds": 15.6,
+  "version": 43,
+  "at": 1798163846.51526
+ },
+ {
+  "world": "table-lettuce-98",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.9,
+  "version": 44,
+  "at": 1798163911.939279
+ },
+ {
+  "world": "table-toaster-99",
+  "ok": true,
+  "why": "taken",
+  "seconds": 42.5,
+  "version": 44,
+  "at": 1798163933.813789
+ },
+ {
+  "world": "table-bread-1",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 44.3,
+  "version": 44,
+  "at": 1798163953.801854
+ },
+ {
+  "world": "table-box-2",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 7.1,
+  "version": 44,
+  "at": 1798163957.92699
+ },
+ {
+  "world": "table-box-3",
+  "ok": false,
+  "why": "lifted it 11 cm, then lost it",
+  "seconds": 21.7,
+  "version": 45,
+  "at": 1798163997.309931
+ },
+ {
+  "world": "table-toaster-6",
+  "ok": true,
+  "why": "taken",
+  "seconds": 31.7,
+  "version": 45,
+  "at": 1798164012.233493
+ },
+ {
+  "world": "table-bread-7",
+  "ok": true,
+  "why": "taken",
+  "seconds": 16.0,
+  "version": 45,
+  "at": 1798164019.91233
+ },
+ {
+  "world": "table-vase-8",
+  "ok": true,
+  "why": "taken",
+  "seconds": 33.2,
+  "version": 45,
+  "at": 1798164035.292106
+ },
+ {
+  "world": "table-box-9",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 14.3,
+  "version": 46,
+  "at": 1798164068.347425
+ },
+ {
+  "world": "table-vase-10",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.0,
+  "version": 46,
+  "at": 1798164076.216875
+ },
+ {
+  "world": "table-bigroll-11",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.8,
+  "version": 46,
+  "at": 1798164084.911542
+ },
+ {
+  "world": "table-mug-12",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.1,
+  "version": 46,
+  "at": 1798164093.283895
+ },
+ {
+  "world": "table-box-13",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 40.5,
+  "version": 47,
+  "at": 1798164126.667039
+ },
+ {
+  "world": "table-toaster-14",
+  "ok": false,
+  "why": "lifted it 16 cm, then lost it",
+  "seconds": 17.5,
+  "version": 47,
+  "at": 1798164135.2207649
+ },
+ {
+  "world": "table-bread-15",
+  "ok": false,
+  "why": "lifted it 9 cm, then lost it",
+  "seconds": 47.1,
+  "version": 47,
+  "at": 1798164152.444727
+ },
+ {
+  "world": "table-papertowel-16",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.1,
+  "version": 47,
+  "at": 1798164162.98785
+ },
+ {
+  "world": "table-box-17",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.3,
+  "version": 48,
+  "at": 1798164217.658185
+ },
+ {
+  "world": "table-toaster-18",
+  "ok": false,
+  "why": "lifted it 17 cm, then lost it",
+  "seconds": 50.5,
+  "version": 48,
+  "at": 1798164243.443008
+ },
+ {
+  "world": "table-bread-19",
+  "ok": true,
+  "why": "taken",
+  "seconds": 16.4,
+  "version": 48,
+  "at": 1798164251.0549068
+ },
+ {
+  "world": "table-vase-20",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.4,
+  "version": 48,
+  "at": 1798164258.819444
+ },
+ {
+  "world": "table-box-21",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.9,
+  "version": 49,
+  "at": 1798164282.363039
+ },
+ {
+  "world": "table-toaster-22",
+  "ok": false,
+  "why": "lifted it 17 cm, then lost it",
+  "seconds": 17.3,
+  "version": 49,
+  "at": 1798164290.426938
+ },
+ {
+  "world": "table-bread-23",
+  "ok": true,
+  "why": "taken",
+  "seconds": 16.8,
+  "version": 49,
+  "at": 1798164298.6258402
+ },
+ {
+  "world": "table-lettuce-24",
+  "ok": true,
+  "why": "taken",
+  "seconds": 15.8,
+  "version": 49,
+  "at": 1798164306.225657
+ },
+ {
+  "world": "table-tomato-25",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 51.2,
+  "version": 50,
+  "at": 1798164344.1713269
+ },
+ {
+  "world": "table-toaster-26",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 15.1,
+  "version": 50,
+  "at": 1798164354.135697
+ },
+ {
+  "world": "table-toaster-27",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 39.2,
+  "version": 50,
+  "at": 1798164378.71547
+ },
+ {
+  "world": "table-wine-28",
+  "ok": false,
+  "why": "lifted it 8 cm, then lost it",
+  "seconds": 32.5,
+  "version": 50,
+  "at": 1798164392.270328
+ },
+ {
+  "world": "table-tomato-29",
+  "ok": false,
+  "why": "lifted it 17 cm, then lost it",
+  "seconds": 17.3,
+  "version": 51,
+  "at": 1798164432.4102201
+ },
+ {
+  "world": "table-toaster-30",
+  "ok": false,
+  "why": "lifted it 14 cm, then lost it",
+  "seconds": 20.6,
+  "version": 51,
+  "at": 1798164441.9087548
+ },
+ {
+  "world": "table-bread-31",
+  "ok": true,
+  "why": "taken",
+  "seconds": 24.5,
+  "version": 51,
+  "at": 1798164451.523016
+ },
+ {
+  "world": "table-toaster-30",
+  "ok": false,
+  "why": "lifted it 14 cm, then lost it",
+  "seconds": 20.6,
+  "version": 52,
+  "at": 1798164511.730767
+ },
+ {
+  "world": "table-cup-7",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 50.7,
+  "version": 53,
+  "at": 1798164537.4573069
+ },
+ {
+  "world": "table-tomato-29",
+  "ok": false,
+  "why": "lifted it 17 cm, then lost it",
+  "seconds": 17.3,
+  "version": 54,
+  "at": 1798164566.6060438
+ },
+ {
+  "world": "table-bread-31",
+  "ok": true,
+  "why": "taken",
+  "seconds": 24.5,
+  "version": 54,
+  "at": 1798164576.4908512
+ },
+ {
+  "world": "table-box-5",
+  "ok": false,
+  "why": "lifted it 8 cm, then lost it",
+  "seconds": 33.5,
+  "version": 54,
+  "at": 1798164595.895801
+ },
+ {
+  "world": "table-wine-28",
+  "ok": false,
+  "why": "lifted it 8 cm, then lost it",
+  "seconds": 32.5,
+  "version": 54,
+  "at": 1798164610.2983942
+ },
+ {
+  "world": "table-mug-12",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.1,
+  "version": 55,
+  "at": 1798164620.6430972
+ },
+ {
+  "world": "table-lettuce-24",
+  "ok": true,
+  "why": "taken",
+  "seconds": 16.4,
+  "version": 55,
+  "at": 1798164628.4894762
+ },
+ {
+  "world": "table-vase-20",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.0,
+  "version": 55,
+  "at": 1798164636.324787
+ },
+ {
+  "world": "table-papertowel-16",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.1,
+  "version": 55,
+  "at": 1798164644.042486
+ },
+ {
+  "world": "table-spray-97",
+  "ok": true,
+  "why": "taken",
+  "seconds": 15.6,
+  "version": 56,
+  "at": 1798164653.3698812
+ },
+ {
+  "world": "table-apple-3",
+  "ok": false,
+  "why": "lifted it 19 cm, then lost it",
+  "seconds": 47.3,
+  "version": 56,
+  "at": 1798164674.959884
+ },
+ {
+  "world": "table-potato-4",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 15.3,
+  "version": 56,
+  "at": 1798164682.2339342
+ },
+ {
+  "world": "table-pepper-5",
+  "ok": true,
+  "why": "taken",
+  "seconds": 45.6,
+  "version": 56,
+  "at": 1798164701.4452522
+ },
+ {
+  "world": "table-tomato-29",
+  "ok": false,
+  "why": "lifted it 17 cm, then lost it",
+  "seconds": 54.0,
+  "version": 57,
+  "at": 1798164746.132101
+ },
+ {
+  "world": "table-toaster-30",
+  "ok": false,
+  "why": "lifted it 14 cm, then lost it",
+  "seconds": 55.3,
+  "version": 57,
+  "at": 1798164770.219993
+ },
+ {
+  "world": "table-tomato-29",
+  "ok": false,
+  "why": "lifted it 17 cm, then lost it",
+  "seconds": 54.0,
+  "version": 59,
+  "at": 1798164812.345218
+ },
+ {
+  "world": "table-apple-3",
+  "ok": false,
+  "why": "lifted it 19 cm, then lost it",
+  "seconds": 47.3,
+  "version": 59,
+  "at": 1798164834.34792
+ },
+ {
+  "world": "table-potato-4",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 15.3,
+  "version": 59,
+  "at": 1798164841.490613
+ },
+ {
+  "world": "table-cup-7",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 50.7,
+  "version": 59,
+  "at": 1798164868.534991
+ },
+ {
+  "world": "table-apple-3",
+  "ok": false,
+  "why": "lifted it 19 cm, then lost it",
+  "seconds": 47.3,
+  "version": 60,
+  "at": 1798164909.9433239
+ },
+ {
+  "world": "table-potato-4",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 15.3,
+  "version": 60,
+  "at": 1798164916.9519172
+ },
+ {
+  "world": "table-cup-7",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 50.7,
+  "version": 60,
+  "at": 1798164940.588592
+ },
+ {
+  "world": "table-soap-6",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.5,
+  "version": 60,
+  "at": 1798164949.820828
+ },
+ {
+  "world": "table-apple-3",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.4,
+  "version": 61,
+  "at": 1798164967.361993
+ },
+ {
+  "world": "table-potato-4",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.3,
+  "version": 61,
+  "at": 1798164982.692812
+ },
+ {
+  "world": "table-cup-7",
+  "ok": false,
+  "why": "lifted it 7 cm, then lost it",
+  "seconds": 61.0,
+  "version": 61,
+  "at": 1798165012.856965
+ },
+ {
+  "world": "table-soap-6",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.7,
+  "version": 61,
+  "at": 1798165023.4559748
+ },
+ {
+  "world": "table-cup-7",
+  "ok": false,
+  "why": "lifted it 7 cm, then lost it",
+  "seconds": 61.0,
+  "version": 62,
+  "at": 1798165060.964109
+ },
+ {
+  "world": "table-cup-8",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 15.1,
+  "version": 62,
+  "at": 1798165070.33807
+ },
+ {
+  "world": "table-cup-9",
+  "ok": true,
+  "why": "taken",
+  "seconds": 34.7,
+  "version": 62,
+  "at": 1798165090.818801
+ },
+ {
+  "world": "table-cup-10",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 51.4,
+  "version": 62,
+  "at": 1798165114.905924
+ },
+ {
+  "world": "table-tomato-32",
+  "ok": true,
+  "why": "taken",
+  "seconds": 29.9,
+  "version": 63,
+  "at": 1798165129.313121
+ },
+ {
+  "world": "table-bread-32",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 46.1,
+  "version": 63,
+  "at": 1798165152.455729
+ },
+ {
+  "world": "table-box-33",
+  "ok": true,
+  "why": "taken",
+  "seconds": 22.4,
+  "version": 63,
+  "at": 1798165163.0488372
+ },
+ {
+  "world": "table-wine-33",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 47.7,
+  "version": 63,
+  "at": 1798165184.260215
+ },
+ {
+  "world": "table-mug-34",
+  "ok": true,
+  "why": "taken",
+  "seconds": 33.8,
+  "version": 64,
+  "at": 1798165204.722738
+ },
+ {
+  "world": "table-lettuce-34",
+  "ok": false,
+  "why": "lifted it 21 cm, then lost it",
+  "seconds": 26.3,
+  "version": 64,
+  "at": 1798165219.052426
+ },
+ {
+  "world": "table-vase-34",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.0,
+  "version": 64,
+  "at": 1798165228.93411
+ },
+ {
+  "world": "table-toaster-34",
+  "ok": false,
+  "why": "lifted it 17 cm, then lost it",
+  "seconds": 47.3,
+  "version": 64,
+  "at": 1798165256.032446
+ },
+ {
+  "world": "table-pepper-35",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.5,
+  "version": 65,
+  "at": 1798165268.053826
+ },
+ {
+  "world": "table-spray-35",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.6,
+  "version": 65,
+  "at": 1798165277.7458718
+ },
+ {
+  "world": "table-bigroll-35",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.8,
+  "version": 65,
+  "at": 1798165292.307795
+ },
+ {
+  "world": "table-papertowel-35",
+  "ok": true,
+  "why": "taken",
+  "seconds": 16.8,
+  "version": 65,
+  "at": 1798165301.783158
+ },
+ {
+  "world": "table-cup-7",
+  "ok": false,
+  "why": "lifted it 7 cm, then lost it",
+  "seconds": 61.0,
+  "version": 66,
+  "at": 1798165344.511004
+ },
+ {
+  "world": "table-cup-8",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 15.1,
+  "version": 66,
+  "at": 1798165353.657342
+ },
+ {
+  "world": "table-cup-10",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 51.4,
+  "version": 66,
+  "at": 1798165377.6733801
+ },
+ {
+  "world": "table-wine-33",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 47.7,
+  "version": 66,
+  "at": 1798165399.5204532
+ },
+ {
+  "world": "table-cup-7",
+  "ok": true,
+  "why": "taken",
+  "seconds": 50.0,
+  "version": 67,
+  "at": 1798165457.8612459
+ },
+ {
+  "world": "table-cup-8",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 15.9,
+  "version": 67,
+  "at": 1798165466.791636
+ },
+ {
+  "world": "table-cup-10",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 14.1,
+  "version": 67,
+  "at": 1798165474.627823
+ },
+ {
+  "world": "table-wine-33",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 16.9,
+  "version": 67,
+  "at": 1798165483.227498
+ },
+ {
+  "world": "table-spray-36",
+  "ok": true,
+  "why": "taken",
+  "seconds": 16.8,
+  "version": 68,
+  "at": 1798165493.739896
+ },
+ {
+  "world": "table-mug-12",
+  "ok": false,
+  "why": "lifted it 15 cm, then lost it",
+  "seconds": 57.0,
+  "version": 68,
+  "at": 1798165521.2056582
+ },
+ {
+  "world": "table-mug-36",
+  "ok": true,
+  "why": "taken",
+  "seconds": 34.4,
+  "version": 68,
+  "at": 1798165537.4384818
+ },
+ {
+  "world": "table-papertowel-36",
+  "ok": true,
+  "why": "taken",
+  "seconds": 52.5,
+  "version": 68,
+  "at": 1798165561.214417
+ },
+ {
+  "world": "table-cup-7",
+  "ok": true,
+  "why": "taken",
+  "seconds": 23.6,
+  "version": 69,
+  "at": 1798165588.8006232
+ },
+ {
+  "world": "table-cup-8",
+  "ok": true,
+  "why": "taken",
+  "seconds": 21.1,
+  "version": 69,
+  "at": 1798165599.495718
+ },
+ {
+  "world": "table-cup-10",
+  "ok": true,
+  "why": "taken",
+  "seconds": 22.0,
+  "version": 69,
+  "at": 1798165609.690194
+ },
+ {
+  "world": "table-wine-33",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.9,
+  "version": 69,
+  "at": 1798165619.181611
+ },
+ {
+  "world": "table-cup-37",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.4,
+  "version": 70,
+  "at": 1798165633.169894
+ },
+ {
+  "world": "table-wine-37",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.2,
+  "version": 70,
+  "at": 1798165642.263469
+ },
+ {
+  "world": "table-mug-12",
+  "ok": false,
+  "why": "lifted it 15 cm, then lost it",
+  "seconds": 57.0,
+  "version": 70,
+  "at": 1798165665.5757408
+ },
+ {
+  "world": "table-wine-28",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.4,
+  "version": 70,
+  "at": 1798165674.64863
+ },
+ {
+  "world": "table-mug-12",
+  "ok": true,
+  "why": "taken",
+  "seconds": 21.6,
+  "version": 71,
+  "at": 1798165691.0041401
+ },
+ {
+  "world": "table-mug-34",
+  "ok": true,
+  "why": "taken",
+  "seconds": 30.4,
+  "version": 71,
+  "at": 1798165706.5134358
+ },
+ {
+  "world": "table-mug-36",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.0,
+  "version": 71,
+  "at": 1798165716.427628
+ },
+ {
+  "world": "table-mug-40",
+  "ok": true,
+  "why": "taken",
+  "seconds": 32.9,
+  "version": 71,
+  "at": 1798165733.040158
+ },
+ {
+  "world": "table-toaster-30",
+  "ok": false,
+  "why": "lifted it 6 cm, then lost it",
+  "seconds": 20.5,
+  "version": 72,
+  "at": 1798165745.6560352
+ },
+ {
+  "world": "table-toaster-34",
+  "ok": false,
+  "why": "lifted it 17 cm, then lost it",
+  "seconds": 47.3,
+  "version": 72,
+  "at": 1798165769.114818
+ },
+ {
+  "world": "table-toaster-40",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 57.7,
+  "version": 72,
+  "at": 1798165793.900696
+ },
+ {
+  "world": "table-toaster-41",
+  "ok": false,
+  "why": "never touched it",
+  "seconds": 28.4,
+  "version": 72,
+  "at": 1798165820.3250282
+ },
+ {
+  "world": "table-lettuce-34",
+  "ok": false,
+  "why": "touched it but never lifted it, it fell off the table",
+  "seconds": 13.3,
+  "version": 73,
+  "at": 1798165829.034881
+ },
+ {
+  "world": "table-bread-32",
+  "ok": false,
+  "why": "lifted it 9 cm, then lost it",
+  "seconds": 45.3,
+  "version": 73,
+  "at": 1798165849.939384
+ },
+ {
+  "world": "table-tomato-29",
+  "ok": false,
+  "why": "lifted it 23 cm, then lost it",
+  "seconds": 50.8,
+  "version": 73,
+  "at": 1798165872.930324
+ },
+ {
+  "world": "table-tomato-40",
+  "ok": true,
+  "why": "taken",
+  "seconds": 32.8,
+  "version": 73,
+  "at": 1798165886.802208
+ },
+ {
+  "world": "table-toaster-30",
+  "ok": false,
+  "why": "lifted it 15 cm, then lost it",
+  "seconds": 26.2,
+  "version": 74,
+  "at": 1798165938.8636959
+ },
+ {
+  "world": "table-toaster-34",
+  "ok": false,
+  "why": "lifted it 12 cm, then lost it",
+  "seconds": 53.4,
+  "version": 74,
+  "at": 1798165968.699044
+ },
+ {
+  "world": "table-toaster-40",
+  "ok": false,
+  "why": "lifted it 21 cm, then lost it",
+  "seconds": 59.6,
+  "version": 74,
+  "at": 1798165997.580003
+ },
+ {
+  "world": "table-toaster-41",
+  "ok": false,
+  "why": "lifted it 7 cm, then lost it",
+  "seconds": 53.3,
+  "version": 74,
+  "at": 1798166026.118121
+ },
+ {
+  "world": "table-lettuce-34",
+  "ok": false,
+  "why": "lifted it 22 cm, then lost it",
+  "seconds": 19.7,
+  "version": 75,
+  "at": 1798166036.4976351
+ },
+ {
+  "world": "table-bread-32",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.4,
+  "version": 75,
+  "at": 1798166045.953651
+ },
+ {
+  "world": "table-bread-40",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.1,
+  "version": 75,
+  "at": 1798166055.529532
+ },
+ {
+  "world": "table-lettuce-40",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.6,
+  "version": 75,
+  "at": 1798166064.250988
+ },
+ {
+  "world": "table-toaster-30",
+  "ok": true,
+  "why": "taken",
+  "seconds": 26.8,
+  "version": 76,
+  "at": 1798166090.254091
+ },
+ {
+  "world": "table-toaster-34",
+  "ok": false,
+  "why": "lifted it 16 cm, then lost it",
+  "seconds": 41.1,
+  "version": 76,
+  "at": 1798166111.7397802
+ },
+ {
+  "world": "table-toaster-40",
+  "ok": false,
+  "why": "touched it but never lifted it, it was knocked over or moved",
+  "seconds": 53.8,
+  "version": 76,
+  "at": 1798166134.180118
+ },
+ {
+  "world": "table-toaster-41",
+  "ok": false,
+  "why": "lifted it 15 cm, then lost it",
+  "seconds": 54.0,
+  "version": 76,
+  "at": 1798166162.582201
+ },
+ {
+  "world": "table-box-5",
+  "ok": false,
+  "why": "lifted it 7 cm, then lost it",
+  "seconds": 42.9,
+  "version": 77,
+  "at": 1798166192.173905
+ },
+ {
+  "world": "table-box-33",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.6,
+  "version": 77,
+  "at": 1798166202.955373
+ },
+ {
+  "world": "table-box-40",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.7,
+  "version": 77,
+  "at": 1798166213.049927
+ },
+ {
+  "world": "table-box-41",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.4,
+  "version": 77,
+  "at": 1798166223.304215
+ },
+ {
+  "world": "table-tomato-29",
+  "ok": false,
+  "why": "lifted it 23 cm, then lost it",
+  "seconds": 46.1,
+  "version": 78,
+  "at": 1798166247.4448361
+ },
+ {
+  "world": "table-tomato-32",
+  "ok": true,
+  "why": "taken",
+  "seconds": 28.1,
+  "version": 78,
+  "at": 1798166259.731603
+ },
+ {
+  "world": "table-tomato-41",
+  "ok": true,
+  "why": "taken",
+  "seconds": 40.2,
+  "version": 78,
+  "at": 1798166276.3351119
+ },
+ {
+  "world": "table-vase-40",
+  "ok": true,
+  "why": "taken",
+  "seconds": 21.7,
+  "version": 78,
+  "at": 1798166285.6237319
+ },
+ {
+  "world": "table-toaster-34",
+  "ok": true,
+  "why": "taken",
+  "seconds": 23.9,
+  "version": 79,
+  "at": 1798166324.7335281
+ },
+ {
+  "world": "table-toaster-40",
+  "ok": false,
+  "why": "lifted it 15 cm, then lost it",
+  "seconds": 29.5,
+  "version": 79,
+  "at": 1798166338.3287308
+ },
+ {
+  "world": "table-toaster-41",
+  "ok": false,
+  "why": "lifted it 12 cm, then lost it",
+  "seconds": 35.4,
+  "version": 79,
+  "at": 1798166360.501246
+ },
+ {
+  "world": "table-box-5",
+  "ok": false,
+  "why": "lifted it 25 cm, then lost it",
+  "seconds": 23.1,
+  "version": 79,
+  "at": 1798166378.413908
+ },
+ {
+  "world": "table-tomato-29",
+  "ok": false,
+  "why": "lifted it 6 cm, then lost it",
+  "seconds": 41.7,
+  "version": 80,
+  "at": 1798166412.905617
+ },
+ {
+  "world": "table-tomato-32",
+  "ok": false,
+  "why": "lifted it 18 cm, then lost it",
+  "seconds": 39.4,
+  "version": 80,
+  "at": 1798166440.656851
+ },
+ {
+  "world": "table-tomato-41",
+  "ok": false,
+  "why": "lifted it 5 cm, then lost it",
+  "seconds": 45.8,
+  "version": 80,
+  "at": 1798166478.5002282
+ },
+ {
+  "world": "table-tomato-44",
+  "ok": true,
+  "why": "taken",
+  "seconds": 21.0,
+  "version": 80,
+  "at": 1798166489.398989
+ },
+ {
+  "world": "table-tomato-29",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.1,
+  "version": 81,
+  "at": 1798166509.1379762
+ },
+ {
+  "world": "table-tomato-32",
+  "ok": false,
+  "why": "lifted it 21 cm, then lost it",
+  "seconds": 45.5,
+  "version": 81,
+  "at": 1798166540.617693
+ },
+ {
+  "world": "table-tomato-41",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.0,
+  "version": 81,
+  "at": 1798166556.425104
+ },
+ {
+  "world": "table-tomato-44",
+  "ok": true,
+  "why": "taken",
+  "seconds": 20.8,
+  "version": 81,
+  "at": 1798166575.840451
+ },
+ {
+  "world": "table-apple-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.4,
+  "version": 82,
+  "at": 1798166591.8785222
+ },
+ {
+  "world": "table-potato-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 17.6,
+  "version": 82,
+  "at": 1798166601.722102
+ },
+ {
+  "world": "table-soap-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.0,
+  "version": 82,
+  "at": 1798166610.2929258
+ },
+ {
+  "world": "table-cup-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.9,
+  "version": 82,
+  "at": 1798166622.039123
+ },
+ {
+  "world": "table-mug-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 30.1,
+  "version": 83,
+  "at": 1798166639.146558
+ },
+ {
+  "world": "table-pepper-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 21.3,
+  "version": 83,
+  "at": 1798166650.699039
+ },
+ {
+  "world": "table-spray-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 16.9,
+  "version": 83,
+  "at": 1798166659.525324
+ },
+ {
+  "world": "table-papertowel-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.2,
+  "version": 83,
+  "at": 1798166668.507862
+ },
+ {
+  "world": "table-bigroll-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.3,
+  "version": 84,
+  "at": 1798166681.123738
+ },
+ {
+  "world": "table-vase-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 18.3,
+  "version": 84,
+  "at": 1798166690.970613
+ },
+ {
+  "world": "table-wine-61",
+  "ok": true,
+  "why": "taken",
+  "seconds": 19.1,
+  "version": 84,
+  "at": 1798166701.1718342
+ }
+]

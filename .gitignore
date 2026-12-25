@@ -8,3 +8,13 @@ tasks/**/frames/
 *.mp4
 *.pkl
 .env*
+# recordings, raw agent streams and run output stay on this computer
+*.stream*.jsonl
+*.npz
+*.npy
+MUJOCO_LOG.TXT
+homes/out/
+alone/out/
+# pictures of single runs
+journeys/**/*.jpg
+homes/**/last_*.jpg

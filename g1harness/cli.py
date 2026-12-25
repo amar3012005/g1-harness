@@ -7,6 +7,7 @@
 ./g1 use TASK N                             go back to an earlier watching
 ./g1 go TASK|RUNFOLDER                      next step: takes the answers that are there, says what is still open
 ./g1 improve "set down"|"pick up" [--rooms N]    one round: test, hand out the failures
+./g1 try JOBFOLDER [--rooms shock|65000,...]     an agent tries its changed skill on the robot (counted)
    add --agents claude to watch, rewatch, go or improve to let command line agents fill the open jobs"""
 import os, sys, json, glob, argparse
 from . import ROOT, runner
@@ -39,6 +40,7 @@ def main(a=None):
     q = s.add_parser("watch"); q.add_argument("task"); q.add_argument("video"); q.add_argument("--about", default="")
     q = s.add_parser("rewatch"); q.add_argument("task"); q.add_argument("--round")
     q = s.add_parser("use"); q.add_argument("task"); q.add_argument("number", type=int); q = s.add_parser("go"); q.add_argument("what"); q = s.add_parser("improve"); q.add_argument("step"); q.add_argument("--rooms", type=int)
+    q = s.add_parser("try"); q.add_argument("folder"); q.add_argument("--rooms")
     for n in ("watch", "rewatch", "go", "improve"): s.choices[n].add_argument("--agents", choices=("desk", "claude"), default="desk")
     a = p.parse_args(a); L = Library()
     if a.c == "help": print(__doc__)
@@ -64,6 +66,7 @@ def main(a=None):
         from . import watch
         if os.path.exists(os.path.join(a.what, "round.json")): _round(os.path.abspath(a.what), a.agents)
         else: _watch(sorted(glob.glob(os.path.join(watch.TASKS, a.what, "watch[0-9]*")))[-1], a.agents)
+    elif a.c == "try": from . import coordinator as C; print(C.attempt(os.path.join(os.environ.get("G1_FROM", "."), a.folder), a.rooms, L))
     elif a.c == "improve": from . import coordinator as C; _round(C.begin(a.step, L, take=a.rooms), a.agents)
 
 

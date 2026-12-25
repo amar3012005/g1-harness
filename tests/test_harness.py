@@ -69,7 +69,14 @@ class TestSenses(unittest.TestCase):
 
 class TestRest(Box):
     def test_gate(self):
-        T, F = True, False; self.assertTrue(decide(dict(a=[T, T, F, F]), dict(a=[T, T, T, F]))[0]); self.assertFalse(decide(dict(a=[T] * 4), dict(a=[T] * 4))[0]); self.assertFalse(decide(dict(a=[T, F]), dict(a=[T, T]))[0]); self.assertFalse(decide(dict(a=[F] * 4, b=[T] * 4), dict(a=[T] * 4, b=[T, T, T, F]))[0]); self.assertFalse(decide(dict(a=[F] * 4, b=[T] * 4), dict(a=[T] * 4))[0])
+        T, F = True, False; yes = lambda o, n: decide(o, n)[0]
+        self.assertTrue(yes(dict(a=[T] * 6 + [F] * 6), dict(a=[T] * 12))); self.assertFalse(yes(dict(a=[T] * 12), dict(a=[T] * 12)))
+        self.assertFalse(yes(dict(a=[T] * 11 + [F]), dict(a=[T] * 12)), "one lucky room is not enough"); self.assertFalse(yes(dict(a=[T, F]), dict(a=[T, T])), "too few runs")
+        self.assertFalse(yes(dict(a=[F] * 12, b=[T] * 12), dict(a=[T] * 12, b=[T] * 10 + [F] * 2)), "b got worse"); self.assertFalse(yes(dict(a=[F] * 12, b=[T] * 12), dict(a=[T] * 12)), "b was left out")
+        self.assertTrue(yes(dict(a=[F] * 12, b=[T] * 36), dict(a=[T] * 12, b=[T] * 34 + [F] * 2)), "one or two of 36 is noise")
+    def test_stubborn_rooms_first(self):
+        from g1harness.coordinator import sort_out
+        r = lambda room, right, owner="hand": dict(part="gear", room=room, right=right, report=dict(owner=owner)); G = sort_out([r(1, False, "arm"), r(1, False, "arm"), r(1, True), r(2, False), r(2, True), r(2, True), r(3, True), r(3, True), r(3, True)]); self.assertEqual({o: [g["room"] for g in v] for o, v in G.items()}, {"arm": [1]})
     def test_memory(self):
         m = Memory(os.path.join(self.d, "m.jsonl")); a = m.save("x", "closed early", "lost it", dict(part="filter"), owner="hand"); m.save("y", "walked", "ok", dict(part="gear")); self.assertEqual([e["id"] for e in m.recall(part="filter")], [a]); b = m.save("x", "closed early", "lost it", dict(part="filter"), cause="arm swung past", corrects=a); self.assertEqual([e["id"] for e in m.recall(part="filter")], [b]); self.assertEqual(m.recall(part="piston"), [])
     def test_answers_are_checked(self):

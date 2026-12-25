@@ -1,0 +1,35 @@
+{
+ "plan": [
+  "I look for half a second, then I walk; my position is my middle line, with the swaying of every step taken out.",
+  "I turn holes, rocks and small lumps into costs and plan the cheapest way to the pole again every 0.3 s.",
+  "I choose the arc on which both feet, 14.5 cm beside my middle line, land clear of dangers, and I count that a turn carries me outwards.",
+  "I walk 0.5 m/s, 0.6 where it is wide and straight, 0.35 or 0.28 beside dangers.",
+  "I run (asked 1.5, really about 1.0 m/s) when both foot tracks were seen free for more than 2.9 m three looks in a row and the line follows my way for 2.4 m.",
+  "I brake as soon as less than 1.65 m is free or my way turns off, and walk past the dangers.",
+  "If the way lies behind me, I first check where the feet would go in a turn to the left and to the right, and take the safer one.",
+  "I stop early by as much as I roll on at my real speed, and stand 0.35 to 0.60 m from the pole."
+ ],
+ "i_watch": [
+  "Free ground for both feet: more than 2.9 m to begin a run, under 1.65 m I brake (measured braking 1.3 m plus margin).",
+  "Distance of each foot track to a danger: it costs from 18 cm on, very much under 11 cm (to the middle of the foot).",
+  "Ground more than 5 cm above or 6 cm below its surroundings counts as rock or hole; small lumps under a foot cost nearly as much.",
+  "Lean more than 11 deg from normal and heading for more than 17 deg: I catch myself.",
+  "Map not usable for 0.3 s: no running; for 1.3 s: I stand until the eyes see again.",
+  "Less than 0.15 m progress in 2.5 s: something holds me.",
+  "Distance to the pole under 1.1 m: at most 0.35 m/s."
+ ],
+ "if_it_fails": [
+  "Tipping: I stop running and step towards the side of the fall, then go on.",
+  "Stuck: I step back for 1 s, every second time I also mark the spot as blocked, and plan past it.",
+  "Too close to the pole: I step back until 0.43 m, not just for a moment.",
+  "After 84 s I stand still and report not reached."
+ ],
+ "changed": "CAUSES. Ground 12: from 7.6 s to 11.7 s I turned on the spot with a fixed order (0.2 m/s, 0.55 rad/s) that never looked at the ground; in 4 s it carried me about 0.6 m in an arc into the hole. In general, worked out from the joint angles in my reports: (1) I steered by a position that swings up to 7 cm to each side in every step (4.1 cm rms); (2) my feet land 14.5 cm beside the middle, I counted 12; (3) turning carries me outwards by 0.13 m/s per rad/s, I did not count that. Together this can be more than 10 cm. The ground 107 fall is not in this folder, so its cause is only inferred: the same errors, and in my bench small rocks were taken for harmless loose stones. CHANGES. Middle line without swaying (error 1.7 cm instead of 4.1 cm); measured foot width and drift in the steering; turning checks the feet; small lumps cost much more, rock limit 5 instead of 6 cm; stopping by real speed; 0.6 m/s on wide ground; running. BENCH (bench/sim.py, grounds I invented, no physics, counts feet on dangers, not falls), new eyes, 144 grounds: old legs trod on a hole or rock in 49 runs, new legs in 6 (5 without running); measured one small change before the final file (stop at the pole 3 cm earlier). PRACTICE, grounds 11,12,13,14,15,107, time until standing at the pole. Try 1 was on the OLD eyes, the NEW eyes count from try 2. Try 1: 6 of 6, 0 falls, median 16.3 s, 24 % of the way run. Try 2: 6 of 6, 0 falls, 15.9 s, 21 % (a hand touched the pole on 13). Try 3: 6 of 6, 0 falls, 17.0 s, 21 % (13 needed 7 s at the pole and a hand touched it: repaired). Try 4: 6 of 6, 0 falls, 17.1 s, 20 %. Try 5 = the delivered code: 6 of 6, 0 falls, 16.8 s, 20 %. Try 6 = the same code with running switched off: 6 of 6, 0 falls, 17.3 s, 0 %. IS RUNNING WORTH IT: only on long clear stretches. It saved 4.3 s on ground 11, 1.7 s on 14, 0.7 s on 13 and nothing on 12, 15 and 107, where it never started. No fall while running, and no landing on a rock or hole; landings on loose stones I did not measure. RUN = False at the top of legs.py switches it off.",
+ "unsure": [
+  "Six known grounds are few, and later tries often repeated the same steps almost exactly, so 36 of 36 is much less proof than it sounds; only new grounds can tell.",
+  "Margins are still thin in narrow gaps: about one step in every second run lands within 3 cm of a danger, on ground 14 without running even at 0 cm.",
+  "I did not measure whether I trod on loose stones while running, so I do not know whether I would stay up on one.",
+  "Whether my bench errors match new grounds; its foot counts compare versions, they do not predict falls.",
+  "The careful last versions are about 1 s slower than try 2, mostly at the pole; whether that buys safety is not shown by practice."
+ ]
+}

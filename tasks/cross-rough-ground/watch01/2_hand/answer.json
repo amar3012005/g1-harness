@@ -1,0 +1,61 @@
+{
+ "seen": [
+  {
+   "time": 13.4,
+   "what": "Dark gloves with five-finger shape. Both hands are empty, half open, fingers slightly curved, thumb apart; no opening or closing is visible.",
+   "sure": "seen"
+  },
+  {
+   "time": 14.4,
+   "what": "While running, the hands swing with the forearms; palms face mostly inward, and the hand stays roughly in line with the forearm.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.0,
+   "what": "On the steps the hands stay half open and empty. One is before the belly, the other beside the hip.",
+   "sure": "seen"
+  },
+  {
+   "time": 32.3,
+   "what": "After the last step the hands have touched neither ground, stone nor a support in the pictures.",
+   "sure": "seen"
+  },
+  {
+   "time": 13.4,
+   "what": "The gloves may cover rigid or passive hands; which hand is inside is not visible.",
+   "sure": "guess"
+  }
+ ],
+ "do": [
+  "Stay empty, half open and still, thumb slightly apart.",
+  "Keep the wrist straight and let the arm carry the hand.",
+  "Stay clear of thighs, bushes and ground."
+ ],
+ "dont": [
+  "Do not open and close the fingers while running; it brings nothing here.",
+  "Do not reach for the ground, stones or the pole; the task is only to arrive on the feet, and fingers could break (guess).",
+  "Do not invent a grasp from this video; no object is held."
+ ],
+ "body_differs": "The video shows five-finger-shaped gloves; ours has a thumb and two fingers. Copy only the relaxed half-open pose. Our fingers are uncovered, so keep more distance from bushes and body.",
+ "skill": {
+  "name": "hands-quiet-while-moving",
+  "when": "Moving over rough ground with nothing to carry.",
+  "start_state": "Hands empty and free of contact.",
+  "steps": [
+   "Go to a relaxed half-open pose before the first step.",
+   "Hold that pose with little force and a straight wrist.",
+   "Keep it until the robot stands still at the pole."
+  ],
+  "check": "Finger joints stay near the pose and no finger feels contact.",
+  "if_it_fails": [
+   "If a finger feels contact, tell the arm to move the hand away from it.",
+   "If a finger drifts, return it slowly to the pose.",
+   "In a fall, do not try to grasp; what is best then must be tested."
+  ]
+ },
+ "unsure": [
+  "Is half open or closed safer for our three-finger hand in a fall? No fall is shown.",
+  "Does the weight of our hands change the balance while running?",
+  "What do the hands do when going up steps? Not shown."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "plan": [
+  "I look for half a second, lift my feet with 0.12 and go.",
+  "At every look I mark holes, rocks more than 6 cm above their surroundings and loose stones, smoothed over the last looks so that flicker does not turn me round.",
+  "Three times a second I work out the cost still to go to the pole from every 5 cm of ground; danger costs much but never infinitely much, so there is always a way on.",
+  "Every 0.1 s I lay both foot tracks of 33 arcs over the ground and take the cheapest.",
+  "I command 0.50 m/s where the next 1.5 m are free, 0.35 beside holes and rocks and 0.28 only when a foot track really crosses a danger.",
+  "Below 1.3 m from the pole I walk 0.35 straight at it, stop about 0.15 m early for the roll-out, and stand one calm second."
+ ],
+ "i_watch": [
+  "Rise or drop against the ground within 0.6 m: above 0.06 m is a rock, below 0.07 m a hole.",
+  "Distance of my body middle to a danger: below 0.22 m is very dear, free from 0.42 m.",
+  "Lean more than 11 deg from usual and heading beyond 17 deg: I am tipping; 40 to 50 deg/s alone is normal walking.",
+  "Less than 0.15 m of way in 2.5 s: something holds me.",
+  "Distance to the pole: stop at 0.63 m when walking 0.35 m/s, right between 0.35 and 0.60 m.",
+  "Map not usable for 0.8 s: at most 0.35 m/s; for 1.3 s: I stand.",
+  "Clock: at 84 s I stop and stand."
+ ],
+ "if_it_fails": [
+  "Tipping: I walk the way I fall, up to 0.45 m/s ahead or 0.3 m/s sideways, until it eases or 1.5 s have passed.",
+  "Held: one second back, every other time treating the spot ahead as blocked for 12 s, then on.",
+  "Stopped too near or too far from the pole: a little back or on, then stand again.",
+  "Pole not where I guessed: I search farther on, then to the sides.",
+  "Map not usable: I stand until 4 s have passed, then go on carefully at 0.35 m/s."
+ ],
+ "changed": "Rewritten. Seen in the reports: in the last ten recorded seconds of all five runs I never commanded more than 0.15 m/s ahead (which on flat ground gives 0.13 at best) and mixed it with turns on the spot and steps back, so I stayed where I was; run_13 fell just after about 2 s of flipping every 0.1 s between turning on the spot and 0.15 m/s ahead. Seen only as places on the way, because the step lists leave out the middle: I stayed on one spot in run_14 (10 to 40 s at x 1.2), run_12 (10 to 25 s) and run_13 (0 to 20 s) with free ground ahead. From my old code the likely reason, not proven by the lists, is the landing-spot search, which vetoed steps as soon as one predicted landing looked bad. Now: corridor for both feet, smooth arcs, no waiting, no turning on the spot, no landing-spot search and no foot_height. Plan numbers refuted by the reports and the body guide: speed limit 0.25 m/s, 0.12 m/s beside dangers and at the pole, 'turn on the spot to look', 'step on the spot when no good landing', alarm at 60 deg/s, and careful first steps. Practice also showed two faults of my own, now mended: aiming at a ring round the pole made me arrive sideways and touch it with a hand, and after a stop too far away I stopped again at the first new step (seen in my own toy test).",
+ "unsure": [
+  "Grounds where the gap between holes is narrower than about 0.45 m: I then squeeze through instead of waiting.",
+  "Whether catching a real fall and stepping back when held work on the real body: practice never needed them, only my own toy did.",
+  "How well holes just behind rocks, seen late, can be avoided at 0.5 m/s.",
+  "How the new eyes and arms go together with this; I practised with their old code."
+ ]
+}

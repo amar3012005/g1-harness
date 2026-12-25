@@ -1,0 +1,9 @@
+[]
+legs_g.py n 144 reached 144 runs with hole 2 rock 4 loose 24 | hole or rock 6 | time median 19.2 mean 20.0 p90 27.0 run share 0.15 hits while running 1 err 0 wall 172
+5 reached 18.6 0.55 [('rock', 14.8, 5.5, 0.13, False, 0.14)] [(15.3, 'legs: the pole is near'), (18.6, 'legs: standing at the pole, 0.53 m from its middle')]
+57 reached 19.8 0.64 [('hole', 8.2, 2.3, 1.51, False, 0.33)] [(16.7, 'legs: the pole is near'), (19.8, 'legs: standing at the pole, 0.58 m from its middle')]
+71 reached 27.1 0.58 [('hole', 4.4, 0.81, -0.11, False, 0.28)] [(23.9, 'legs: the pole is near'), (27.1, 'legs: standing at the pole, 0.51 m from its middle')]
+86 reached 35.3 0.51 [] [(32.1, 'legs: the pole is near'), (35.3, 'legs: standing at the pole, 0.54 m from its middle')]
+91 reached 15.9 0.39 [('rock', 3.8, 1.1, 0.33, False, 0.31)] [(6.7, 'legs: 3.2 m free, I run'), (8.1, 'legs: braking, 0.6 m free'), (12.8, 'legs: the pole is near'), (15.9, 'legs: standing at the pole, 0.51 m from its middle')]
+99 reached 17.1 0.59 [('rock', 7.1, 2.32, 0.3, False, 0.17)] [(14.1, 'legs: the pole is near'), (17.1, 'legs: standing at the pole, 0.54 m from its middle')]
+136 reached 16.1 0.48 [('rock', 7.0, 3.45, -0.21, False, 0.33)] [(1.2, 'legs: 3.1 m free, I run'), (2.7, 'legs: braking, my way turns off here'), (12.8, 'legs: the pole is near'), (16.1, 'legs: standing at the pole, 0.55 m from its middle')]

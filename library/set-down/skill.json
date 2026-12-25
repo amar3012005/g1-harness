@@ -73,6 +73,33 @@
     }
    ],
    "saved": "2026-12-24 00:48:22"
+  },
+  {
+   "id": "v004",
+   "parent": "v003",
+   "note": "Only away() in putdown.py: the four small moves now use calm=True, which compares my hand with where the command was a moment ago, so the delay of the arm is no longer counted as an error and pushed past the goal. Each move may wait 0.3 s longer for the arm to arrive. The last goal is 130 instead of 100 mm to the right (in 1.0 instead of 0.7 s), because the swing used to carry the hand about 30 mm further there and I want to keep that clearance. This should stop the hand taking the part along.",
+   "by": "hand",
+   "status": "draft",
+   "sha256": "97803700d18fb39701989542ba87214755c66db2edc85f7f4630f90d0f9fa83e",
+   "needs": {
+    "see": "v001",
+    "pick-up": "v003",
+    "arm-motion": "v003"
+   },
+   "proof": [
+    {
+     "kind": "gate",
+     "passed": false,
+     "against": "v003",
+     "right": 45,
+     "was": 45,
+     "of": 50,
+     "note": "45 of 50 right, stable had 45. not more right in total",
+     "sha256": "97803700d18fb39701989542ba87214755c66db2edc85f7f4630f90d0f9fa83e",
+     "time": "2026-12-24 01:29:49"
+    }
+   ],
+   "saved": "2026-12-24 01:24:55"
   }
  ],
  "log": [
@@ -124,6 +151,18 @@
    "time": "2026-12-24 00:48:22",
    "what": "promoted",
    "version": "v003"
+  },
+  {
+   "time": "2026-12-24 01:24:55",
+   "what": "saved",
+   "version": "v004",
+   "by": "hand"
+  },
+  {
+   "time": "2026-12-24 01:29:49",
+   "what": "tested",
+   "version": "v004",
+   "passed": false
   }
  ]
 }

@@ -1,0 +1,24 @@
+{
+ "plan": [
+  "I take my walking pose once at the start, both arms 0.35 rad out, and keep it while I walk, also at 0.5 m/s.",
+  "I put both arms out to 0.70 rad at once when I really tip or when my legs are in 'recover'.",
+  "After 1 s of calm I bring them back slowly, at 0.3 rad/s.",
+  "I hold my arms close, 0.20 rad out, when something tall is within 0.6 m or when I arrive at the pole, unless I tip."
+ ],
+ "i_watch": [
+  "lean: above 10 deg I put my arms out",
+  "tipping speed: above 80 deg/s I put my arms out; 40 to 50 deg/s is normal walking and I ignore it",
+  "the legs' mode: 'recover' puts my arms out, unless something tall is near and I am not tipping; 'arrive' brings them close",
+  "tall things and the measured pole: closer than 0.60 m my arms go close, beyond 0.75 m they open again"
+ ],
+ "if_it_fails": [
+  "If I tip, my arms stay out until I have been calm for 1 s; the catching steps belong to my legs.",
+  "If I feel no usable lean or tipping values, I keep the pose I have and do not count that as calm.",
+  "If my arms still go out during calm walking at 0.5 m/s, the 80 deg/s limit needs raising from the new numbers; if they come too late in a fall, it needs lowering."
+ ],
+ "changed": "One number: the tipping alarm went from 40 to 80 deg/s. Cause: 40 lies inside normal walking. In the readings printed in the five reports (before the fall in run 13) about 15 % were above 40 deg/s, 1.5 % above 60 and 0.3 % above 80, with at most 8 deg of lean, so my arms swung out and back for nothing. In the fall of run 13 the tipping went well above 100 deg/s, so 80 still notices it. My arms were not shown to be the cause of the lost time or of the fall; that run ended after a left foot on a rock, and the time went into slow steps and standing around near the pole, which is not my part.",
+ "unsure": [
+  "How often normal landings on rough ground pass 80 deg/s at 0.5 m/s; the measured walking numbers come from a flat floor.",
+  "Whether arms out help at all in a real fall: in run 13 it took only about 0.3 s from the first strong jolt to more than 15 deg of lean, and I am called only about every 0.1 to 0.6 s."
+ ]
+}

@@ -1,0 +1,23 @@
+# My versions and what each did
+- 030: bread-51 touched it but never lifted it, it was knocked over or moved
+- 031: toaster-52 never touched it
+- 032: toaster-53 touched it but never lifted it, it was knocked over or moved
+- 033: bread-54 lifted it 7 cm, then lost it; toaster-55 lifted it 5 cm, then lost it; tomato-56 touched it but never lifted it; wine-57 never touched it
+- 034: bread-58 lifted it 8 cm, then lost it; toaster-59 lifted it 18 cm, then lost it; tomato-60 lifted it 18 cm, then lost it; wine-61 touched it but never lifted it, it was knocked over or moved
+- 035: bread-62 touched it but never lifted it, it was knocked over or moved; toaster-63 lifted it 19 cm, then lost it; tomato-64 lifted it 27 cm, then lost it; wine-65 never touched it
+- 036: bread-66 touched it but never lifted it, it was knocked over or moved; toaster-67 lifted it 14 cm, then lost it; tomato-68 TAKEN 26 s; wine-69 touched it but never lifted it, it was knocked over or moved
+- 037: bread-70 touched it but never lifted it; toaster-71 never touched it; wine-72 TAKEN 53 s; mug-73 never touched it
+- 038: bread-74 touched it but never lifted it, it was knocked over or moved; toaster-75 never touched it; lettuce-76 lifted it 13 cm, then lost it; mug-77 TAKEN 18 s
+- 039: bread-78 lifted it 8 cm, then lost it; toaster-79 never touched it; lettuce-80 touched it but never lifted it, it was knocked over or moved; vase-81 touched it but never lifted it, it was knocked over or moved
+- 040: bread-82 touched it but never lifted it, it was knocked over or moved; toaster-83 touched it but never lifted it, it was knocked over or moved; lettuce-84 lifted it 5 cm, then lost it; vase-85 lifted it 17 cm, then lost it
+- 041: bread-86 lifted it 5 cm, then lost it; toaster-87 lifted it 12 cm, then lost it; lettuce-88 lifted it 9 cm, then lost it; vase-89 lifted it 12 cm, then lost it
+- 042: lettuce-90 TAKEN 19 s; toaster-91 lifted it 8 cm, then lost it; tomato-92 lifted it 23 cm, then lost it; vase-93 TAKEN 19 s
+- 043: tomato-94 TAKEN 40 s; toaster-95 lifted it 9 cm, then lost it; bread-96 lifted it 5 cm, then lost it; spray-97 TAKEN 16 s
+- 044: lettuce-98 TAKEN 19 s; toaster-99 TAKEN 42 s; bread-1 touched it but never lifted it, it was knocked over or moved; box-2 touched it but never lifted it, it fell off the table
+- 045: box-3 lifted it 11 cm, then lost it; toaster-6 TAKEN 32 s; bread-7 TAKEN 16 s; vase-8 TAKEN 33 s
+- 046: box-9 touched it but never lifted it, it fell off the table; vase-10 TAKEN 17 s; bigroll-11 TAKEN 18 s; mug-12 TAKEN 18 s
+- 047: box-13 touched it but never lifted it, it was knocked over or moved; toaster-14 lifted it 16 cm, then lost it; bread-15 lifted it 9 cm, then lost it; papertowel-16 TAKEN 17 s
+- 048: box-17 TAKEN 17 s; toaster-18 lifted it 17 cm, then lost it; bread-19 TAKEN 16 s; vase-20 TAKEN 17 s
+- 049: box-21 TAKEN 18 s; toaster-22 lifted it 17 cm, then lost it; bread-23 TAKEN 17 s; lettuce-24 TAKEN 16 s
+- 050: tomato-25 lifted it 5 cm, then lost it; toaster-26 touched it but never lifted it, it fell off the table; toaster-27 lifted it 5 cm, then lost it; wine-28 lifted it 8 cm, then lost it
+- 051: tomato-29 lifted it 17 cm, then lost it; toaster-30 lifted it 14 cm, then lost it; bread-31 TAKEN 24 s

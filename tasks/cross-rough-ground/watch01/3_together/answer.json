@@ -1,0 +1,141 @@
+{
+ "task": "Goal: reach the orange pole on my feet over loose stones, slopes and steps.\n\nStart: standing upright, hands empty.\n\n1. (eyes) Find the pole and read the ground up to it: stones, slope, edges up or down. Check: pole measured, ground ahead known.\n2. (legs) Turn straight towards the next slope or edge while the ground is still level and get into a steady rhythm. Check: even landings left and right.\n3. (legs) Cross it without stopping on it: about 3.1 to 3.2 landings per second when running, the same on stones, uphill, downhill and down steps (seen, counted). Check: body lean comes back after each landing.\n4. (arm) Swing each arm with the opposite leg, elbows bent, torso close to upright (seen).\n5. (legs) After the last step down let the knee give way and take the next step at once (seen). Check: lean small again within the next step.\n6. (eyes, legs) Near the pole slow down on firm ground and stand. Done: standing near the pole. Stopping is not in the clip.\n\nThe clip shows steps ONLY DOWNWARDS. Everything about going up steps is a guess and must be tested.",
+ "do": [
+  "Keep one steady rhythm on every ground, about 3.1 to 3.2 steps per second while running; change height and length of the steps, not the rhythm (legs, seen)",
+  "Uphill bring the free foot past the standing leg at knee height, set it down from above close in front of the hips, push from the rear leg (legs, seen); steps look shorter there (legs, guess)",
+  "Keep the upper body close to upright, uphill at most a slight lean forward (legs and arm, seen)",
+  "Go over an edge straight and without slowing or small preparing steps, one foot per level (legs, seen)",
+  "Lift the free foot high behind the body and keep it high until it has passed the standing leg; on stones the left foot of the robot passes low, take the higher right one as model (legs, seen)",
+  "If a foot lands badly, take the next step at once and in rhythm; the robot does so at 31.4 to 31.7 s (legs, seen)",
+  "Knees bent all the time, the standing knee gives way at landing (legs, seen)",
+  "Swing each arm with the opposite leg, elbows bent, the same calm swing on rough ground as on level ground (arm, seen)",
+  "Tell the legs early what comes: stones, slope, edge up or down (eyes, guess)",
+  "Up a step: foot above the edge first, then forward, whole sole on top (legs, guess, not in the clip)"
+ ],
+ "dont": [
+  "Do not stop on a tread and do not bring both feet together there (legs, seen that it never does)",
+  "Do not land with half the foot over an edge: at 31.4 s the foot tips steeply; it went well once and is no model (legs, seen)",
+  "Do not feel for a better stone in the middle of a step (legs, seen that it never does)",
+  "Do not fold forward at the hips uphill or sit back downhill (legs, seen upright in both)",
+  "Do not throw the arms wide at every small bump (arm, not shown)",
+  "Do not take the way down as proof for the way up (legs, open)",
+  "Do not take a shadow for a step edge (eyes, guess)"
+ ],
+ "behaviour": "Pace: running, steady, without a stop between kinds of ground (seen within each shot; the clip cuts between places, so changing from one ground to the next is seen only at the steps down). Look ahead, not at the feet (face forward: seen; reason: guess). After a bad landing go on in rhythm instead of stopping (seen once). The clip does not tell whether that robot sees the ground, feels its way or is steered by a person.",
+ "skills": [
+  {
+   "name": "run-over-rough-ground",
+   "owner": "legs",
+   "new": "yes",
+   "when": "The way to the goal leads over loose stones, a slope, low plants or a few steps down. For steps up only as an experiment.",
+   "start_state": "Upright and already moving in a steady rhythm, knees bent, facing along the way; at steps facing straight at the edge. Hands free.",
+   "steps": [
+    "Get into a steady rhythm on the flat; aim for about 3 steps per second when running.",
+    "Before the ground changes, turn straight towards it and keep the rhythm.",
+    "Stones: fold the free knee until the shin is about level, carry the foot past high, set it down nearly flat close in front of the hips.",
+    "Slope up: shorter steps, foot past the standing leg at knee height, set down from above, push from behind.",
+    "Slope down: toes lowered to the slope, bent knee gives way at each landing, trunk upright.",
+    "Steps down: last foot about one foot length before the edge, then one foot per level, middle of the tread, sole flat.",
+    "At the bottom let the knee bend deeply and take the next step at once.",
+    "Steps up (not in the clip): lift the foot above the edge first, then move it forward, whole sole on top; only then shift the weight.",
+    "At the goal shorten the steps on firm ground and come to a stand (stopping is not in my moments)."
+   ],
+   "check": "Landings come evenly, left and right in turn, about every 0.32 s when running; at a step down one interval may be longer and the next shorter. No contact at the toes during the swing. The sole becomes flat right after landing. The trunk stays near upright and the hips rise again after each landing. The distance to the goal keeps getting smaller.",
+   "if_it_fails": [
+    "Toes hit something in the swing: lift the foot higher and earlier, shorten the step; do not only slow down.",
+    "Foot tips over an edge: correct the distance to the edge with one shorter or longer step beforehand, so that the foot lands in the middle of the tread.",
+    "Foot slides on stones: shorter steps, landing closer under the hips.",
+    "Body tips forward downhill or after a step: next foot down sooner and further forward, more bend in the knee.",
+    "No progress uphill or at a step up: do not keep pushing against it; step back, line up straight, try again with a higher foot or take another way.",
+    "Several uneven landings in a row: go slower on the next even ground until the rhythm is back."
+   ]
+  },
+  {
+   "name": "quiet-arm-swing-on-rough-ground",
+   "owner": "arm",
+   "new": "yes",
+   "when": "Walking or running over stones, slopes or steps down with empty hands. Steps up: untested.",
+   "start_state": "Standing, torso upright, elbows bent, hands free and beside the hips.",
+   "steps": [
+    "Take the rhythm from the legs.",
+    "Bring the arm opposite to the front leg forward to waist or lower-chest height, the other hand back to the hip.",
+    "Keep the same rhythm when the ground changes.",
+    "After a landing that tips the torso, bring it upright within the next step while the arms keep swinging.",
+    "At the pole, let the swing fade out as the legs stop."
+   ],
+   "check": "Torso tilt returns after each landing instead of growing; arms stay opposite to the legs; hands touch neither body nor ground.",
+   "if_it_fails": [
+    "If the tilt grows from step to step, slow down or stop and tell the legs.",
+    "If arm and leg get out of step, fade the swing to the bent rest pose and start again with the next step.",
+    "If a hand hits the thigh, hold the arms slightly further out."
+   ]
+  },
+  {
+   "name": "keep-goal-and-read-ground-ahead",
+   "owner": "eyes",
+   "new": "no",
+   "when": "From the start until the robot stands at the orange pole.",
+   "start_state": "Standing still and upright, camera and depth working, pole not yet confirmed.",
+   "steps": [
+    "Find the orange pole; if it is not in view, turn the whole body slowly.",
+    "Store its direction and distance.",
+    "Read the ground between here and there: stones, slope, edges down or up.",
+    "Pass ground type and next edge to the legs before they reach it.",
+    "While moving, update the pole position when the body is steady and carry it on from own movement when it is hidden.",
+    "Near the pole, confirm distance and tell the legs to stop."
+   ],
+   "check": "The pole distance shrinks steadily, its direction stays near the middle, and the ground felt by the feet fits what was announced.",
+   "if_it_fails": [
+    "If the pole is lost, keep the last direction for a short way, then stop and turn to search.",
+    "If the ground does not fit the announcement, tell the legs to slow down and look again.",
+    "If depth and picture disagree about an edge, treat it as an edge."
+   ]
+  },
+  {
+   "name": "hands-quiet-while-moving",
+   "owner": "hand",
+   "new": "no",
+   "when": "Moving over rough ground with nothing to carry.",
+   "start_state": "Hands empty and free of contact.",
+   "steps": [
+    "Go to a relaxed half-open pose before the first step.",
+    "Hold that pose with little force and a straight wrist.",
+    "Keep it until the robot stands still at the pole."
+   ],
+   "check": "Finger joints stay near the pose and no finger feels contact.",
+   "if_it_fails": [
+    "If a finger feels contact, tell the arm to move the hand away from it.",
+    "If a finger drifts, return it slowly to the pose.",
+    "In a fall, do not try to grasp; what is best then must be tested."
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "what": "one slope up and down at a steady rhythm, straight on",
+   "owner": "legs",
+   "right_when": "no stop, lean comes back after each landing"
+  },
+  {
+   "what": "one step down in rhythm",
+   "owner": "legs",
+   "right_when": "next step follows at once"
+  },
+  {
+   "what": "one step up, then three, in the rhythm that was best on slopes",
+   "owner": "legs",
+   "right_when": "all feet on top, no stop"
+  },
+  {
+   "what": "the same with a quiet arm swing",
+   "owner": "arm",
+   "right_when": "less lean than without"
+  }
+ ],
+ "open": [
+  "Does a quicker rhythm (nearer 3 steps per second) help our own legs up 8 cm steps, or does it need height and time?",
+  "Does our own body stay up when it runs down 8 cm steps without slowing?",
+  "Does an arm swing help or does the balance controller already do that?",
+  "How to go up steps at all: not shown."
+ ]
+}

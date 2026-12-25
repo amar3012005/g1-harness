@@ -28,50 +28,74 @@ def learn_usual(step, results):
 
 
 def sort_out(results):
-    """failed runs, grouped by who looks at them first"""
-    out = {}
-    for r in results:
-        if not r["right"]: out.setdefault(r["report"]["owner"], []).append(r)
+    """rooms that failed, the most stubborn first, grouped by who looks at them first (the owner most of their runs point at).  Rooms that failed only once in several runs are left out as long as there are others"""
+    R = {}
+    for r in results: R.setdefault((r["part"], r["room"]), []).append(r)
+    n = max(map(len, R.values())); bad = [(k, [x for x in v if not x["right"]], v) for k, v in R.items()]; firm = [b for b in bad if len(b[1]) >= max(1, (n + 1) // 2)] or [b for b in bad if b[1]]; out = {}
+    for k, f, v in sorted(firm, key=lambda b: -len(b[1])): O = [x["report"]["owner"] for x in f]; out.setdefault(max(OWNERS, key=O.count) if any(o in OWNERS for o in O) else "hand", []).append(dict(part=k[0], room=k[1], failed=f, good=[x for x in v if x["right"]], runs=len(v)))
     return out
+
+
+def _trace(r, n=16): return ["```"] + [t[:420] for t in r["trace"] if "sense()" not in t and "capture(" not in t][-n:] + ["```"]
 
 
 def brief(owner, step, skill, failed, results, lib, mem):
     good, C = sum(r["right"] for r in results), by_case(results); L = ["# You are the %s of a Unitree G1" % owner, OWNERS[owner]["about"], "Read RULES.md first. Your skill `%s` is in `skill/`; everything it uses from others is in `others/` (read only)." % skill, "",
-        "# How it stands", "Step '%s': %d of %d right. %s" % (step, good, len(results), ", ".join("%s %d of %d" % (c, sum(v), len(v)) for c, v in C.items())), "", "# The failures that point at you", ""]
-    for r in failed[:4]: L += ["## %s, %s shelf, room %d" % (r["part"], r["report"]["where"]["shelf"], r["room"]), Report(**r["report"]).text(), "", "What my body did at the end:", "```"] + [t[:240] for t in r["trace"] if "sense()" not in t][-14:] + ["```", ""]
-    cases = {r["part"] for r in failed}; M = [m for c in sorted(cases) for m in mem.recall(3, step=step, part=c)]; T = [e for e in lib.book(skill)["versions"]]
-    L += ["# What I lived through before", mem.tell(M), "", "# Earlier versions of this skill"] + ["- %s (%s): %s. %s" % (e["id"], e["status"], e["note"], "; ".join(p.get("note") or "" for p in e["proof"])) for e in T]
-    return "\n".join(L + ["", "# What to do", "Find the one cause, change your skill, and write your answer. If you change nothing, leave `skill/` as it is and say why."])
+        "# How it stands", "Step '%s': %d of %d right (every room several times with other sensor noise). %s" % (step, good, len(results), ", ".join("%s %d of %d" % (c, sum(v), len(v)) for c, v in C.items())), "", "# The rooms that keep failing", "Behind `|| part really` stands what the part truly did. You may use it to find the cause; your skill never gets it.", ""]
+    for g in failed[:4]:
+        r = g["failed"][0]; L += ["## %s, %s shelf, room %d: failed %d of %d" % (g["part"], r["report"]["where"]["shelf"], g["room"], len(g["failed"]), g["runs"]), Report(**r["report"]).text(), "", "What my body did:"] + _trace(r) + (["Pictures of the end: `%s`" % r["picture"]] if r.get("picture") else [])
+        ok = g["good"][0] if g["good"] else next((x for x in results if x["right"] and x["part"] == g["part"] and x["shelf"] == r["shelf"]), None)
+        if ok: L += ["", "For comparison, %s, which went well:" % ("the same room with other noise" if g["good"] else "the same part in room %d" % ok["room"])] + _trace(ok)
+        L.append("")
+    once = sorted({(r["part"], r["room"]) for r in results if not r["right"]} - {(g["part"], g["room"]) for g in failed}); cases = {g["part"] for g in failed}; M = {m["id"]: m for m in mem.recall(6, step=step) + [m for c in sorted(cases) for m in mem.recall(3, step=step, part=c)]}
+    L += ["# Failed now and then (do not chase one by one)", ", ".join("%s %d" % k for k in once) or "none", "", "# What was tried before", mem.tell(list(M.values())), "", "# Earlier versions of this skill (all in the library, also the refused ones)"] + ["- %s (%s): %s %s" % (e["id"], e["status"], e["note"][:300], "; ".join(p.get("note") or "" for p in e["proof"])) for e in lib.book(skill)["versions"]]
+    return "\n".join(L + ["", "# What to do", "1. Find a cause that explains more than one failure. 2. Change your skill. 3. Try it: `%s try .` run in this folder. It plays the rooms above with your version and with the stable one and shows what happened; you have %d tries. `--rooms shock` or `--rooms 65000,55009` chooses others. 4. Read the result, improve, try again. 5. Before you finish, try rooms you did not work on: a trick for a few rooms will be refused. Leave your best version in `skill/`, then write your answer. If nothing helped, put `skill/` back as it was and say what you learned." % (os.path.join(ROOT, "g1"), TRIES)])
 
 
-def begin(step, lib=None, mem=None, take=None, folder=None, parts=None):
+NOISES, TRIES = (0, 1, 2), 8
+
+
+def begin(step, lib=None, mem=None, take=None, folder=None, parts=None, noises=NOISES):
     """run the stable skills and hand out the failures.  Returns the folder of the round"""
-    lib, mem = lib or Library(), mem or Memory(); lib_ok(lib); F = bench.rooms(step, take, parts, folder); R = bench.run(lib, step, [{}], F)[0]; d = os.path.join(ROOT, "runs", time.strftime("%Y%m%d_%H%M%S_") + step.replace(" ", "_")); os.makedirs(d); J = {}
-    for o, failed in sort_out(R).items():
-        S = [s for s in OWNERS.get(o, {}).get("skills", []) if s in lib.names() and not lib.book(s)["protected"]]
+    lib, mem = lib or Library(), mem or Memory(); lib_ok(lib); F = bench.rooms(step, take, parts, folder); R = [r for k in noises for r in bench.run(lib, step, [{}], F, shake=k, inside=True)[0]]; d = os.path.join(ROOT, "runs", time.strftime("%Y%m%d_%H%M%S_") + step.replace(" ", "_")); os.makedirs(d); J = {}; G = sort_out(R)
+    for o, failed in G.items():
+        S = [s for s in OWNERS[o]["skills"] if s in lib.names() and not lib.book(s)["protected"]]
         s = next((s for s in S if s.replace("-", " ") == step), S[0] if S else None)
         if s is None: continue                                           # protected (legs) or unknown: a person decides
-        w = os.path.join(d, o); runner.job(w, brief(o, step, s, failed, R, lib, mem), NEEDS, {"skill": lib.path(s), "RULES.md": os.path.join(ROOT, "owners", "RULES.md")}); J[o] = dict(folder=w, skill=s, base=lib.stable(s), rooms=[r["room"] for r in failed])
+        w = os.path.join(d, o); runner.job(w, brief(o, step, s, failed, R, lib, mem), NEEDS, {"skill": lib.path(s), "RULES.md": os.path.join(ROOT, "owners", "RULES.md")}); J[o] = dict(folder=w, skill=s, base=lib.stable(s), rooms=[g["room"] for g in failed])
         for n in lib.names():
             if n != s and lib.stable(n): shutil.copytree(lib.path(n), os.path.join(w, "others", n), dirs_exist_ok=True)
-    json.dump(dict(step=step, files=F, jobs=J, referees=[digest(p) for p in REFEREES], right=sum(r["right"] for r in R), of=len(R), left_over=[o for o in sort_out(R) if o not in J]), open(os.path.join(d, "round.json"), "w"), indent=1); json.dump(R, open(os.path.join(d, "stable.json"), "w")); return d
+    json.dump(dict(step=step, files=F, noises=list(noises), jobs=J, referees=[digest(p) for p in REFEREES], right=sum(r["right"] for r in R), of=len(R), left_over=[o for o in G if o not in J]), open(os.path.join(d, "round.json"), "w"), indent=1); json.dump(R, open(os.path.join(d, "stable.json"), "w")); return d
+
+
+def attempt(folder, which=None, lib=None):
+    """an agent tries the skill in its job folder.  Counted.  Returns the text it reads"""
+    lib = lib or Library(); folder = os.path.abspath(folder); d, o = os.path.split(folder); r = json.load(open(os.path.join(d, "round.json"))); j = r["jobs"][o]; f = os.path.join(d, "tries_%s.json" % o); T = json.load(open(f)) if os.path.exists(f) else []
+    if len(T) >= TRIES: return "No tries left (%d of %d used). Write your answer." % (len(T), TRIES)
+    name = lambda p: os.path.basename(p)[:-4].split("_"); want = which.split(",") if which else [str(x) for x in j["rooms"][:6]]; F = [p for p in r["files"] if set(name(p)) & set(want)][:12]
+    if not F: return "No such rooms. There are: " + ", ".join("_".join(name(p)) for p in r["files"])
+    K = r["noises"] if len(F) <= 8 else r["noises"][:2]; O, N = [], []
+    for k in K: a, b = bench.run(lib, r["step"], [{}, {j["skill"]: os.path.join(folder, "skill")}], F, shake=k, inside=True); O += a; N += b
+    T.append(dict(rooms=want, right=sum(x["right"] for x in N), was=sum(x["right"] for x in O), of=len(N), code=digest(os.path.join(folder, "skill")))); json.dump(T, open(f, "w"), indent=1); shutil.copytree(os.path.join(folder, "skill"), os.path.join(d, "tried_%s" % o, "%02d" % len(T)), dirs_exist_ok=True)
+    L = ["Try %d of %d: %d of %d right, the stable version %d." % (len(T), TRIES, T[-1]["right"], len(N), T[-1]["was"])] + ["  %-8s %d noise %d: %-9s (stable: %s)" % (y["part"], y["room"], y["shake"], y["why"], x["why"]) for x, y in zip(O, N)]
+    for y in [y for y in N if not y["right"]][:4]: L += ["", "## %s, room %d, noise %d: %s" % (y["part"], y["room"], y["shake"], y["report"]["outcome"])] + ["First unusual: %s" % y["report"]["diverged"]] + _trace(y, 14) + (["Pictures: " + y["picture"]] if y.get("picture") else [])
+    return "\n".join(L)
 
 
 def lib_ok(lib):
     for n in lib.names(): lib.check(n)
 
 
-def compare(lib, skill, v, step, files):
-    """v against the stable version: first in the step it is meant for, then in every other step that uses the skill.  Returns (accepted, reasons, right, was, of)"""
-    O, N = {}, {}
+def compare(lib, skill, v, step, files, log=None, noises=NOISES):
+    """v against the stable version, pair by pair: first in the step it is meant for, then in every other step that uses the skill.  Returns (accepted, reasons, right, was, of)"""
+    O, N, D = {}, {}, []
     for st in [step] + [x for x, S in STEPS.items() if skill in S and x != step]:
-        F = files if st == step else bench.rooms(st, 15 if st == "pick up" else None); case = lambda R: {"%s, %s" % (st, c): x for c, x in by_case(R).items()}; o, n = [case(R) for R in bench.run(lib, st, [{}, {skill: v}], F)]
-        worse = [c for c in o if sum(n[c]) < sum(o[c])]
-        if worse:                                                        # one unlucky run must not decide: both once more in these rooms
-            again = [f for f in F if "%s, %s" % (st, os.path.basename(f).split("_")[0]) in worse]
-            for T, R in zip((o, n), bench.run(lib, st, [{}, {skill: v}], again)):
-                for c, x in case(R).items(): T[c] += x
-        O.update(o); N.update(n); ok, why = decide(O, N)
+        F = files if st == step else bench.rooms(st, 15 if st == "pick up" else None); mine = st == step
+        for k in noises:
+            for x, y in zip(*bench.run(lib, st, [{}, {skill: v}], F, shake=k, inside=mine)): c = "%s, %s" % (st, x["part"]); O.setdefault(c, []).append(x["right"]); N.setdefault(c, []).append(y["right"]); D.append(dict(step=st, noise=k, part=x["part"], room=x["room"], old=x["why"], new=y["why"]))
+            if log: json.dump(D, open(log, "w"), indent=1)
+            if sum(map(sum, O.values())) - sum(map(sum, N.values())) >= 6: break      # hopeless: no need to go on
+        ok, why = decide(O, N)
         if not ok: break                                                 # lost already: the other steps need not run
     t = lambda T: sum(map(sum, T.values())); return ok, why, t(N), t(O), sum(map(len, N.values()))
 
@@ -87,7 +111,7 @@ def finish(d, lib=None, mem=None, accept=True):
         a = runner.answer(j["folder"]); s = j["skill"]; w = os.path.join(j["folder"], "skill"); seen = "failures in rooms %s" % j["rooms"]; when = dict(step=r["step"])
         if digest(w) == lib.version(s, j["base"])["sha256"]:
             mem.save(seen, "nothing", a["not_mine"] or "no change proposed", when, a["cause"], o, False); out.append(dict(owner=o, skill=s, version=None, accepted=False, why=[a["not_mine"] or "no change"])); continue
-        v = lib.save(s, w, a["changed"], o, {n: lib.stable(n) for n in USES.get(s, [])}); now = lib.stable(s); ok, why, right, was, of = compare(lib, s, v, r["step"], r["files"])
+        v = lib.save(s, w, a["changed"], o, {n: lib.stable(n) for n in USES.get(s, [])}); now = lib.stable(s); ok, why, right, was, of = compare(lib, s, v, r["step"], r["files"], os.path.join(d, "gate_%s_%s.json" % (s, v)), r.get("noises", NOISES))
         lib.prove(s, v, dict(kind="gate", passed=ok, against=now, right=right, was=was, of=of, note="%d of %d right, stable had %d. %s" % (right, of, was, "; ".join(why))))
         if ok and accept: lib.promote(s, v)
         mem.save(seen, a["changed"], "%d of %d right, before %d: %s" % (right, of, was, "accepted" if ok else "refused, " + "; ".join(why)), when, a["cause"], o, ok, proof="%s %s" % (s, v)); out.append(dict(owner=o, skill=s, version=v, accepted=ok, right=right, was=was, of=of, why=why, lesson=a["lesson"]))

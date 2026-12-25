@@ -1,0 +1,32 @@
+{
+ "plan": [
+  "I stand for half a second until the eyes have a first map, then I go straight away.",
+  "I work out the level of the ground itself along lines right across my way, so a slope or a step is ground, and only what stands out of that level is a rock or a hole.",
+  "I plan the cheapest way to the pole and cross slopes and steps as straight as the rocks and holes allow, with extra room beside holes on a slope because I slide there.",
+  "I walk 0.5 to 0.6 m/s on level ground and run (asked 1.5) where both foot tracks are free for 2.9 m.",
+  "When the ground rises 4 cm or more within 30 cm in the next 0.75 m, I change early to lift 0.16, period 0.9, forward bend 0.1 and at least 0.5 m/s asked, unless a foot would land on something.",
+  "If I hang on a slope I ask 0.68 with bend 0.18, or run if 1.7 m are free.",
+  "I stop about 0.5 m from the pole and stand calmly for one second."
+ ],
+ "i_watch": [
+  "Rise ahead: over 0.042 m within 30 cm starts the climbing walk, under 0.03 m ends it.",
+  "Height above or below the level of my own slope or tread: over +0.05 m is a rock, under -0.06 m a hole.",
+  "Real progress going up: under 0.22 m/s over one second means I hang and push harder.",
+  "Free way while running: I brake at 1.65 m on the level, at 1.35 m going up, at 1.0 m when a step edge is within 0.45 m.",
+  "Lean: alarm above 11 deg (17 deg predicted) on the level, above 15 deg around a 6 deg forward lean (23 deg predicted) going up."
+ ],
+ "if_it_fails": [
+  "Tipping: I step the way I fall, going up always forward, and not sideways onto a known hole or rock.",
+  "No progress of 0.15 m in 2.5 s: a step back and a new start; a step edge is not marked as blocked.",
+  "On a hill, when every arc puts a foot on a rock or hole: a step back for 0.9 s, then past it.",
+  "After 84 s I stop, stand and note not reached."
+ ],
+ "changed": "Cause of the falls and of the wandering: I compared each cell with the median height within 0.6 m, so a step or steep slope right across the way looked like a wall of rocks and holes. I turned along it, slowed to 0.28-0.35 m/s and stepped sideways on the edges, where the body gets caught; the tipping alarm also fired in normal climbing. Now: ground level measured across the way, the climbing walk that was measured to work, no slowing or blocking because of an edge, own alarm limits going up, a push when I hang on a slope, steering with the speed I really reach, more room beside holes on slopes, no braking right before an edge. If the eyes give map_ground and map_rise I use them where I see too little across to judge the level myself; without them my own way is used. Practice on 10 known grounds with the old eyes (reached / fell / out of time): try 1 6/3/1, try 2 8/2/0, try 3 8/2/0, try 4 8/2/0, try 5 6/4/0, try 6 6/4/0. This is the code of try 4 plus the use of the new eye fields; the further changes of tries 5 and 6 are taken out because they did worse. The reports now in try/ belong to try 6, not to this code.",
+ "unsure": [
+  "The use of map_ground and map_rise has only been checked on invented ground, never walking with the new eyes.",
+  "8 of 10 was the best of several tries on the same known grounds; on new grounds it may be less. The hill grounds alone gave 6 of 8.",
+  "Slopes of about 17 deg beside a hole: I hang and slide sideways; ground 1013 was reached in only 1 of 6 tries.",
+  "Flights of steps of 8 cm: braking from running or crossing an edge at an angle can still trip me; ground 1014 was reached in only 1 of 6 tries.",
+  "Whether walking such flights is safer than running them; I did not compare the two directly."
+ ]
+}

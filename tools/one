@@ -1,0 +1,5 @@
+#!/bin/sh
+# called by ./g1 as its python: drops "-B -m g1harness.cli" and starts the one-robot version
+shift 3
+H=/Users/amar/Downloads/Heliostics
+exec "$H/virtual-matrix-sandbox/.venv/bin/python" -B "$H/g1-harness/tools/one.py" "$@"

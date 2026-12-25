@@ -34,7 +34,9 @@ class Library:
         for e in self.book(skill)["versions"]:
             if e["id"] == v: return e
         raise KeyError("%s has no version %s" % (skill, v))
-    def path(self, skill, v=None): return os.path.join(self.root, skill, "versions", v or self.stable(skill))
+    def path(self, skill, v=None):
+        if v and os.sep in v: return v                                   # a folder that is not in the library yet: an agent trying something
+        return os.path.join(self.root, skill, "versions", v or self.stable(skill))
     def stable(self, skill): return self.book(skill)["stable"]
 
     # -- changes

@@ -1,0 +1,12 @@
+[]
+legs_d.py n 144 reached 144 runs with hole 1 rock 7 loose 26 | hole or rock 8 | time median 19.5 mean 20.4 p90 26.9 run share 0.18 hits while running 1 err 0 wall 167
+14 reached 32.9 0.56 [] [(29.8, 'legs: the pole is near'), (32.9, 'legs: standing at the pole, 0.59 m from its middle')]
+21 reached 21.3 0.33 [('rock', 6.6, 1.63, -0.61, False, 0.69), ('rock', 7.7, 1.91, -0.67, False, 1.0), ('rock', 8.2, 1.89, -0.44, False, 0.14)] [(16.1, 'legs: the pole is near'), (21.3, 'legs: standing at the pole, 0.47 m from its middle')]
+57 reached 21.5 0.56 [('hole', 8.2, 2.3, 1.51, False, 0.33)] [(16.6, 'legs: the pole is near'), (21.5, 'legs: standing at the pole, 0.50 m from its middle')]
+59 reached 33.4 0.54 [('rock', 27.2, 5.54, -0.56, False, 0.39)] [(17.4, 'legs: 3.1 m free, I run'), (19.1, 'legs: braking, 0.0 m free'), (30.6, 'legs: the pole is near'), (33.4, 'legs: standing at the pole, 0.56 m from its middle')]
+80 reached 30.5 0.64 [('rock', 23.1, 5.04, 0.43, False, 0.94)] [(15.4, 'legs: 2.9 m free, I run'), (16.7, 'legs: braking, 0.0 m free'), (27.6, 'legs: the pole is near'), (30.5, 'legs: standing at the pole, 0.57 m from its middle')]
+86 reached 32.7 0.59 [('rock', 28.6, 6.8, 1.35, False, 0.22)] [(29.3, 'legs: the pole is near'), (32.7, 'legs: standing at the pole, 0.58 m from its middle')]
+91 reached 15.5 0.45 [('rock', 3.8, 1.09, 0.32, False, 0.31)] [(6.8, 'legs: 3.2 m free, I run'), (8.1, 'legs: braking, 0.6 m free'), (12.7, 'legs: the pole is near'), (15.5, 'legs: standing at the pole, 0.56 m from its middle')]
+120 reached 33.5 0.44 [] [(15.6, 'legs: 3.1 m free, I run'), (18.4, 'legs: braking, 0.0 m free'), (30.5, 'legs: the pole is near'), (33.5, 'legs: standing at the pole, 0.56 m from its middle')]
+131 reached 19.3 0.49 [('rock', 13.7, 5.65, 0.98, False, 0.78)] [(14.0, 'legs: the pole is near'), (19.3, 'legs: standing at the pole, 0.46 m from its middle')]
+136 reached 18.1 0.45 [('rock', 7.0, 3.43, -0.17, False, 0.5)] [(1.2, 'legs: 3.1 m free, I run'), (2.7, 'legs: braking, 0.0 m free'), (12.8, 'legs: the pole is near'), (18.1, 'legs: standing at the pole, 0.50 m from its middle')]

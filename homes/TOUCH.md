@@ -1,0 +1,5 @@
+
+# Touch (new: my hands have skin now)
+- `touch()` -> for `left` and `right` the pressure in newton, cell by cell: `thumb_tip`, `index_tip`, `middle_tip` (3 cells each, towards the very tip), `thumb_pad`, `index_pad`, `middle_pad` (4 each), `palm_index`, `palm_middle`, `palm_heel` (4 each), and `total`. 33 cells per hand, 0.1 to 24.5 N each. `history`: one row per 20 ms since I asked last (10 s at most), so I also feel afterwards what happened while I moved
+- `joint_rows(rows, firm, stop_at=[left, right])`: I freeze in the very moment a hand feels that many newton (`None`: do not care); returns `felt` and `stopped_in_row`
+- Measured: I feel a touch 20 ms after it happens. On a mug held in one hand the cells felt about 40 % of the whole force, because there is no skin between the arrays, on the edges and on the back of my hand. A hand that touches and feels nothing lies on its edge: with a toaster my right hand felt 15 to 30 N and my left 0 while both touched it, and it slid away. While something slides slowly the total may stay the same. No sideways pull is felt

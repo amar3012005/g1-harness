@@ -1,0 +1,32 @@
+{
+ "plan": [
+  "At my first call I take the walking pose: both arms a little out to the side (0.35 rad), elbows loosely bent, hands low and out of the camera's view.",
+  "While my legs walk calmly I keep still and send nothing new, so that my arms do not disturb the steps.",
+  "When I tip, or my legs are in 'recover' with nothing tall beside me, I spread both arms at once to 0.70 rad.",
+  "After 1 s of calm I bring them back slowly, at 0.3 rad/s.",
+  "When something tall or the measured pole is near, or my legs are in 'arrive', I draw both arms in slowly to 0.20 rad and leave the pole alone.",
+  "I leave the waist, the legs and the time to my legs."
+ ],
+ "i_watch": [
+  "Lean, ahead and sideways taken together: above 10 degrees I spread my arms.",
+  "Tipping speed, both directions taken together: above 40 degrees per second I spread my arms.",
+  "Calm: lean and tipping must both be felt and stay below those limits for 1.0 s before my arms come back.",
+  "Tall cells (kind 5) or the measured pole: nearer than 0.60 m I draw my arms in, and open again only beyond 0.75 m.",
+  "The mode of my legs: 'recover' means arms out, 'arrive' means arms close."
+ ],
+ "if_it_fails": [
+  "If I tip beside something tall, balance comes first: my arms go out anyway, and close again after 1 s of calm.",
+  "If my legs are only stuck beside something tall and I am not tipping, my arms stay close so they do not hit it.",
+  "If lean or tipping is missing, I raise no new alarm from it, but arms that are already out stay out until I feel calm again.",
+  "If the map or my position is missing, I keep the walking pose unless the pole distance or the mode of my legs says otherwise.",
+  "If I fall, I let the run end; I do not reach for the ground."
+ ],
+ "changed": "first version",
+ "unsure": [
+  "Whether normal stepping on rough ground already passes 40 degrees per second, so that my arms would stay out most of the time.",
+  "Whether spreading my arms helps the balance at all, or whether the quick move outward disturbs it.",
+  "Whether my arms come in time: I feel only once per look, 0.1 to 0.6 s apart, and then need about 0.2 s to spread.",
+  "Whether 0.60 m is early enough to clear tall rocks with my arms at walking width.",
+  "Whether arms this low and wide stay fully out of the camera's view and the ground map."
+ ]
+}

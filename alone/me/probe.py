@@ -1,0 +1,12 @@
+def run(bot):
+    bot.note("balls %s" % (bot.balls(),))
+    bot.note("where %s" % (bot.where(),))
+    bot.note("feel %s" % (bot.feel(),))
+    bot.note("hand %s" % (bot.hand(),))
+    bot.note("fingers %s" % (bot.fingers(),))
+    bot.hands(-0.2, 0)
+    bot.note("moved %s" % (bot.hand_to(0.30, 0.2, 0.95, 3, straight=False),))
+    bot.wait(1)
+    bot.note("hand %s" % (bot.hand(),))
+    bot.note("balls %s" % (bot.balls(),))
+    bot.note("fingers %s" % (bot.fingers(),))

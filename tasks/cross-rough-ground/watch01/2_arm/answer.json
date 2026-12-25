@@ -1,0 +1,102 @@
+{
+ "seen": [
+  {
+   "time": 12.2,
+   "what": "Sleepers: the left arm is in front while the robot stands on the right leg and the left leg is behind; at about 12.6 the left leg is in front and the right arm has come forward. Arm and opposite leg go together.",
+   "sure": "seen"
+  },
+  {
+   "time": 18.1,
+   "what": "Loose stones: elbows stay clearly bent. The front forearm comes up to about level at waist to lower-chest height, the other hand goes back to the hip, not far behind the body.",
+   "sure": "seen"
+  },
+  {
+   "time": 19.4,
+   "what": "Loose stones: the torso is close to upright in the side view, with no deep forward bend; the swing goes on without a visible break until 21.8.",
+   "sure": "seen"
+  },
+  {
+   "time": 24.0,
+   "what": "Bushy slope, ground rising in the picture along the running direction: torso close to upright to slightly forward, same bent-elbow swing. The camera may be tilted, so no angle is given.",
+   "sure": "seen"
+  },
+  {
+   "time": 30.0,
+   "what": "This picture still shows the grass slope; the stone steps begin after the cut, at about 30.2.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.0,
+   "what": "Stepping down: right leg in front and down, left forearm across the belly, right hand low beside the hip. Same opposite pairing as on the flat.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.3,
+   "what": "Between two steps both hands pass beside the hips, a little away from the body.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.7,
+   "what": "Landing below the last step: shoulders and torso tip sideways and the body sinks over a bent knee; by about 32.0 the torso is upright again. The arms keep their rhythm and are not thrown up.",
+   "sure": "seen"
+  },
+  {
+   "time": 46.0,
+   "what": "Level road, two robots: same swing, elbows bent, hands between hip and lower chest, torso close to upright.",
+   "sure": "seen"
+  },
+  {
+   "time": 48.0,
+   "what": "Compared with the level road, the arms on steps and stones are not clearly wider or higher. Camera angles differ, so a small difference cannot be excluded.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.7,
+   "what": "The short sideways tip is caused by the landing and is caught by legs and waist, not by a special arm movement.",
+   "sure": "guess"
+  },
+  {
+   "time": 18.2,
+   "what": "The arm swing balances the turning of the body caused by the legs.",
+   "sure": "guess"
+  }
+ ],
+ "do": [
+  "Swing each arm forward with the opposite leg, in the rhythm of the legs.",
+  "Keep the elbows bent and the hands between hip and lower chest, a little away from the body.",
+  "Keep the torso close to upright on stones, slope and steps down; allow a short small tip on landing and come back within the next step.",
+  "Use the same calm swing on rough ground as on level ground."
+ ],
+ "dont": [
+  "Do not swing the arm with the leg on the same side; the body would probably twist more (guess, not shown).",
+  "Do not throw the arms wide or up at every small bump; the video does not show it, and it could disturb the balance (guess).",
+  "Do not bend the torso far forward to look at or reach for the ground; weight would move ahead of the feet (guess).",
+  "Do not derive an arm movement for going up steps from this video; it is not shown."
+ ],
+ "body_differs": "Same robot model as far as visible, but its controller, waist setting and speed are unknown, and it wears five-finger-shaped gloves while ours has three-finger hands. Copy the pairing, rhythm and quiet torso, not exact joint angles. If our walking controller already moves arms and waist, let it lead and do not lay a second swing on top.",
+ "skill": {
+  "name": "quiet-arm-swing-on-rough-ground",
+  "when": "Walking or running over stones, slopes or steps down with empty hands. Steps up: untested.",
+  "start_state": "Standing, torso upright, elbows bent, hands free and beside the hips.",
+  "steps": [
+   "Take the rhythm from the legs.",
+   "Bring the arm opposite to the front leg forward to waist or lower-chest height, the other hand back to the hip.",
+   "Keep the same rhythm when the ground changes.",
+   "After a landing that tips the torso, bring it upright within the next step while the arms keep swinging.",
+   "At the pole, let the swing fade out as the legs stop."
+  ],
+  "check": "Torso tilt returns after each landing instead of growing; arms stay opposite to the legs; hands touch neither body nor ground.",
+  "if_it_fails": [
+   "If the tilt grows from step to step, slow down or stop and tell the legs.",
+   "If arm and leg get out of step, fade the swing to the bent rest pose and start again with the next step.",
+   "If a hand hits the thigh, hold the arms slightly further out."
+  ]
+ },
+ "unsure": [
+  "How do arms and torso move when going up steps? Not shown.",
+  "Do wider arms help our robot on loose stones? The video shows no clear widening and no comparison.",
+  "How much torso lean is best on our slope? Exact angles cannot be read.",
+  "What do the arms do in a real stumble? None is visible.",
+  "Does the swing help our controller at all, compared with still arms?"
+ ]
+}

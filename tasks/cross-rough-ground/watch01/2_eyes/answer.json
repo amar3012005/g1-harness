@@ -1,0 +1,99 @@
+{
+ "seen": [
+  {
+   "time": 12.4,
+   "what": "Sleepers and ballast: the face points along the running direction, not steeply down at the feet, in all pictures where it is visible.",
+   "sure": "seen"
+  },
+  {
+   "time": 19.0,
+   "what": "Loose stones: head and chest keep nearly the same position to each other; no separate nod or turn of the head before a step is visible.",
+   "sure": "seen"
+  },
+  {
+   "time": 30.2,
+   "what": "Before and on the steps the face points forward. There is no visible stop or bow of the head before an edge.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.7,
+   "what": "Landing below the last step: the head tips sideways together with the torso and is upright again by about 32.0.",
+   "sure": "seen"
+  },
+  {
+   "time": 33.0,
+   "what": "Side of the slope: head and chest both point in the running direction; the picture shows the body near upright while the ground is tilted.",
+   "sure": "seen"
+  },
+  {
+   "time": 56.2,
+   "what": "On the grass hill the whole body tips sideways for a moment; at 57.0 it is more upright again and runs on.",
+   "sure": "seen"
+  },
+  {
+   "time": 58.6,
+   "what": "The robot passes close to a dark lamp post without touching it; from 60 to 64 s it follows the camera over the hill, facing it.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.0,
+   "what": "Step edges show as long straight lines, light top and darker front face; the shadows of trees lie across them.",
+   "sure": "seen"
+  },
+  {
+   "time": 18.2,
+   "what": "Loose stones look like many grey, angular pieces of different size with dark gaps; the paving beside them is flat with thin joints.",
+   "sure": "seen"
+  },
+  {
+   "time": 30.2,
+   "what": "The robot may not use its cameras for foot placement at all: it could be walking by feel or be steered by a person. The video does not tell.",
+   "sure": "guess"
+  },
+  {
+   "time": 33.0,
+   "what": "The heading is probably chosen by an operator or follows the camera.",
+   "sure": "guess"
+  }
+ ],
+ "do": [
+  "Look for the orange pole first, by colour and upright shape, and keep its direction and distance as the goal.",
+  "Look at the ground a few steps ahead early, since the view cannot be lowered by the head alone.",
+  "Tell the legs what comes: flat, loose stones, slope, or an edge going down or up, with how sure I am.",
+  "Use depth or height for step edges, not only light and dark; shadows make false lines.",
+  "After each landing wait until the tilt has settled before trusting a new position of the pole, and correct every view for the body tilt.",
+  "Look again after a slip or a turn, and confirm arrival by the pole being near and the body standing."
+ ],
+ "dont": [
+  "Do not stare at the feet or bend the torso to see them; the pole is lost from view and the balance changes (guess).",
+  "Do not take one tipped picture for a turned goal; the robot would steer the wrong way.",
+  "Do not take a tree shadow for a step edge or a step edge for a shadow.",
+  "Do not claim the video proves vision-guided steps; it does not show what the robot perceives."
+ ],
+ "body_differs": "The head of our G1 has no neck joint: it looks where the torso points. Turn the whole body to search, and use the wide view or remembered ground instead of a nod. The video robot is probably led by a person; ours must find the orange pole itself, and no such pole appears in these moments.",
+ "skill": {
+  "name": "keep-goal-and-read-ground-ahead",
+  "when": "From the start until the robot stands at the orange pole.",
+  "start_state": "Standing still and upright, camera and depth working, pole not yet confirmed.",
+  "steps": [
+   "Find the orange pole; if it is not in view, turn the whole body slowly.",
+   "Store its direction and distance.",
+   "Read the ground between here and there: stones, slope, edges down or up.",
+   "Pass ground type and next edge to the legs before they reach it.",
+   "While moving, update the pole position when the body is steady and carry it on from own movement when it is hidden.",
+   "Near the pole, confirm distance and tell the legs to stop."
+  ],
+  "check": "The pole distance shrinks steadily, its direction stays near the middle, and the ground felt by the feet fits what was announced.",
+  "if_it_fails": [
+   "If the pole is lost, keep the last direction for a short way, then stop and turn to search.",
+   "If the ground does not fit the announcement, tell the legs to slow down and look again.",
+   "If depth and picture disagree about an edge, treat it as an edge."
+  ]
+ },
+ "unsure": [
+  "Does the robot in the video see the ground, or walk by feel or remote control?",
+  "How far ahead can our camera see the ground near the feet while running?",
+  "What do steps upwards look like to our camera, and how early must the legs know? Not shown.",
+  "How well is the orange pole seen in shadow, against the sun or behind bushes?"
+ ]
+}

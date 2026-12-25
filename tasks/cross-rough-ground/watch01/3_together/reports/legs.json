@@ -1,0 +1,213 @@
+{
+ "seen": [
+  {
+   "time": 17.9,
+   "what": "Loose stones: I counted 13 landings from 17.88 to 21.68 s, left and right in turn. That is about 3.2 steps per second, one every 0.32 s.",
+   "sure": "seen"
+  },
+  {
+   "time": 22.4,
+   "what": "Up the brushy slope: 11 landings from 22.44 to 25.66 s, about 3.1 steps per second. Same rhythm as on the stones.",
+   "sure": "seen"
+  },
+  {
+   "time": 26.2,
+   "what": "Down the grassy slope: 12 landings from about 26.16 to 29.66 s, about 3.1 steps per second.",
+   "sure": "seen"
+  },
+  {
+   "time": 55.6,
+   "what": "Grassy hill, seen from behind: 12 landings from 55.64 to 59.16 s, about 3.1 steps per second. The feet keep alternating the same way until the end of the pictures I cut (63.1 s).",
+   "sure": "seen"
+  },
+  {
+   "time": 17.8,
+   "what": "It runs, it does not walk: the rear foot is already leaving while the front foot is only just arriving. In some pictures no foot touches the ground (for example 27.08 and 28.04 s).",
+   "sure": "seen"
+  },
+  {
+   "time": 19.2,
+   "what": "On the stones the free foot is highest BEHIND the body: the knee folds until the shin is about level, so the foot is almost at the height of the standing knee.",
+   "sure": "seen"
+  },
+  {
+   "time": 19.36,
+   "what": "On the stones the left foot then passes the standing leg low, close to the other ankle and just above the stones (also 18.72, 20.00, 20.64, 21.28 s).",
+   "sure": "seen"
+  },
+  {
+   "time": 19.56,
+   "what": "The right foot passes the standing leg clearly higher, with the shin about level (also 18.32, 18.96 s). Left and right are not equal; the steps (31.26 against 31.50 s) and the way downhill (27.28 against 27.56 s) show the same difference.",
+   "sure": "seen"
+  },
+  {
+   "time": 19.72,
+   "what": "The foot is set down nearly flat, with the shin nearly upright and a bent knee, a little in front of the hips. It does not reach far forward with a straight leg.",
+   "sure": "seen"
+  },
+  {
+   "time": 20.8,
+   "what": "The foot stands on whatever stones are there: on top of stones, between them and tilted. No searching, no second try and no extra step is visible.",
+   "sure": "seen"
+  },
+  {
+   "time": 17.8,
+   "what": "No clear stumble on the stones in this shot. Whether single stones roll under the sole cannot be made out.",
+   "sure": "seen"
+  },
+  {
+   "time": 18.5,
+   "what": "On the stones the feet are about one and a half shin lengths (knee to sole) apart when the front foot lands: roughly 0.5 m per step, roughly 1.5 m/s.",
+   "sure": "guess"
+  },
+  {
+   "time": 24.84,
+   "what": "Uphill the foot is carried forward high: it passes the standing leg at about knee height (24.84 to 24.88 s, other leg 25.20 to 25.24 s), with the thigh lifted well forward.",
+   "sure": "seen"
+  },
+  {
+   "time": 24.96,
+   "what": "Uphill the foot comes down from above onto the slope with a clearly bent knee, close in front of the hips; the rear leg stretches out behind and pushes off with the toes.",
+   "sure": "seen"
+  },
+  {
+   "time": 22.5,
+   "what": "Uphill the steps look shorter than on the stones, about one shin length between the feet.",
+   "sure": "guess"
+  },
+  {
+   "time": 23.0,
+   "what": "Uphill the upper body stays close to upright, with at most a slight forward lean; it does not fold at the hips.",
+   "sure": "seen"
+  },
+  {
+   "time": 23.1,
+   "what": "It runs right beside and over low plants without changing its rhythm. The feet are partly hidden there.",
+   "sure": "seen"
+  },
+  {
+   "time": 27.12,
+   "what": "Downhill the front foot reaches down with the toes lowered (27.12 to 27.16, 27.44 to 27.48 s) and then stands along the slope. The knee is a little bent at contact and bends more under the weight.",
+   "sure": "seen"
+  },
+  {
+   "time": 27.3,
+   "what": "Downhill the upper body stays about upright; it neither sits back nor falls forward. The free foot again folds up high behind.",
+   "sure": "seen"
+  },
+  {
+   "time": 30.4,
+   "what": "On the paving above the steps the rhythm is the same as elsewhere. No slowing, no stop and no small preparing steps before the edge.",
+   "sure": "seen"
+  },
+  {
+   "time": 30.98,
+   "what": "The last foot before the edge (left) stands on the upper paving, roughly one foot length behind the edge. The other foot swings over the edge.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.06,
+   "what": "Right foot over the first edge: toes lowered, no foot on the ground for a moment. It touches the tread at about 31.14 s near the step behind it, and is flat at 31.18 s.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.42,
+   "what": "The left foot does NOT land flat on a tread: from 31.38 to 31.62 s it stands steeply tilted at the last edge, heel high at the edge, toes pointing down to the paving. The robot stays up and pushes off from there.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.42,
+   "what": "This tilted foot looks like a landing too close to the edge that tipped over, not like a plan.",
+   "sure": "guess"
+  },
+  {
+   "time": 31.66,
+   "what": "The right foot comes down flat on the paving below, about 31.68 s. One foot per level; it never brings both feet together on a tread.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.82,
+   "what": "After the last step the standing knee bends deeply and the hips sink (31.74 to 31.86 s). The next landing follows at about 31.92 s, and it runs on.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.1,
+   "what": "Landings at the steps: about 30.38, 30.70, 31.14, 31.38, 31.68, 31.92 s. On average still about 3.2 per second, but uneven: the first drop takes longer (about 0.44 s), the next step is shorter (about 0.24 s).",
+   "sure": "seen"
+  },
+  {
+   "time": 31.3,
+   "what": "Each step is about half a shin high, roughly 0.15 m; the tread is a little deeper than one foot is long.",
+   "sure": "guess"
+  },
+  {
+   "time": 30.2,
+   "what": "The clip cuts between places. Only the way from paving over the edge of the steps is shown without a cut; how it goes from flat ground onto stones or onto a slope is not shown in my moments.",
+   "sure": "seen"
+  },
+  {
+   "time": 31.0,
+   "what": "Going UP steps is not shown anywhere in my moments.",
+   "sure": "seen"
+  }
+ ],
+ "do": [
+  "Keep one steady rhythm on every ground, about 3 steps per second when running (seen). Adapt height and length of the steps, not the rhythm.",
+  "Keep both knees bent all the time and let the standing knee give way at each landing; this is what takes up uneven ground (bending seen, purpose guess).",
+  "Set the foot down nearly flat, close in front of the hips, with the shin nearly upright.",
+  "Lift the free foot by folding the knee, early, behind the body. Then keep it high until it has passed the standing leg.",
+  "On stones lift both feet as high as the robot's right foot does, not as low as its left one.",
+  "Uphill: thigh further forward and up, foot past the standing leg at knee height, set down from above, shorter steps, push from the rear leg.",
+  "Downhill: lower the toes to the angle of the slope, touch with a slightly bent knee and let it bend further. Keep the trunk upright.",
+  "Down steps: one foot per level, straight at the edge. Last foot about one foot length before the edge, next foot in the middle of the tread and flat.",
+  "After the last step expect a deep bend of the knee, and take the next step at once.",
+  "If a foot lands badly, go on with the next step in rhythm; the robot in the clip does so at 31.4 to 31.7 s.",
+  "Up a step, own idea and not from the clip: use the uphill pattern, with the foot higher than the edge before it moves over it, and the whole sole on top. Test it on a single step first."
+ ],
+ "dont": [
+  "Do not drag or swing the foot low over stones: the toes catch on a stone and the body falls forward over it (guess; no such fall is shown).",
+  "Do not reach far ahead with a straight knee: the landing brakes and jolts, and the foot slides on loose stones (guess).",
+  "Do not land with half the foot over a step edge: at 31.4 s the foot tips steeply toes down. That went well once in the clip and is no model to copy.",
+  "Do not stop on a tread or bring both feet together there: the tread is hardly deeper than the foot (depth is a guess).",
+  "Do not feel for a better stone in the middle of a step; the robot in the clip never does, and the next foot would be late.",
+  "Do not fold forward at the hips uphill or sit back downhill; the clip shows a nearly upright trunk in both cases.",
+  "Do not take the way down as proof for the way up. If the toes hit the front of a step, the body goes on and falls forward (guess)."
+ ],
+ "body_differs": "It is the same model, so leg length, foot size and knee range should fit. What we cannot copy is its control: the clip shows movements, not forces, commands or what it senses. If our walking skill only takes speed and turning, we cannot set foot height, landing point or rhythm directly. Then first measure in the simulator what our legs do by themselves: steps per second, lowest height of the toes in the swing, foot position at edges. Choose speed and direction so that they come close to the clip; if the feet stay too low, foot height has to be learned in the walking itself. All distances here are estimates against the shin and must not be used as exact targets.",
+ "skill": {
+  "name": "run-over-rough-ground",
+  "when": "The way to the goal leads over loose stones, a slope, low plants or a few steps down. For steps up only as an experiment.",
+  "start_state": "Upright and already moving in a steady rhythm, knees bent, facing along the way; at steps facing straight at the edge. Hands free.",
+  "steps": [
+   "Get into a steady rhythm on the flat; aim for about 3 steps per second when running.",
+   "Before the ground changes, turn straight towards it and keep the rhythm.",
+   "Stones: fold the free knee until the shin is about level, carry the foot past high, set it down nearly flat close in front of the hips.",
+   "Slope up: shorter steps, foot past the standing leg at knee height, set down from above, push from behind.",
+   "Slope down: toes lowered to the slope, bent knee gives way at each landing, trunk upright.",
+   "Steps down: last foot about one foot length before the edge, then one foot per level, middle of the tread, sole flat.",
+   "At the bottom let the knee bend deeply and take the next step at once.",
+   "Steps up (not in the clip): lift the foot above the edge first, then move it forward, whole sole on top; only then shift the weight.",
+   "At the goal shorten the steps on firm ground and come to a stand (stopping is not in my moments)."
+  ],
+  "check": "Landings come evenly, left and right in turn, about every 0.32 s when running; at a step down one interval may be longer and the next shorter. No contact at the toes during the swing. The sole becomes flat right after landing. The trunk stays near upright and the hips rise again after each landing. The distance to the goal keeps getting smaller.",
+  "if_it_fails": [
+   "Toes hit something in the swing: lift the foot higher and earlier, shorten the step; do not only slow down.",
+   "Foot tips over an edge: correct the distance to the edge with one shorter or longer step beforehand, so that the foot lands in the middle of the tread.",
+   "Foot slides on stones: shorter steps, landing closer under the hips.",
+   "Body tips forward downhill or after a step: next foot down sooner and further forward, more bend in the knee.",
+   "No progress uphill or at a step up: do not keep pushing against it; step back, line up straight, try again with a higher foot or take another way.",
+   "Several uneven landings in a row: go slower on the next even ground until the rhythm is back."
+  ]
+ },
+ "unsure": [
+  "How does it go UP steps? Not shown. Which step height can our legs manage, and how high must the foot be over the edge?",
+  "How high do our own feet come on flat ground and on stones, and can we change that at all?",
+  "Is the low left foot on the stones a habit of this robot, or an effect of the camera angle? Does it matter for ours?",
+  "Was the tilted foot at 31.4 s luck, or can the walking take that reliably?",
+  "Does it see the ground or only feel it with the legs? The steady rhythm and the missing search for footholds would fit feeling, but do not prove it.",
+  "Does it slow down before stones or a slope? The clip cuts away there; only the steps show no slowing.",
+  "How fast is it really, and is running or walking safer for our robot on stones, slopes and steps?",
+  "How steep are the slopes and how loose are the stones compared with our ground?",
+  "How does it stop on rough ground or beside a goal, and how does it catch a real stumble? My moments show neither."
+ ]
+}

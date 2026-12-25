@@ -1,0 +1,9 @@
+{
+ "task": "cross-rough-ground",
+ "video": "../virtual-matrix-sandbox/videos/youtube/CIkdq7Zf4Zw.mp4",
+ "seconds": 66.78,
+ "about": "This is the same robot as ours. Learn from it how to get over rough ground: loose stones, slopes up and down, steps. Our robot has to reach an orange pole about seven metres away over such ground, on its feet.",
+ "failures": null,
+ "number": 1,
+ "made": "2026-12-24 07:59:59"
+}

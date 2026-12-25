@@ -1,6 +1,7 @@
 """How an agent gets a job.  A job is a folder: BRIEF.md goes in, answer.json comes out.  Who fills it does not matter to the harness.
 desk: the brief waits for whoever works through it (an agent of the open session, a person).   claude: one closed command line agent per job, several at once."""
 import os, json, shutil, subprocess
+from . import ROOT
 from concurrent.futures import ThreadPoolExecutor
 
 MODEL = "claude-opus-5-6"
@@ -33,7 +34,7 @@ def open_jobs(folders): return [f for f in folders if answer(f) is None]
 
 
 def _claude(folder, dollars):
-    r = subprocess.run(["claude", "-p", "Read BRIEF.md in this folder and do what it asks. Your work is finished when answer.json is written.", "--model", MODEL, "--tools", "Read,Write,Edit,Glob,Grep", "--allowedTools", "Edit(./**)", "--setting-sources", "", "--strict-mcp-config", "--output-format", "json", "--max-budget-usd", str(dollars)], cwd=folder, capture_output=True, text=True, timeout=1800, stdin=subprocess.DEVNULL)
+    r = subprocess.run(["claude", "-p", "Read BRIEF.md in this folder and do what it asks. Your work is finished when answer.json is written.", "--model", MODEL, "--tools", "Read,Write,Edit,Glob,Grep,Bash", "--allowedTools", "Edit(./**)", "Bash(%s try:*)" % os.path.join(ROOT, "g1"), "--setting-sources", "", "--strict-mcp-config", "--output-format", "json", "--max-budget-usd", str(dollars)], cwd=folder, capture_output=True, text=True, timeout=1800, stdin=subprocess.DEVNULL)
     open(os.path.join(folder, "agent.log"), "w").write(r.stdout + r.stderr)
     try: d = json.loads(r.stdout[r.stdout.index("{"):])
     except ValueError: raise RuntimeError("the agent in %s did not start: %s" % (folder, (r.stderr or r.stdout)[-300:]))
