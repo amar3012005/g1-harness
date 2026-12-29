@@ -1,0 +1,20 @@
+{
+  "name": "round-the-boxes",
+  "group": "move",
+  "goal": "Go to the blue mark. Do not touch the boxes on the way.",
+  "world": {
+    "put": [
+      {"name": "a", "make": "block", "at": [{"between": [1.1, 1.4]}, {"between": [-0.3, 0.3]}], "size": [0.4, 0.5, 0.6]},
+      {"name": "b", "make": "block", "at": [{"between": [2.2, 2.6]}, {"between": [0.3, 0.8]}], "size": [0.4, 0.6, 0.9]},
+      {"name": "c", "make": "block", "at": [{"between": [2.2, 2.6]}, {"between": [-0.9, -0.5]}], "size": [0.4, 0.6, 0.9]},
+      {"name": "mark", "make": "mark", "at": [{"between": [3.8, 4.2]}, {"between": [-0.3, 0.3]}], "radius_m": 0.2}]},
+  "told": ["mark"],
+  "end": [
+    {"fact": "robot_near", "to": "mark", "within_m": 0.35},
+    {"fact": "standing"}],
+  "always": [
+    {"fact": "untouched", "things": ["a", "b", "c"]}],
+  "limit_s": 60,
+  "uses": ["go"],
+  "possible": {"believe": "yes", "why": "go there finds ways round furniture"}
+}

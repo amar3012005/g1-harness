@@ -1,0 +1,18 @@
+{
+  "name": "close-the-cupboard",
+  "group": "moving-parts",
+  "goal": "Close the cupboard door.",
+  "world": {
+    "room": "kitchen-10",
+    "names": {"door": {"kind": "Cabinet", "index": 5, "part": 0}},
+    "begin": [{"thing": "door", "open_deg": {"between": [45, 80]}}]},
+  "start": {"to": "door", "way_m": {"between": [1.0, 2.0]}, "facing_deg": {"between": [-30, 30]}},
+  "told": ["door"],
+  "end": [
+    {"fact": "opened", "thing": "door", "at_most_deg": 5},
+    {"fact": "standing"}],
+  "limit_s": 60,
+  "uses": [],
+  "may": ["push"],
+  "possible": {"believe": "maybe", "why": "a push with a hand or a knee is enough; never tried"}
+}

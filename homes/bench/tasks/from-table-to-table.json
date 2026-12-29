@@ -1,0 +1,21 @@
+{
+  "name": "from-table-to-table",
+  "group": "long",
+  "goal": "Take the mug and put it on the other table.",
+  "world": {
+    "put": [
+      {"name": "table", "make": "table", "at": [{"between": [0.95, 1.2]}, 0.1], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "mug", "thing": "mug", "on": "table", "at": [-0.13, {"between": [-0.1, 0.15]}], "turn_deg": {"between": [-180, 180]}},
+      {"name": "other", "make": "table", "at": [{"between": [-0.2, 0.2]}, {"between": [-2.1, -1.7]}], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": -90}]},
+  "told": ["mug", "other"],
+  "order": [
+    {"fact": "held", "thing": "mug", "for_s": 0.6}],
+  "end": [
+    {"fact": "resting", "thing": "mug", "on": "other", "upright_deg": 20},
+    {"fact": "standing"}],
+  "always": [
+    {"fact": "not_thrown", "thing": "mug", "max_s": 0.2}],
+  "limit_s": 120,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "needs walking with a thing in the hand and setting down"}
+}

@@ -1,0 +1,16 @@
+{
+  "name": "take-the-mug",
+  "group": "table",
+  "goal": "Take the mug.",
+  "world": {
+    "put": [
+      {"name": "table", "make": "table", "at": [{"between": [0.95, 1.2]}, 0.1], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "mug", "thing": "mug", "on": "table", "at": [{"between": [-0.16, -0.12]}, {"between": [-0.15, 0.2]}], "turn_deg": {"between": [-180, 180]}}]},
+  "told": ["mug"],
+  "end": [
+    {"fact": "held", "thing": "mug"},
+    {"fact": "standing"}],
+  "limit_s": 60,
+  "uses": ["take"],
+  "possible": {"believe": "yes", "why": "take it has taken this mug"}
+}

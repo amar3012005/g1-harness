@@ -1,7 +1,7 @@
 """The same 5 unseen things for the version before touch and the one with touch and the grip skill, one try each, in turns; frozen copies."""
-import json, os, fcntl, time, cv2
+import json, os, time, cv2
 from . import taking as K
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "final6"); lock = open(os.path.join(D, "..", "robot.lock"), "w"); fcntl.flock(lock, fcntl.LOCK_EX); R = []
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "final6"); R = []      # one robot at a time: homes/turn.py
 for k, a in enumerate(("shortcandle-52", "tissue-71", "bottle-63", "carton-76", "atomizer-58")):
     for f in (("before", "after"), ("after", "before"))[k % 2]:      # neither side always goes first
         t = time.time()

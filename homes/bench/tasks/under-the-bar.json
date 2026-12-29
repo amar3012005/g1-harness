@@ -1,0 +1,20 @@
+{
+  "name": "under-the-bar",
+  "group": "whole-body",
+  "goal": "Go under the red bar to the blue mark. Do not touch the bar.",
+  "world": {
+    "put": [
+      {"name": "bar", "make": "bar", "at": [{"between": [1.3, 1.6]}, 0], "height_m": {"between": [1.05, 1.15]}},
+      {"name": "mark", "make": "mark", "at": [{"between": [2.7, 3.1]}, {"between": [-0.2, 0.2]}], "radius_m": 0.2}]},
+  "told": ["mark"],
+  "order": [
+    {"fact": "robot_near", "to": "bar", "within_m": 0.25, "for_s": 0.1}],
+  "end": [
+    {"fact": "robot_near", "to": "mark", "within_m": 0.35},
+    {"fact": "standing"}],
+  "always": [
+    {"fact": "untouched", "things": ["bar"]}],
+  "limit_s": 60,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "I am 1.29 m tall; walking with bent knees lowers me about 12 cm, leaning adds a little; never shown"}
+}

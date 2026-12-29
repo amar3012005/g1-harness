@@ -4,7 +4,7 @@ from journey import body as JB
 from alone import serve as A
 from . import robot as R, world as W, go as G, joints as J
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out"); MOST = 40
-MORE = (A.MORE - {"balls"}) | {"go_to", "gaze", "gaze_at", "joint_sense", "fk", "joint_rows", "can_reach", "between", "small_step", "touch"}; DT = A.DT
+MORE = (A.MORE - {"balls"}) | {"go_to", "gaze", "gaze_at", "joint_sense", "fk", "joint_rows", "can_reach", "between", "small_step", "touch", "moment", "path_gap", "smooth_rows", "free_rows", "smooth_move", "movement", "grip"}; DT = A.DT
 
 
 class Hands(A.Hands):
@@ -17,8 +17,30 @@ class Hands(A.Hands):
         if q.shape[-1] != 29 or q.ndim > 2 or q.size > 29 * 64 or not np.isfinite(q).all(): raise ValueError("29 joint angles, or up to 64 rows of 29")
         return J.hands(self._w, q) if q.ndim == 1 else [J.hands(self._w, x) for x in q]
     def joint_rows(self, rows, firm=None, stop_at=None): return J.rows(self._w, rows, firm, stop_at)
+    def camera(self, which="eyes", step=4):
+        r = super().camera(which, step); w = self._w; g = w.__dict__.setdefault("shot_rng", np.random.default_rng(5)); d = w.d; w.shots = (getattr(w, "shots", []) + [(int(w.steps), d.qpos[w.qa] + g.normal(0, .002, 29), d.qpos[w.hq] + g.normal(0, .003, 14))])[-6:]; return r      # how I stood when I looked, felt with a tremble of its own: only homes/motion.py reads it, to find my own arms among the points
+    # whole movements (homes/motion.py, loaded only when one of these is called)
+    def path_gap(self, rows, near=.02, table=None, points=None, thing=None, orders=False): from . import motion as M; return M.path_gap(self._w, rows, near, table, points, thing, orders)
+    def smooth_rows(self, postures, speed=1., cut=.1, limits=None, start=None): from . import motion as M; return M.smooth_rows(self._w, postures, speed, cut, limits, start)
+    def free_rows(self, postures, near=.02, table=None, points=None, thing=None, speed=1., cut=.1, limits=None, go_around=True): from . import motion as M; return M.free_rows(self._w, postures, near, table, points, thing, speed, cut, limits, go_around)
+    def smooth_move(self, postures, speed=1., cut=.1, near=None, table=None, points=None, thing=None, go_around=True, firm=None, stop_at=None, correct=True, settle=.8, limits=None): from . import motion as M; return M.smooth_move(self._w, postures, speed, cut, near, table, points, thing, go_around, firm, stop_at, correct, settle, limits)
+    def movement(self): from . import motion as M; return M.movement(self._w)
     def touch(self): return self._w.skin.read()
+    def moment(self, name="", kept=None): pass      # practice (homes/practice.py) keeps this moment to go on from; everywhere else nothing happens
     def hands(self, left=0., right=0.): self._w.fing = None; super().hands(left, right)
+    def grip(self, side="left", tighter=0., joints=None, wrist=None):
+        """change the hold while I walk (fingers are otherwise frozen as last ordered).  side "left" or "right".  tighter: every finger joint that is bent closes this many radians further (negative: opens).
+        joints: 7 radians added to the targets [thumb turn, thumb 1, thumb 2, index 1, index 2, middle 1, middle 2].  wrist: [roll, pitch, yaw] radians added to the wrist targets.  Each at most 0.3 (wrist 0.15) per call.  -> the targets now"""
+        from teach.rax_pick.env import HANDJ
+        w = self._w; k = 0 if side == "left" else 1; h = slice(7 * k, 7 * k + 7)
+        if w.fing is None: w.fing = np.array(w.d.ctrl[w.ha], float)
+        r = np.array([w.m.joint(j).range for j in HANDJ]); f = w.fing.copy(); x = f[h]
+        x += float(np.clip(tighter, -.3, .3)) * np.where(np.abs(x) > .05, np.sign(x), 0.)
+        if joints is not None: x += np.clip(np.asarray(joints, float), -.3, .3)
+        f[h] = np.clip(x, r[h, 0], r[h, 1]); w.fing = f; out = {"fingers": np.round(f[h], 3).tolist()}
+        if wrist is not None:
+            i = slice(7 + 7 * k, 10 + 7 * k); j = slice(19 + 7 * k, 22 + 7 * k); v = np.clip(w.up_goal[i] + np.clip(np.asarray(wrist, float), -.15, .15), w.lo[j] + .02, w.hi[j] - .02); w.up_goal[i] = v; w.up[i] = v; out["wrist"] = np.round(v, 3).tolist()
+        return out
     def can_reach(self, side, ahead, left, up, fingers, palm, waist=True): return J.can_reach(self._w, side, [ahead, left, up], fingers, palm, waist)
     def gaze(self, turn_deg=0., down_deg=20.):
         g = self._w.gaze; g.spot = None; g.goal = g.limit([float(turn_deg), float(down_deg)]); return self._turned()
@@ -47,7 +69,7 @@ class Server(A.Server):
         self.kind = self.todo.pop(0); self.w = R.Robot(self.kind, label="%s: %s" % (self.who.upper(), W.WORLDS[self.kind][1]), limit_s=900); self.left = MOST; return 'I stand in a place I have never seen. The person beside me says: "%s"  (%d more worlds after this one.) %s' % (W.WORLDS[self.kind][1], len(self.todo), self.look())
 
     def close(self):
-        w = self.w; np.savez_compressed(os.path.join(OUT, "%s.npz" % self.kind), q=np.array(w.reel), world=self.kind); v = self.verdict(); json.dump(v, open(os.path.join(OUT, "%s.json" % self.kind), "w"), indent=1)
+        w = self.w; np.savez_compressed(os.path.join(OUT, "%s.npz" % self.kind), q=np.array(w.reel), world=self.kind); v = self.verdict(); json.dump(v, open(os.path.join(OUT, "%s.json" % self.kind), "w"), indent=1); w.done()      # my turn on this computer ends here
 
     def look(self):
         w = self.w; im = w.see()[0]; dn = w.see("head")[0]; cv2.imwrite(os.path.join(self.me, "eyes.jpg"), im[..., ::-1]); cv2.imwrite(os.path.join(self.me, "down.jpg"), dn[..., ::-1]); h = [s for s in ("left", "right") if w.holding(s)]; return "Pictures: eyes.jpg (straight ahead), down.jpg (in front of my belly). I %s." % ("feel something in my %s hand" % " and ".join(h) if h else "hold nothing")

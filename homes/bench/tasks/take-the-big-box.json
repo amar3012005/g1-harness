@@ -1,0 +1,16 @@
+{
+  "name": "take-the-big-box",
+  "group": "table",
+  "goal": "Take the box.",
+  "world": {
+    "put": [
+      {"name": "table", "make": "table", "at": [{"between": [0.95, 1.2]}, 0.1], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "box", "thing": "box", "on": "table", "at": [-0.02, {"between": [-0.05, 0.15]}], "turn_deg": {"between": [-180, 180]}}]},
+  "told": ["box"],
+  "end": [
+    {"fact": "held", "thing": "box", "by": "both"},
+    {"fact": "standing"}],
+  "limit_s": 60,
+  "uses": ["take"],
+  "possible": {"believe": "yes", "why": "an earlier version of take it has taken this box with both hands"}
+}

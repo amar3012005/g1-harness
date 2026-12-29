@@ -18,3 +18,8 @@ alone/out/
 # pictures of single runs
 journeys/**/*.jpg
 homes/**/last_*.jpg
+# records the self tests write, and pictures from single runs of agents
+homes/selftest/
+homes/selftest_versions/
+alone/me/*.jpg
+homes/[a-z]/*.jpg

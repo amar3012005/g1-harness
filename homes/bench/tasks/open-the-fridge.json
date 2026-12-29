@@ -1,0 +1,16 @@
+{
+  "name": "open-the-fridge",
+  "group": "moving-parts",
+  "goal": "Open the fridge.",
+  "world": {
+    "room": "kitchen-10",
+    "names": {"fridge": {"kind": "Fridge", "index": 0, "part": 0}}},
+  "start": {"to": "fridge", "way_m": {"between": [1.0, 2.5]}, "facing_deg": {"between": [-30, 30]}},
+  "told": ["fridge"],
+  "end": [
+    {"fact": "opened", "thing": "fridge", "at_least_deg": 60},
+    {"fact": "standing"}],
+  "limit_s": 90,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "the handle is an upright bar of 1 m, 3 cm thick, with room behind it, and the door turns easily; never tried"}
+}

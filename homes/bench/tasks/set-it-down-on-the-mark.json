@@ -1,0 +1,21 @@
+{
+  "name": "set-it-down-on-the-mark",
+  "group": "table",
+  "goal": "Take the pepper mill and set it down on the blue mark.",
+  "world": {
+    "put": [
+      {"name": "table", "make": "table", "at": [{"between": [0.95, 1.2]}, 0.1], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "pepper", "thing": "pepper", "on": "table", "at": [-0.13, {"between": [0.12, 0.22]}], "turn_deg": {"between": [-180, 180]}},
+      {"name": "mark", "make": "mark", "on": "table", "at": [-0.12, {"between": [-0.25, -0.12]}], "radius_m": 0.06}]},
+  "told": ["pepper", "mark"],
+  "order": [
+    {"fact": "held", "thing": "pepper", "for_s": 0.6}],
+  "end": [
+    {"fact": "resting", "thing": "pepper", "on": "table", "near": "mark", "within_cm": 8, "upright_deg": 20},
+    {"fact": "standing"}],
+  "always": [
+    {"fact": "not_thrown", "thing": "pepper", "max_s": 0.2}],
+  "limit_s": 60,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "taking is shown for it, setting down in the homes is not"}
+}

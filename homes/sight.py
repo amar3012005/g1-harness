@@ -43,7 +43,7 @@ class Gaze:
     def used(self, cam):
         """for the live window: which eye I look through"""
         if self.w.live is None or (self.log and self.log[-1][1] == cam and np.abs(np.array(self.log[-1][2:]) - self.now).max() < 2): return
-        self.log.append([self.w.steps * .02, cam, *map(float, self.now)]); t = FILE + ".new"; json.dump(self.log, open(t, "w")); os.replace(t, FILE)
+        self.log.append([self.w.steps * .02, cam, *map(float, self.now)]); t = FILE + ".%d.new" % os.getpid(); json.dump(self.log, open(t, "w")); os.replace(t, FILE)
 
 
 def around(w):

@@ -1,0 +1,16 @@
+{
+  "name": "look-at-the-vase",
+  "group": "move",
+  "goal": "Turn round and look at the vase.",
+  "world": {
+    "put": [
+      {"name": "table", "make": "table", "at": [{"between": [-2.2, -1.5]}, {"between": [-0.8, 0.8]}], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "vase", "thing": "vase", "on": "table", "at": [0, {"between": [-0.2, 0.2]}], "turn_deg": {"between": [-180, 180]}}]},
+  "told": ["vase"],
+  "end": [
+    {"fact": "looking_at", "thing": "vase"},
+    {"fact": "standing"}],
+  "limit_s": 60,
+  "uses": [],
+  "possible": {"believe": "yes", "why": "only turning on the spot"}
+}

@@ -1,0 +1,16 @@
+{
+  "name": "take-from-a-low-table",
+  "group": "whole-body",
+  "goal": "Take the paper towel roll from the low table.",
+  "world": {
+    "put": [
+      {"name": "table", "make": "table", "at": [{"between": [0.95, 1.2]}, 0.1], "top_m": {"between": [0.45, 0.6]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "roll", "thing": "papertowel", "on": "table", "at": [{"between": [-0.14, -0.1]}, {"between": [-0.15, 0.2]}], "turn_deg": {"between": [-180, 180]}}]},
+  "told": ["roll"],
+  "end": [
+    {"fact": "held", "thing": "roll"},
+    {"fact": "standing"}],
+  "limit_s": 60,
+  "uses": ["take"],
+  "possible": {"believe": "maybe", "why": "the skill take it was made for tables of 78 to 88 cm"}
+}

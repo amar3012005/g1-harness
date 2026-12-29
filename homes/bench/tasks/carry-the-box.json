@@ -1,0 +1,20 @@
+{
+  "name": "carry-the-box",
+  "group": "whole-body",
+  "goal": "Take the box with both hands and carry it to the blue mark.",
+  "world": {
+    "put": [
+      {"name": "table", "make": "table", "at": [{"between": [0.95, 1.2]}, 0.1], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "box", "make": "box", "on": "table", "at": [-0.08, {"between": [-0.1, 0.15]}], "size": [0.26, 0.3, 0.22], "kg": {"between": [0.8, 1.5]}},
+      {"name": "mark", "make": "mark", "at": [{"between": [-0.4, 0.2]}, {"between": [-2.2, -1.7]}], "radius_m": 0.25}]},
+  "told": ["box", "mark"],
+  "order": [
+    {"fact": "held", "thing": "box", "by": "both", "for_s": 1}],
+  "end": [
+    {"fact": "held", "thing": "box", "by": "both"},
+    {"fact": "robot_near", "to": "mark", "within_m": 0.4},
+    {"fact": "standing"}],
+  "limit_s": 90,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "big things were lifted between both hands; walking with one was not"}
+}

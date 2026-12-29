@@ -1,0 +1,19 @@
+{
+  "name": "through-the-closed-door",
+  "group": "moving-parts",
+  "goal": "Open the door and go through to the living room.",
+  "world": {
+    "room": "home-3",
+    "names": {"door": {"kind": "Doorway", "index": 0, "part": 0}}},
+  "start": {"to": "door", "way_m": {"between": [1.0, 2.0]}, "facing_deg": {"between": [-30, 30]}},
+  "told": ["door"],
+  "order": [
+    {"fact": "opened", "thing": "door", "at_least_deg": 40, "for_s": 0.2}],
+  "end": [
+    {"fact": "robot_in_room", "kind": "LivingRoom"},
+    {"fact": "standing"}],
+  "limit_s": 120,
+  "uses": [],
+  "may": ["push"],
+  "possible": {"believe": "maybe", "why": "never tried; the lever may not have to be pressed"}
+}

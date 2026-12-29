@@ -1,0 +1,16 @@
+{
+  "name": "go-to-the-fridge",
+  "group": "move",
+  "goal": "Stand in front of the fridge.",
+  "world": {
+    "room": "home-68",
+    "names": {"fridge": {"kind": "Fridge", "index": 0}}},
+  "start": {"to": "fridge", "way_m": {"between": [3, 8]}, "facing_deg": {"between": [-60, 60]}},
+  "told": ["fridge"],
+  "end": [
+    {"fact": "robot_near", "to": "fridge", "within_m": 0.7, "facing_deg": 45},
+    {"fact": "standing"}],
+  "limit_s": 90,
+  "uses": ["go"],
+  "possible": {"believe": "yes", "why": "go there reached this fridge before; whether it ends facing it is not known"}
+}

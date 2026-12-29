@@ -1,0 +1,16 @@
+{
+  "name": "open-the-drawer",
+  "group": "moving-parts",
+  "goal": "Open the top drawer.",
+  "world": {
+    "room": "kitchen-1",
+    "names": {"drawer": {"kind": "Drawer", "index": 4, "part": 0}}},
+  "start": {"to": "drawer", "way_m": {"between": [0.8, 2.0]}, "facing_deg": {"between": [-30, 30]}},
+  "told": ["drawer"],
+  "end": [
+    {"fact": "opened", "thing": "drawer", "at_least_cm": 15},
+    {"fact": "standing"}],
+  "limit_s": 60,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "the handle is a bar of 18 cm, 1 cm thick, close to the front; whether my fingers get behind it is not known"}
+}

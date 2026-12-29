@@ -31,7 +31,7 @@ A take now lasts about 30 s: 10 s to walk 60 cm, 7 s until the hand is beside th
 We were cut off by a fault of the harness, not ours. notes/INTERFACES.md holds our agreement; fingers (skill/grips.py) is finished; eyes and arms have written much, look whether it is complete; skill/both.py was not yet written; take.py is half connected. No try is used. We carry on from there.
 
 # Trying
-`./try box-1 vase-2`: for real, up to 4 at once, **5 tries in all**. Each gives what happened, our notes (`bot.note(...)`) and `last_THING.jpg` (eight moments seen from the side; I open it). Things: apple, bigroll, pepper, papertowel, spray, potato, soap, cup, and for two arms: box (26 x 27 x 33 cm), vase (19 wide, 24 tall, 1 kg), lettuce (29 x 20 x 22). The number (1 to 99) decides place, turn and table height. Code that does not load costs no try, so we think it through and read each other's code before a try. I use one simple command at a time.
+`./try box-1 vase-2`: for real, up to 4 at once, **5 tries in all**. Each gives what happened, our notes (`bot.note(...)`) and a folder `tries/NUMBER/` with `pictures.jpg` (eight moments seen from the side; I open it) and every call and answer. Things: apple, bigroll, pepper, papertowel, spray, potato, soap, cup, and for two arms: box (26 x 27 x 33 cm), vase (19 wide, 24 tall, 1 kg), lettuce (29 x 20 x 22). The number (1 to 99) decides place, turn and table height. Code that does not load costs no try, so we think it through and read each other's code before a try. I use one simple command at a time.
 
 # When it is right
 2 seconds after the habit ends I still stand and the thing is held at least 5 cm above where it stood. Later we are tested once each with other things, some of them for two arms.

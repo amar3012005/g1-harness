@@ -1,10 +1,57 @@
 """A table with one household object, for learning to take things.  World names: table-OBJECT-NUMBER.  The number decides table height, place and turn."""
-import functools, numpy as np, mujoco
+import functools, hashlib, os, numpy as np, mujoco
 from . import world as W
 G = mujoco.mjtGeom
 THINGS = dict(apple=("kitchen-1", "Apple", 0), bigroll=("home-12", "ToiletPaper", 0), pepper=("kitchen-1", "PepperShaker", 0), papertowel=("kitchen-1", "PaperTowelRoll", 0), spray=("home-68", "SprayBottle", 0), potato=("kitchen-1", "Potato", 0), soap=("kitchen-1", "SoapBottle", 0), cup=("home-3", "Cup", 0), box=("home-3", "Box", 0), vase=("kitchen-1", "Vase", 1), lettuce=("kitchen-1", "Lettuce", 0), bread=("home-3", "Bread", 0), toaster=("home-3", "Toaster", 0),
               tomato=("home-25", "Tomato", 0), roll=("home-12", "ToiletPaper", 1), wine=("kitchen-1", "WineBottle", 0), mug=("home-12", "Mug", 0), shortcandle=("home-68", "Candle", 0), atomizer=("home-12", "SprayBottle", 0), bottle=("home-68", "Bottle", 0), tissue=("bedroom-301", "TissueBox", 0), carton=("home-68", "Box", 0))
-PRACTICE = ("apple", "bigroll", "pepper", "papertowel", "spray", "potato", "soap", "cup", "box", "vase", "lettuce", "tomato", "bread", "toaster", "wine", "mug"); WIDE = dict(box=.11, vase=.05, lettuce=.09, bread=.10, toaster=.12, tissue=.04, carton=.08); EXAM = ("roll", "shortcandle", "atomizer")
+PRACTICE = ("apple", "bigroll", "pepper", "papertowel", "spray", "potato", "soap", "cup", "box", "vase", "lettuce", "tomato", "bread", "toaster", "wine", "mug"); WIDE = dict(box=.11, vase=.05, lettuce=.09, bread=.10, toaster=.12, tissue=.04, carton=.08); EXAM = ("roll", "shortcandle", "atomizer", "tissue", "bottle", "carton")
+# the number of a place says what it is for: 1 to 99 practice, 100 to 999 checks that the harness draws, 1000 and up exams.  Exam things are banned by the model itself (the content of its mesh files), whatever it is called and wherever it stands
+SET = tuple("%s-%d" % p for p in zip(PRACTICE, (14, 37, 62, 85, 9, 48, 71, 26, 93, 55, 18, 66, 33, 80, 5, 42)))      # the same 16 places for every version, chosen before anything ran on them
+
+
+def purpose(thing):
+    """what cup-7 is for: practice, check, exam; None when there is no such place"""
+    n, _, k = thing.partition("-")
+    if n not in THINGS or not k.isascii() or not k.isdigit() or int(k) < 1 or str(int(k)) != k: return None
+    return "exam" if n not in PRACTICE or int(k) >= 1000 or is_exam(models(*THINGS[n])) else "practice" if int(k) < 100 else "check"
+
+
+def meshes(spec, body):
+    """fingerprints of the visible meshes of a thing"""
+    F = {m.name: os.path.join(spec.modelfiledir, spec.meshdir or "", m.file) for m in spec.meshes}; out, todo = set(), [body]
+    while todo: b = todo.pop(); todo += list(b.bodies); out |= {_print(F[g.meshname]) for g in b.geoms if g.meshname and "_collision_" not in os.path.basename(F[g.meshname])}
+    return out
+
+
+@functools.lru_cache(None)
+def _print(file): return hashlib.sha1(open(file, "rb").read()).hexdigest()
+
+
+@functools.lru_cache(None)
+def models(room, kind, k): return frozenset(meshes(_room(room), _room(room).body([b for kk, b in W.things(room) if kk == kind][k])))
+
+
+@functools.lru_cache(None)
+def banned(): return frozenset().union(*(models(*THINGS[n]) for n in EXAM))
+
+
+def is_exam(prints):
+    """more than half of its visible meshes are those of exam things (the full paper roll shares only its inner tube with the empty one)"""
+    return 2 * len(set(prints) & banned()) > len(prints)
+
+
+@functools.lru_cache(None)
+def exam_things(world):
+    """{body: kind} of everything in this world that is an exam thing"""
+    if world.startswith("bench:"): return {}      # homes/bench/scene.py refuses exam things and takes them out of the rooms before the world exists
+    if world.startswith("table-"): n = world.split("-")[1]; return {"target": n} if purpose(world[6:]) == "exam" else {}
+    s = _room(world); return {b: k for k, b in W.things(world) if s.body(b) is not None and is_exam(meshes(s, s.body(b)))}
+
+
+def refuse(world, body=None):
+    """practice stops here when the thing to be handled is an exam thing.  body: which one in a room; None: the one the room's task is about"""
+    bad = exam_things(world); T = [body] if body else [b for k, b in W.things(world) if k == W.WORLDS[world][2]]
+    if any(b in bad for b in T): raise PermissionError("%s in %s is an exam thing: no practice with it" % (bad[next(b for b in T if b in bad)], world))
 
 
 def layout(name):

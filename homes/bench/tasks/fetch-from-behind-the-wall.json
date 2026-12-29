@@ -1,0 +1,22 @@
+{
+  "name": "fetch-from-behind-the-wall",
+  "group": "long",
+  "goal": "Bring me the soap bottle from the table behind the wall.",
+  "world": {
+    "put": [
+      {"name": "wall", "make": "block", "at": [1.7, {"between": [-0.3, 0.3]}], "size": [0.1, 1.6, 1.5]},
+      {"name": "table", "make": "table", "at": [{"between": [3.2, 3.5]}, {"between": [-0.2, 0.2]}], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "soap", "thing": "soap", "on": "table", "at": [-0.13, {"between": [-0.1, 0.15]}], "turn_deg": {"between": [-180, 180]}},
+      {"name": "mark", "make": "mark", "at": [0, 0], "radius_m": 0.25}]},
+  "told": ["soap", "mark"],
+  "order": [
+    {"fact": "robot_near", "to": "table", "within_m": 0.6},
+    {"fact": "held", "thing": "soap", "for_s": 1}],
+  "end": [
+    {"fact": "held", "thing": "soap"},
+    {"fact": "robot_near", "to": "mark", "within_m": 0.5},
+    {"fact": "standing"}],
+  "limit_s": 180,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "every part but walking with a thing has been shown alone"}
+}

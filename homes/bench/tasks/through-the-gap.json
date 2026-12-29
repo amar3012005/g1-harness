@@ -1,0 +1,20 @@
+{
+  "name": "through-the-gap",
+  "group": "move",
+  "goal": "Go through the gap between the two walls to the blue mark. Do not touch the walls.",
+  "world": {
+    "put": [
+      {"name": "gap", "make": "gap", "at": [{"between": [1.4, 1.8]}, {"between": [-0.3, 0.3]}], "width_m": {"between": [0.65, 0.8]}},
+      {"name": "mark", "make": "mark", "at": [{"between": [2.9, 3.4]}, {"between": [-0.4, 0.4]}], "radius_m": 0.2}]},
+  "told": ["mark"],
+  "order": [
+    {"fact": "robot_near", "to": "gap", "within_m": 0.3, "for_s": 0.2}],
+  "end": [
+    {"fact": "robot_near", "to": "mark", "within_m": 0.35},
+    {"fact": "standing"}],
+  "always": [
+    {"fact": "untouched", "things": ["gap"]}],
+  "limit_s": 60,
+  "uses": ["go"],
+  "possible": {"believe": "maybe", "why": "I am 53 cm wide with my arms hanging; go there wants 50 cm of free way"}
+}

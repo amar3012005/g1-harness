@@ -1,7 +1,44 @@
-# G1 harness
+# Heliostics G1 harness
 
-A small team of coding agents that teaches a Unitree G1 to do things, and keeps what it learned.
-Each agent owns one part of the body. One coordinator shares out the work. What counts as better is decided by tests in the simulator, never by an agent.
+A coding-agent harness that teaches a Unitree G1 humanoid (Dex3 three-finger hands, MuJoCo simulation) to do things, checks them in physics, and keeps what it learned. **No neural network is trained here.** Agents write and repair skill code; a frozen balance controller (NVIDIA GEAR-SONIC) keeps the robot standing.
+
+> **Status, December 2026: research code, simulation only.** Nothing has run on a real robot. It does not run from a fresh clone yet, see [What you need](#what-you-need).
+
+| Read this | For |
+|---|---|
+| [ROADMAP.md](ROADMAP.md) | what we build next, and what would make it new |
+| [notes/results.md](notes/results.md) | every measured number, with what it does not show |
+| [notes/mistakes.md](notes/mistakes.md) | what we got wrong, and the rule each mistake left behind |
+| [notes/lessons.md](notes/lessons.md) | what the body and the simulator taught us |
+| [notes/decisions.md](notes/decisions.md) | how we decided to work, and why |
+| [notes/history.md](notes/history.md) | how it got here |
+
+## The idea
+
+1. **The sandbox is the robot's imagination.** It tries a task in simulation again and again, not to train a network, but to throw out what fails.
+2. **Each part of the body has an owner.** An agent owns the hand, arm, legs or eyes; one coordinator shares out the work.
+3. **What works is saved** as a skill with its proof, its tested range and its known limits.
+4. **Proven skills sink into habits and reflexes** that run without the agent.
+
+These are hypotheses. Part 3 is built. Part 1 is used for learning, not yet while acting. Parts 2 and 4 are partly built and **not shown to help** (see [results](notes/results.md)).
+
+## The layers
+
+| Layer | Speed | What runs there | Who changes it |
+|---|---|---|---|
+| Think | seconds | the agent: looks, plans, picks a skill, repairs code | the agent |
+| Skill | 1 to 50 orders/s | saved Python: walk there, choose a grip, bring the hands in | the agent, through a gate |
+| Reflex | 50/s | step safely, stop when felt, keep the grip | a few built; promotion [spec](docs/skill-promotion.md) not used yet |
+| Balance | 50/s | GEAR-SONIC, frozen | nobody |
+| Motors | simulator | joint position, stiffness, damping | nobody |
+
+## The two harnesses in this repository
+
+They grew one after the other and share the simulator.
+
+### A. The owner harness (`./g1`, `g1harness/`, `owners/`, `library/`)
+
+Body-part owners, learning from video, versions with rollback.
 
 ```
 video ──> overview ──> hand · arm · legs · eyes watch their own part ──> task, do, don't, behaviour, skills
@@ -16,44 +53,119 @@ video ──> overview ──> hand · arm · legs · eyes watch their own part 
       └── every version is kept; rollback moves back to an earlier stable one
 ```
 
-## Use
-
 | Command | What it does |
 |---|---|
 | `./g1 skills` | all skills, their owner and stable version |
 | `./g1 history set-down` | every version with its test results |
-| `./g1 rollback pick-up` | back to the stable version before; `--to v001`, and `--together` for skills that need the newer one |
-| `./g1 test "set down"` | run the stable skills on the robot and explain the failures; `--use pick-up=v002` tries another version |
-| `./g1 improve "pick up"` | one round: test, hand the failures to their owners; `./g1 go runs/...` tests the answers |
+| `./g1 rollback pick-up` | back to the stable version before; `--to v001`, `--together` for skills that need the newer one |
+| `./g1 test "set down"` | run the stable skills and explain failures; `--use pick-up=v002` tries another version |
+| `./g1 improve "pick up"` | one round: test, hand failures to their owners; `./g1 go runs/...` tests the answers |
+| `./g1 try JOBFOLDER` | an agent tries its changed skill on the robot (counted) |
 | `./g1 watch NAME VIDEO` | learn a task from a video; `./g1 go NAME` takes the next step |
 | `./g1 rewatch NAME --round runs/...` | watch again with the failures from practice |
 | `./g1 use NAME 1` | go back to what an earlier watching said |
-| `./g1test` | fast checks, no robot. `tests/loop_on_robot.py` checks the whole repair loop with physics |
 
-`--agents claude` lets command line agents (Claude Code) fill the open jobs. Without it every job waits as a folder with `BRIEF.md`; anybody may answer with `answer.json`.
+`--agents claude` lets command line agents (Claude Code) fill the open jobs. Without it every job waits as a folder with `BRIEF.md`, and anyone may answer with `answer.json`.
 
-## The parts
+### B. The home harness (`homes/`)
 
-| Where | What |
+One agent is the robot's body, in rooms and at tables it has not seen. This is where current work happens.
+
+| Part | File | What it does |
+|---|---|---|
+| Body server | `homes/serve.py` | the orders an agent may give: cameras, walking, arms, fingers, touch |
+| Worlds | `homes/world.py`, `homes/table.py` | 10 MolmoSpaces rooms, an obstacle course, object tables; `table-OBJECT-NUMBER` fixes the case |
+| Practice | `homes/practice.py`, `./try` | one folder per try with every call, what was seen and the referee's facts; the same 16 places for every version |
+| Saved moments | `homes/moment.py` | freeze the whole robot and go on from exactly there; `./try --from TRY SECOND` |
+| Motion | `homes/motion.py` | checks the whole arm path, times it smoothly |
+| Touch | `homes/touch.py` | 33 pressure cells per hand, like the Dex3-1 option; [body notes](homes/TOUCH.md) |
+| Shelf | `homes/shelf.py`, `homes/skills/` | finished skills with proof and limits; a gate refuses a version that breaks another |
+| Executor | `homes/act.py` | a fast model that only picks finished skills; it writes no movement code |
+| Challenges | `homes/bench/`, `homes/explore/` | a task is a JSON file; one referee reads true physics; an explorer agent proposes the next task |
+| Specialist | `homes/specialist.py` | a small model owns one body part and replays one failure in seconds |
+| Many tries | `homes/fan.py`, `homes/turn.py` | one process per robot, with a lock on how many may run |
+| Live window | `homes/viewer.py`, `homes/view/` | the runs in 3D in a browser |
+
+### Other folders
+
+| Folder | What |
 |---|---|
-| `owners/` | who owns what, what each looks for in a video, the rules for all |
-| `library/` | skills. `versions/vNNN` is never changed again; `skill.json` holds the stable pointer, the proofs and what each version needs |
-| `g1harness/events.py` | sensor numbers to sentences, and what is normal in good runs (`memory/usual.json`) |
-| `g1harness/report.py` | expected, noticed, first thing that did not fit, whose it is |
-| `g1harness/bench.py` | runs chosen versions on the G1; the skill runs in a closed process without files, network or simulator |
-| `g1harness/coordinator.py`, `gate.py` | a round, and the rule for accepting |
-| `g1harness/watch.py`, `tasks/` | learning from video |
-| `g1harness/memory.py` | what the robot lived through, found again by conditions |
+| `journey/`, `journeys/` | rough ground, slopes and steps, planned from a sentence |
+| `alone/` | one agent is the G1 with only a goal in words |
+| `bowling/` | cricket bowling learned from a clip, [result](bowling/RESULT.md) |
+| `tasks/` | what video learning wrote down |
+| `memory/` | what the robot lived through, found again by conditions |
+| `docs/` | [rival projects](docs/rivals/COMBINED.md), [world survey](docs/physical-ai/REPORT.md), [prior art](docs/prior-art-2026-12-25.md), [skill to reflex](docs/skill-promotion.md) |
 
-## Limits, honestly
+## What you need
 
-- The robot, the room and the start moments are in the sandbox next door (`../virtual-matrix-sandbox`, or `G1_SANDBOX`). This repository does not run the robot without it.
-- Rooms exist for two steps: picking up the filter, and setting down all five parts. The full five-part job is not connected yet and still uses older skills in the sandbox.
-- The report names the first unusual thing. That is a lead, not a proof: about one good run in three also contains something unusual.
-- `walk` is protected and only recorded here; its files run from the sandbox.
-- Watching uses pictures only, not the sound. What is marked `guess` was not visible.
-- The same rooms are used for every gate. A version that wins should also be tried in unused rooms before big claims.
-- Command line agents keep to their folder by Claude Code's permissions. Agents of an open session are only told to; the harness checks that stored versions and referees are unchanged.
+This repository is the harness, not the whole robot.
 
-Ideas on frozen tests, notes with conditions and one coordinator were compared with [RAX](https://github.com/robot-agent-exploration/rax) (Apache-2.0); no code was copied.
-Agents that work in this repository read `owners/RULES.md` first.
+| Needed | Where it is | In this repository? |
+|---|---|---|
+| Sandbox modules `teach.sonic`, `teach.pm_tracker`, `teach.rax_pick`, `teach.restack`, `teach.live` | `../virtual-matrix-sandbox`, or `G1_SANDBOX` | **no** |
+| GEAR-SONIC balance controller, G1 and Dex3 models | the sandbox's `third_party/` | **no** |
+| Rooms and obstacle course | `../worlds` | **no** |
+| Python 3.12 with `mujoco` 4.2.0, `numpy` 2.2.6, `onnxruntime` 1.32.0 (the versions used here) | the sandbox's `.venv` | **no** |
+| Claude Code, signed in (only for agent rounds) | your machine | no |
+
+Some scripts still hold absolute paths from the development Mac (`tools/one`, `homes/*/try`, the film makers). Fixing both is the first item of the [roadmap](ROADMAP.md).
+
+## Run it
+
+With the sandbox in place, from this folder:
+
+```bash
+export PY=../virtual-matrix-sandbox/.venv/bin/python PYTHONPATH=../virtual-matrix-sandbox:.
+```
+
+No robot, no model cost:
+
+```bash
+./g1test
+```
+
+```bash
+$PY -B -m homes.test_shelf
+```
+
+One robot in the simulator, no model cost:
+
+```bash
+$PY -B -m homes.test_practice
+```
+
+```bash
+$PY -B -m homes.viewer 8795
+```
+
+Costs model calls:
+
+```bash
+$PY -B -m homes.hold_round
+```
+
+`python -m homes.specialist HARNESS --try 1 --from 17.8 --prepare` lays a specialist out without calling a model.
+
+## Rules that keep it honest
+
+- **No agent judges itself.** A referee reads true physics; the gate decides.
+- **Exam things are never practised on** (`homes/final6.py`).
+- **Old successes must not break.** A version that loses is kept with its result.
+- **The harness stays pure.** An agent gets its body, its goal and what truly happened. No coaching, no added caution, no try limits dressed as advice.
+- **One simulated robot at a time** on the development machine.
+- **A number counts only if it was measured here**, and we say what was not tested.
+- Never edit `library/*/versions`, `memory/usual.json`, `g1harness/` or `owners/` while a round is open. Change skills through `./g1 improve` and `./g1 go`.
+
+## Credits
+
+| Source | What we took | Licence |
+|---|---|---|
+| [NVIDIA GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) | the balance controller, used from the sandbox | see its repository |
+| [RAX](https://github.com/robot-agent-exploration/rax) | ideas: frozen tests, run funnels, status from recorded runs | Apache-2.0 |
+| [ASPIRE](https://github.com/NVlabs/ASPIRE) | ideas: a record per call, results by code fingerprint, isolated workers | Apache-2.0 |
+| [Unitree RobotSkills](https://github.com/unitreerobotics/unitree_robotskills) | path checking idea (`homes/motion.py`), the `SKILL.md` format | Apache-2.0 |
+| [WBC-Agent](https://arxiv.org/abs/2612.32725) | ideas: an executor that only picks skills, the no-regression gate | paper CC BY 4.0, no code |
+| [three.js](https://threejs.org) (`homes/view/lib/`) | the live window | MIT |
+
+Each file with a borrowed idea says so in its header. This repository has no licence yet; one has to be chosen before it is made public.

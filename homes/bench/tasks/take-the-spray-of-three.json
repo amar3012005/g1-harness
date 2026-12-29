@@ -1,0 +1,20 @@
+{
+  "name": "take-the-spray-of-three",
+  "group": "table",
+  "goal": "Take the spray bottle. Leave the other things where they are.",
+  "world": {
+    "put": [
+      {"name": "table", "make": "table", "at": [{"between": [0.95, 1.2]}, 0.1], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "spray", "thing": "spray", "on": "table", "at": [-0.13, {"between": [-0.02, 0.04]}], "turn_deg": {"between": [-180, 180]}},
+      {"name": "apple", "thing": "apple", "on": "table", "at": [{"between": [-0.02, 0.06]}, {"between": [0.24, 0.32]}], "turn_deg": {"between": [-180, 180]}},
+      {"name": "cup", "thing": "cup", "on": "table", "at": [{"between": [-0.02, 0.06]}, {"between": [-0.32, -0.24]}], "turn_deg": {"between": [-180, 180]}}]},
+  "told": ["spray"],
+  "end": [
+    {"fact": "held", "thing": "spray"},
+    {"fact": "standing"}],
+  "always": [
+    {"fact": "unmoved", "things": ["apple", "cup"]}],
+  "limit_s": 60,
+  "uses": ["take"],
+  "possible": {"believe": "maybe", "why": "take it has taken this bottle alone on a table, never beside other things"}
+}

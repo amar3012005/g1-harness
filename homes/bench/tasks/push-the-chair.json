@@ -1,0 +1,20 @@
+{
+  "name": "push-the-chair",
+  "group": "whole-body",
+  "goal": "Push the chair to the blue mark.",
+  "world": {
+    "put": [
+      {"name": "chair", "thing": ["kitchen-10", "Chair", 0], "at": [{"between": [1.0, 1.2]}, {"between": [-0.1, 0.1]}], "turn_deg": {"between": [-20, 20]}},
+      {"name": "mark", "make": "mark", "at": [{"between": [2.2, 2.6]}, {"between": [-0.15, 0.15]}], "radius_m": 0.3}]},
+  "told": ["chair", "mark"],
+  "end": [
+    {"fact": "thing_near", "thing": "chair", "to": "mark", "within_cm": 25},
+    {"fact": "upright", "thing": "chair"},
+    {"fact": "standing"}],
+  "always": [
+    {"fact": "not_thrown", "thing": "chair", "max_s": 0.2}],
+  "limit_s": 90,
+  "uses": [],
+  "may": ["push"],
+  "possible": {"believe": "maybe", "why": "8 kg on the floor; pushing while walking was never tried"}
+}

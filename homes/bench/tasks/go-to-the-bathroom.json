@@ -1,0 +1,16 @@
+{
+  "name": "go-to-the-bathroom",
+  "group": "move",
+  "goal": "Go to the bathroom.",
+  "world": {
+    "room": "home-12",
+    "names": {"toilet": {"kind": "Toilet", "index": 0}}},
+  "start": {"to": "toilet", "way_m": {"between": [4, 9]}, "facing_deg": {"between": [-60, 60]}},
+  "told": ["toilet"],
+  "end": [
+    {"fact": "robot_in_room", "kind": "Bathroom"},
+    {"fact": "standing"}],
+  "limit_s": 120,
+  "uses": ["go"],
+  "possible": {"believe": "yes", "why": "go there reached a bathroom here before, with the place given"}
+}

@@ -20,8 +20,12 @@ WORLDS = {
 }
 
 
+ROOMS = tuple(WORLDS)
+
+
 class _Worlds(dict):
     def __missing__(self, n):
+        if n.startswith("bench:"): from .bench import scene; return (None, scene.concrete(n)["goal"], "Target")
         if n.startswith("table-"): return (None, "Take the %s." % n.split("-")[1], "Target")
         raise KeyError(n)
 
@@ -36,6 +40,7 @@ def path(name): return os.path.join(W, WORLDS[name][0])
 def things(name):
     """[(kind, body name)] of the things in a room"""
     if name.startswith("table-"): return [("Target", "target")]
+    if name.startswith("bench:"): from .bench import referee; return referee.target(name)
     f = path(name).replace(".xml", "_metadata.json"); return [(v["category"], k) for k, v in json.load(open(f))["objects"].items()] if os.path.exists(f) else []
 
 
@@ -53,12 +58,26 @@ def body_only():
 
 def build(name, start=None):
     if name.startswith("table-"): from . import table; return table.build(name)
-    s = mujoco.MjSpec.from_file(XML); w = s.worldbody; s.geom("floor").pos = [0, 0, -4]; start = json.load(open(STARTS))[name]["start"] if start is None else start
-    t = w.add_body(name="table", pos=[0, 0, -3.5]); t.add_geom(name="table_top", type=G.mjGEOM_BOX, size=[.1, .1, .1]); b = w.add_body(name="ball", pos=[1, 0, -3.95]); b.add_freejoint(name="ball_free"); b.add_geom(name="ball", type=G.mjGEOM_SPHERE, size=[.05, 0, 0], mass=.2, contype=0, conaffinity=0)      # far below: only because the robot code we reuse looks for them
-    x, y, a = start; c, n = np.cos(-a), np.sin(-a); f = w.add_frame(pos=[-(c * x - n * y), -(n * x + c * y), 0], quat=[np.cos(-a / 2), 0, 0, np.sin(-a / 2)]); s.attach(mujoco.MjSpec.from_file(path(name)), prefix=P, frame=f)
-    eyes(s)
-    w.add_light(pos=[0, -3, 6], dir=[.35, .45, -.8], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL, diffuse=[.35, .34, .32], specular=[.03, .03, .03], castshadow=False); s.visual.headlight.ambient = [.35, .35, .35]
-    return finish(s)
+    if name.startswith("bench:"): from .bench import scene; return scene.build(name)
+    return finish(spec(name, start))
+
+
+def _far(s):      # far below: only because the robot code we reuse looks for them
+    w = s.worldbody; t = w.add_body(name="table", pos=[0, 0, -3.5]); t.add_geom(name="table_top", type=G.mjGEOM_BOX, size=[.1, .1, .1]); b = w.add_body(name="ball", pos=[1, 0, -3.95]); b.add_freejoint(name="ball_free"); b.add_geom(name="ball", type=G.mjGEOM_SPHERE, size=[.05, 0, 0], mass=.2, contype=0, conaffinity=0); return b
+
+
+def _light(s): s.worldbody.add_light(pos=[0, -3, 6], dir=[.35, .45, -.8], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL, diffuse=[.35, .34, .32], specular=[.03, .03, .03], castshadow=False); s.visual.headlight.ambient = [.35, .35, .35]
+
+
+def spec(name, start=None, drop=()):
+    """a room with the robot in it, not yet compiled.  drop: bodies of the room to leave out"""
+    s = mujoco.MjSpec.from_file(XML); w = s.worldbody; s.geom("floor").pos = [0, 0, -4]; start = json.load(open(STARTS))[name]["start"] if start is None else start; _far(s); r = mujoco.MjSpec.from_file(path(name)); [r.delete(r.body(b)) for b in drop]
+    x, y, a = start; c, n = np.cos(-a), np.sin(-a); f = w.add_frame(pos=[-(c * x - n * y), -(n * x + c * y), 0], quat=[np.cos(-a / 2), 0, 0, np.sin(-a / 2)]); s.attach(r, prefix=P, frame=f); eyes(s); _light(s); return s
+
+
+def empty():
+    """the robot on a bare floor, not yet compiled"""
+    s = mujoco.MjSpec.from_file(XML); s.geom("floor").rgba = [.62, .60, .57, 1]; s.geom("floor").material = ""; _far(s).gravcomp = 1; eyes(s); _light(s); return s
 
 
 def finish(s):

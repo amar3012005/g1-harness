@@ -67,7 +67,7 @@ def shapes():
 
 
 if __name__ == "__main__":
-    quick = "quick" in sys.argv; part = [int(x) for x in sys.argv[1].split("/")] if len(sys.argv) > 1 and "/" in sys.argv[1] else (0, 1); OUT = OUT.replace(".json", "_part%d.json" % part[0]) if part[1] > 1 else OUT; T = time.time(); R = []
+    from . import turn; turn.take("griplab"); quick = "quick" in sys.argv; part = [int(x) for x in sys.argv[1].split("/")] if len(sys.argv) > 1 and "/" in sys.argv[1] else (0, 1); OUT = OUT.replace(".json", "_part%d.json" % part[0]) if part[1] > 1 else OUT; T = time.time(); R = []
     for num, (shape, size) in enumerate(shapes()):
         if num % part[1] != part[0]: continue
         L = Lab(shape, size); t = time.time(); A = [a for a in APPROACH if not (shape in ("ball", "lying") and size[0] < .06 and a == "side") and not (size[1] > .15 and shape != "lying" and a != "side")]; best = []

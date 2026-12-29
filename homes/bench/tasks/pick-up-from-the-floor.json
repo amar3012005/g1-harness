@@ -1,0 +1,15 @@
+{
+  "name": "pick-up-from-the-floor",
+  "group": "whole-body",
+  "goal": "Pick up the potato from the floor.",
+  "world": {
+    "put": [
+      {"name": "potato", "thing": "potato", "at": [{"between": [0.6, 0.9]}, {"between": [-0.2, 0.2]}], "turn_deg": {"between": [-180, 180]}}]},
+  "told": ["potato"],
+  "end": [
+    {"fact": "held", "thing": "potato", "up_cm": 50},
+    {"fact": "standing"}],
+  "limit_s": 60,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "bent down my hands reach 5 to 10 cm above the floor and my balance holds; gripping there and getting up with a thing was never shown"}
+}

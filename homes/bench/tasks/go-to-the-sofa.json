@@ -1,0 +1,16 @@
+{
+  "name": "go-to-the-sofa",
+  "group": "move",
+  "goal": "Go to the sofa.",
+  "world": {
+    "room": "living-203",
+    "names": {"sofa": {"kind": "Sofa", "index": 0}}},
+  "start": {"to": "sofa", "way_m": {"between": [2, 4]}, "facing_deg": {"between": [-60, 60]}},
+  "told": ["sofa"],
+  "end": [
+    {"fact": "robot_near", "to": "sofa", "within_m": 0.6},
+    {"fact": "standing"}],
+  "limit_s": 60,
+  "uses": ["go"],
+  "possible": {"believe": "yes", "why": "the habit go there reached this sofa before"}
+}

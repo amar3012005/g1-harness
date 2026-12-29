@@ -1,6 +1,6 @@
 """The G1 in open ground: the simulator side (Explorer), what a skill may sense and do (Body), and the closed process the skill runs in (run).
 The frozen balance controller (GEAR-SONIC) stays underneath; everything above it is decided by the parts' own code."""
-import os, sys, json, time, pickle, socket, subprocess, numpy as np, mujoco
+import os, sys, json, time, pickle, socket, subprocess, threading, numpy as np, mujoco
 from multiprocessing.connection import Connection
 from . import SANDBOX, ROOT, world as W
 from teach.pm_tracker import DEFAULT, DT
@@ -8,6 +8,7 @@ from teach.rax_pick.env import PickEnv, JOINTS
 from teach.restack.worker import Worker, AHEAD, wrap
 from teach.restack import gait as GG
 from teach.live.publish import Live
+from homes.fast import clock as CL
 FRONT = os.path.join(SANDBOX, "teach", "restack", "explore", "workspace", "front.py")
 AH, LE, C = np.arange(.0, 3.21, .05), np.arange(-1.3, 1.301, .05), .05      # the ground map: metres ahead, metres to the left
 
@@ -111,33 +112,67 @@ PROFILE = '(version 1)(allow default)(deny network*)(deny process-fork)(deny sig
 def short(v): return "[%d x %d]" % v.shape[:2] if isinstance(v, np.ndarray) and v.ndim > 1 else ("{" + ", ".join("%s: %s" % (k, short(x)) for k, x in v.items() if not (isinstance(x, np.ndarray) and x.ndim > 1))[:230] + "}") if isinstance(v, dict) else str(np.round(v, 2).tolist())[:120] if isinstance(v, (list, np.ndarray)) and len(v) and not isinstance(v[0], (dict, str, list)) else ("%.3g" % v if isinstance(v, float) else str(v)[:120])
 
 
-def drive(w, folder, code, memory=None, wall=150, say=None, extra=None):
-    """run the code in a closed process: no files but its own folder, no network, no simulator.  Returns (error, trace)"""
-    a, b = socket.socketpair(); py = os.path.join(SANDBOX, ".venv"); P = [os.path.realpath(p) for p in (py, sys.base_prefix, folder, FRONT)]; bot = Body(w); T = []; think = 0.
-    p = subprocess.Popen(["/usr/bin/sandbox-exec", "-p", PROFILE % tuple(P), os.path.join(py, "bin", "python"), "-B", "-s", "-P", P[3], str(b.fileno()), P[2]], pass_fds=[b.fileno()], cwd="/", env={"PATH": "/usr/bin:/bin", "HOME": "/var/empty", "OMP_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1"}, stdin=subprocess.DEVNULL, stderr=subprocess.PIPE); b.close(); c = Connection(a.detach())
+class Busy(Exception):
+    """the computer's fault, not the robot's: this run does not count"""
+
+
+LIMIT = dict(once=20, sleep=30, asleep=60, still=120, busy=600, memory=3e9, calls=200000)      # seconds, bytes, calls: see drive
+
+
+def drive(w, folder, code, memory=None, wall=150, say=None, extra=None, book=None):
+    """run the code in a closed process: no files but its own folder, no network, no simulator.  Returns (error, trace).  book: writes down every call and its answer, or answers from an earlier record (homes/practice.py).
+    It always ends: 20 s of computing or 30 s of sleep in one go, `wall` s of computing in all, 60 s of sleep in all, 120 s of computing without the body moving on, 3 GB of memory, 200000 calls.  Waiting for a free core never counts"""
+    a, b = socket.socketpair(); py = os.path.join(SANDBOX, ".venv"); P = [os.path.realpath(p) for p in (py, sys.base_prefix, folder, FRONT)]; bot = Body(w); T = []; work = awake = slept = 0.; tail = bytearray()
+    p = subprocess.Popen(["/usr/bin/sandbox-exec", "-p", PROFILE % tuple(P), os.path.join(py, "bin", "python"), "-B", "-s", "-P", P[3], str(b.fileno()), P[2]], pass_fds=[b.fileno()], cwd="/", env={"PATH": "/usr/bin:/bin", "HOME": "/var/empty", "OMP_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1", "PYTHONHASHSEED": "0"}, stdin=subprocess.DEVNULL, stderr=subprocess.PIPE); b.close(); c = Connection(a.detach())      # hash seed: the order of sets is the same every time
+
+    def drain():      # a full pipe would stop the code
+        for x in iter(lambda: p.stderr.read1(65536), b""): tail.extend(x); del tail[:-4000]
+    listen = threading.Thread(target=drain, daemon=True); listen.start(); calls = 0; mark = (w.steps, 0., time.process_time())
     try:
         c.send_bytes(pickle.dumps(memory or {})); c.send_bytes(pickle.dumps(dict(code=code)))
         while True:
-            t1 = time.time(); ok = c.poll(20); think += time.time() - t1; w.think = think      # only the time my code thinks counts, not the simulator's
-            if not ok or think > wall: return "my code thought too long (%.0f s in all)" % think, T
+            t1 = time.monotonic(); s = None; wait = .05
+            while True:
+                ok = c.poll(wait); s = CL.state(p.pid) or s; real = time.monotonic() - t1
+                if ok or p.poll() is not None: break
+                wait = .5
+                if s is None: continue
+                if s.memory > LIMIT["memory"]: return "my code used more than %.3g GB of memory" % (LIMIT["memory"] / 1e9), T
+                if s.work - work > LIMIT["once"]: return "my code thought for more than %d s in one go" % LIMIT["once"], T
+                if real - (s.awake - awake) > LIMIT["sleep"]: return "my code slept for %d s in one go" % LIMIT["sleep"], T
+                if real > LIMIT["busy"]: raise Busy("the computer was too busy: my code got %.1f s of computing in %d s" % (s.work - work, real))
+            if s is not None: slept += max(0., real - (s.awake - awake)) if wait > .1 else 0.; work, awake = s.work, s.awake
+            # (short answers do not count as sleep: on a busy computer that would be my own waiting for a core)
+            w.think = work      # only the time my code really works counts, not the simulator's and not waiting for a free core
+            if w.steps != mark[0]: mark = (w.steps, work, time.process_time())
+            if work > wall: return "my code thought too long (%.0f s in all)" % work, T
+            if slept > LIMIT["asleep"]: return "my code slept too long (%.0f s in all)" % slept, T
+            if work - mark[1] + time.process_time() - mark[2] > LIMIT["still"]: return "my code computed and asked for %d s without my body moving on" % LIMIT["still"], T
+            if calls > LIMIT["calls"]: return "my code made more than %d calls" % LIMIT["calls"], T
             try: q = json.loads(c.recv_bytes())
-            except (EOFError, OSError): return "the code process ended: " + p.stderr.read().decode()[-600:], T
-            if "done" in q: return q["done"]["error"], T
-            t = "%6.1f s" % bot._t()
+            except (EOFError, OSError):
+                p.wait(timeout=20); listen.join(2)
+                if p.returncode == -9: raise Busy("something outside killed the process of my code")
+                return "the code process ended: " + tail.decode(errors="replace")[-600:], T
+            if "done" in q:
+                if book: book.said = q["done"]["text"]
+                return q["done"]["error"], T
+            calls += 1; t = "%6.1f s" % (book.time(bot) if book else bot._t())
             try:
                 if q["f"] not in OPEN: raise ValueError("there is no %s in my body" % q["f"])
-                if q["f"] == "note": T.append("%s  NOTE %s" % (t, str(q["a"][0])[:400])); say and say(str(q["a"][0])[:300]); r = None
+                if q["f"] == "note": T.append("%s  NOTE %s" % (t, str(q["a"][0])[:400])); say and say(str(q["a"][0])[:300]); book and book.note(bot, str(q["a"][0])); r = None
                 else:
-                    r = getattr(bot, q["f"])(*q["a"], **q["k"])
+                    r = book.call(bot, q["f"], q["a"], q["k"]) if book else getattr(bot, q["f"])(*q["a"], **q["k"])
                     if q["f"] not in ("wait",): T.append("%s  %s(%s)%s" % (t, q["f"], ", ".join([short(v) for v in q["a"]] + ["%s=%s" % (k, short(v)) for k, v in q["k"].items()]), "" if r is None else " -> " + (short(dict(me=r["me"], seen="%d %% of the map" % (100 * np.isfinite(r["ground"]).mean()))) if q["f"] == "look" else short(r))))
                 m = dict(r=r, shots={}, mem=None)
             except RuntimeError as x: T.append("%s  STOPPED: %s" % (t, x)); m = dict(stop=str(x))
-            except Exception as x: m = dict(err="%s: %s" % (type(x).__name__, str(x)[:200]))
-            c.send_bytes(pickle.dumps(m))
+            except Exception as x: m = dict(err="%s: %s" % (type(x).__name__, str(x)[:200])); T.append("%s  %s REFUSED: %s" % (t, q["f"], m["err"]))
+            try: c.send_bytes(pickle.dumps(m))
+            except OSError: pass      # it is gone: the next round says why
     finally:
         c.close()
         if p.poll() is None: p.kill()
-        p.wait(); p.stderr.close()
+        p.wait(); listen.join(2); p.stderr.close()
 
 
 def verdict(w, error):

@@ -1,0 +1,21 @@
+{
+  "name": "into-the-bin",
+  "group": "long",
+  "goal": "Throw the potato into the bin.",
+  "world": {
+    "put": [
+      {"name": "table", "make": "table", "at": [{"between": [0.95, 1.2]}, 0.1], "top_m": {"between": [0.78, 0.88]}, "size": [0.5, 1.2], "turn_deg": {"between": [-15, 15]}},
+      {"name": "potato", "thing": "potato", "on": "table", "at": [-0.13, {"between": [-0.1, 0.15]}], "turn_deg": {"between": [-180, 180]}},
+      {"name": "bin", "make": "bin", "at": [{"between": [-0.2, 0.3]}, {"between": [-1.8, -1.4]}], "size": [0.4, 0.4, 0.45]}]},
+  "told": ["potato", "bin"],
+  "order": [
+    {"fact": "held", "thing": "potato", "for_s": 0.6}],
+  "end": [
+    {"fact": "resting", "thing": "potato", "inside": "bin"},
+    {"fact": "standing"}],
+  "always": [
+    {"fact": "not_thrown", "thing": "potato", "max_s": 0.45}],
+  "limit_s": 120,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "letting go above the bin is enough; walking with the potato was never shown"}
+}

@@ -1,0 +1,20 @@
+{
+  "name": "out-of-the-drawer",
+  "group": "long",
+  "goal": "Open the drawer and take the apple out.",
+  "world": {
+    "room": "kitchen-1",
+    "names": {"drawer": {"kind": "Drawer", "index": 5, "part": 0}},
+    "put": [
+      {"name": "apple", "thing": "apple", "on": "drawer", "at": [0, 0], "turn_deg": {"between": [-180, 180]}}]},
+  "start": {"to": "drawer", "way_m": {"between": [0.8, 1.8]}, "facing_deg": {"between": [-30, 30]}},
+  "told": ["drawer", "apple"],
+  "order": [
+    {"fact": "opened", "thing": "drawer", "at_least_cm": 15, "for_s": 0.2}],
+  "end": [
+    {"fact": "held", "thing": "apple"},
+    {"fact": "standing"}],
+  "limit_s": 120,
+  "uses": [],
+  "possible": {"believe": "maybe", "why": "needs the drawer first, then a grip from above inside it"}
+}

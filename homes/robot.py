@@ -1,10 +1,10 @@
 """The same G1 as in alone/, in a world somebody else built"""
-import numpy as np, mujoco
+import copy, numpy as np, mujoco
 from journey import body as JB, world as JW
 from teach.live.publish import Live
 from alone import robot as A
 from alone.robot import PickEnv, DEFAULT, DT, AHEAD
-from . import world as W, sight, touch
+from . import world as W, sight, touch, turn, moment
 
 
 class Eye:
@@ -22,16 +22,27 @@ class Eye:
 class Kin:
     """my own body without the room, for working out arm movements"""
     def __init__(self, w):
-        self.w = w; self.m = m = W.body_only(); self.s = mujoco.MjData(m); J = [m.joint(n + "_joint") for n in JB.JOINTS]; self.qa = np.array([j.qposadr[0] for j in J]); self.va = np.array([j.dofadr[0] for j in J]); self.lo, self.hi = w.lo, w.hi; self.wr = {s: m.body(s + "_wrist_yaw_link").id for s in ("left", "right")}
+        self.w = w; self.m = m = copy.copy(W.body_only()); self.s = mujoco.MjData(m); J = [m.joint(n + "_joint") for n in JB.JOINTS]; self.qa = np.array([j.qposadr[0] for j in J]); self.va = np.array([j.dofadr[0] for j in J]); self.lo, self.hi = w.lo, w.hi; self.wr = {s: m.body(s + "_wrist_yaw_link").id for s in ("left", "right")}
         F = [g for g in range(m.ngeom) if "ankle_roll" in m.body(m.geom_bodyid[g]).name and m.geom_contype[g] and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_SPHERE]; assert len(F) == len(w.feet); self.feet = np.array(F); self.cams = [(w.m.camera(n).id, m.camera(n).id) for n in ("head", "eyes", *sight.MORE)]; self.body = [(w.m.body(m.body(b).name).id, b) for b in range(1, m.nbody)]
     hand = PickEnv.hand; ik = PickEnv.ik; q_cmd = property(lambda s: s.w.q_cmd)
     def _fk(self, q): s = self.s; s.qpos[:] = 0; s.qpos[3] = 1; s.qpos[self.qa] = q; mujoco.mj_kinematics(self.m, s); mujoco.mj_comPos(self.m, s); mujoco.mj_camlight(self.m, s); return s
 
 
+class Where:
+    """where the parts of my body are, worked out from joint angles"""
+    def __init__(self, m): self.geom_xpos, self.cam_xpos, self.cam_xmat, self.xpos, self.xmat = np.zeros((m.ngeom, 3)), np.zeros((m.ncam, 3)), np.zeros((m.ncam, 9)), np.zeros((m.nbody, 3)), np.zeros((m.nbody, 9))
+
+
 class Robot(A.Robot):
-    def __init__(self, name, label=None, limit_s=1500):
+    def __init__(self, name, label=None, limit_s=1500, noise=3):
+        """noise: the seed of all trembling in my senses.  Waits until it is my turn on this computer; done() gives the turn back"""
+        label = label or "Robot in " + name; turn.hold(self, label)
+        try: self.make(name, label, limit_s, noise)
+        except BaseException: self.done(); raise
+
+    def make(self, name, label, limit_s, noise):
         model = W.build(name); real = mujoco.Renderer; one = real(model, 720, 960); mujoco.Renderer = lambda m, h=240, w=320: Eye(one, h, w)
-        try: self.begin(name, model, label, limit_s)
+        try: self.begin(name, model, label, limit_s, noise)
         finally: mujoco.Renderer = real
 
     def _fk(self, q):
@@ -43,16 +54,16 @@ class Robot(A.Robot):
 
     def ik(self, *a, **k): return self.kin.ik(*a, **k)
 
-    def begin(self, name, model, label, limit_s):
-        PickEnv.__init__(self, 0, model); self.name = name; self.kin = Kin(self); self.where_ = type("Where", (), dict(geom_xpos=np.zeros((model.ngeom, 3)), cam_xpos=np.zeros((model.ncam, 3)), cam_xmat=np.zeros((model.ncam, 9)), xpos=np.zeros((model.nbody, 3)), xmat=np.zeros((model.nbody, 9))))(); m, d = self.m, self.d; self.q_cmd = DEFAULT.copy(); self.gait = JB.Steps(self.kin); R = mujoco.Renderer; self.eye, self.eyez, self.big, self.bigz = R(m, 240, 320), R(m, 240, 320), R(m, 720, 960), R(m, 720, 960); self.eyez.enable_depth_rendering(); self.bigz.enable_depth_rendering(); self.go = None
-        self.skin = touch.Touch(self); self.root = m.body_rootid[self.pel]; self.kind = [("L" if n.startswith("left_hand") else "R" if n.startswith("right_hand") else "-") + ("t" if "thumb" in n else "p" if "palm" in n else "f") for n in (m.body(m.geom_bodyid[g]).name for g in range(m.ngeom))]
+    def begin(self, name, model, label, limit_s, noise=3):
+        PickEnv.__init__(self, 0, model); self.name = name; self.kin = Kin(self); moment.built(self); self.where_ = Where(model); m, d = self.m, self.d; self.q_cmd = DEFAULT.copy(); self.gait = JB.Steps(self.kin); R = mujoco.Renderer; self.eye, self.eyez, self.big, self.bigz = R(m, 240, 320), R(m, 240, 320), R(m, 720, 960), R(m, 720, 960); self.eyez.enable_depth_rendering(); self.bigz.enable_depth_rendering(); self.go = None
+        self.noise = noise; self.skin = touch.Touch(self, 11 if noise == 3 else [11, noise]); self.root = m.body_rootid[self.pel]; self.kind = [("L" if n.startswith("left_hand") else "R" if n.startswith("right_hand") else "-") + ("t" if "thumb" in n else "p" if "palm" in n else "f") for n in (m.body(m.geom_bodyid[g]).name for g in range(m.ngeom))]
         for g in range(m.ngeom):      # in this model my palms belong to the wrist body: they are part of my hands all the same
             n = m.body(m.geom_bodyid[g]).name
             if n in ('left_wrist_yaw_link', 'right_wrist_yaw_link') and m.geom_contype[g] and m.geom_pos[g][0] > .05: self.kind[g] = ('L' if n[0] == 'l' else 'R') + 'p'
         self.target = [m.body(W.P + b).id for k, b in W.things(name) if k == W.WORLDS[name][2]]; self.facts = []
-        self.rng = np.random.default_rng(3); self.L = dict(base=np.zeros((JW.NY, JW.NX)), holes=[], rocks=[]); mujoco.mj_resetData(m, d); self._sonic_reset(); self.b13 = np.zeros(13); self.bow_goal = np.zeros(13); self.bow_rate = .8; d.qpos[:2] = 0; d.qpos[3:7] = [1, 0, 0, 0]; d.qpos[self.qa] = DEFAULT; mujoco.mj_kinematics(m, d); d.qpos[2] += .006 - min(d.geom_xpos[g, 2] - m.geom_size[g, 0] for g in self.feet); mujoco.mj_forward(m, d)
+        self.rng = np.random.default_rng(noise); self.L = dict(base=np.zeros((JW.NY, JW.NX)), holes=[], rocks=[]); mujoco.mj_resetData(m, d); self._sonic_reset(); self.b13 = np.zeros(13); self.bow_goal = np.zeros(13); self.bow_rate = .8; d.qpos[:2] = 0; d.qpos[3:7] = [1, 0, 0, 0]; d.qpos[self.qa] = DEFAULT; mujoco.mj_kinematics(m, d); d.qpos[2] += .006 - min(d.geom_xpos[g, 2] - m.geom_size[g, 0] for g in self.feet); mujoco.mj_forward(m, d)
         self.q_cmd = DEFAULT.copy(); self.gait.reset(); self.steps = 0; self.limit = int(limit_s / DT); self.fell = False; self.lean = 0.; self.imu_bias = np.radians(self.rng.normal(0, .3, 3)); self.up = DEFAULT[12:].copy(); self.up_goal = self.up.copy(); self.up_rate = 1.5; self.h = np.zeros(2); self.h_goal = np.zeros(2); self.v = np.zeros(3); self.walk = False; self.yaw = 0.; self.est = None; self.hands_ = {}
-        self.off = np.zeros(3); self.gone = None; self.scale = self.rng.normal(0, .012); self.path = []; self.log = []; self.live = Live("homes", label, m.nq, world=name) if label else None; self.Q = [np.concatenate([DEFAULT, [0, 0, 0, 0]])] * (AHEAD + 1); self.reel = []; self.has = None; self.seed = 0; self.gaze = sight.Gaze(self); self.run(1.); self.t0 = self.steps
+        self.off = np.zeros(3); self.gone = None; self.scale = self.rng.normal(0, .012); self.path = []; self.log = []; self.live = Live("homes", label, m.nq, world=name) if label else None; self.Q = [np.concatenate([DEFAULT, [0, 0, 0, 0]])] * (AHEAD + 1); self.reel = []; self.acts = []; self.has = None; self.seed = 0; self.gaze = sight.Gaze(self); self.run(1.); self.t0 = self.steps
 
     SAFE = True
 
@@ -71,6 +82,7 @@ class Robot(A.Robot):
         if self.SAFE and self.gait.jog_goal == 0: want = self.v; self.v = self.careful(want); super().tick(); self.v = want
         else: super().tick()
         self.gaze.tick(); self.skin.tick()
+        if self.steps % 2 == 0: self.acts.append(np.concatenate([self.q_cmd, self.d.ctrl[self.ha], [self.skin.sum('left'), self.skin.sum('right'), self.tilt()]]).astype(np.float32))      # beside each picture of `reel`: what was ordered and felt
         if self.steps % 10 == 0 and self.target:      # for the referee only
             m, d = self.m, self.d; T = self.target; j = min(T, key=lambda i: np.hypot(*(d.xpos[i] - d.xpos[self.pel])[:2])); touch = any(self.kind[a][0] in "LR" and self.owner(b) == j for c in d.contact[:d.ncon] for a, b in ((c.geom1, c.geom2), (c.geom2, c.geom1))); self.limit = min(self.limit, self.steps + 25) if d.xpos[j][2] < getattr(self, 'lost_below', -9.) else self.limit; self.facts.append([self.steps * DT, *d.xpos[self.pel], *d.xpos[j], float(touch), float(d.xmat[self.pel][0]), float(d.xmat[self.pel][3])])
 

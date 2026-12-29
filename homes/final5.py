@@ -1,7 +1,7 @@
 """The same 5 unseen things for both sides, one try each, in turns; frozen copies of both final versions."""
-import json, os, fcntl, time, cv2
+import json, os, time, cv2
 from . import taking as K
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "final5"); lock = open(os.path.join(D, "..", "robot.lock"), "w"); fcntl.flock(lock, fcntl.LOCK_EX); R = []
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "final5"); R = []      # one robot at a time: homes/turn.py
 for k, a in enumerate(("tomato-31", "wine-35", "mug-37", "bread-4", "toaster-5")):
     for f in (("hold", "team"), ("team", "hold"))[k % 2]:      # neither side always goes first
         t = time.time()
