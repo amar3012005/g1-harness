@@ -10,4 +10,4 @@
 | 26 Dec | new live window; first old-vs-new harness test; finger specialist test |
 | 29 Dec | notes, roadmap and first push to GitHub |
 
-The sandbox itself (`virtual-matrix-sandbox`) is a separate folder, not under version control.
+The sandbox is its own repository, [virtual-matrix-sandbox](https://github.com/amar3012005/virtual-matrix-sandbox), pushed the same day (source and notes only).

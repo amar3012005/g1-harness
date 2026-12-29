@@ -10,7 +10,7 @@ Every item has a "done when". Until then it is not done.
 
 | Item | Done when |
 |---|---|
-| Bring the needed sandbox modules in, or publish them as a package | a fresh clone passes `./g1test` and `homes.test_practice` on a second machine |
+| Make the [sandbox](https://github.com/amar3012005/virtual-matrix-sandbox) installable as a package, with a script that restores `third_party/` | a fresh clone passes `./g1test` and `homes.test_practice` on a second machine |
 | Remove absolute paths (`tools/one`, `homes/*/try`, film makers) | no `/Users/` left outside run records |
 | `requirements.txt` with pinned versions and a script that fetches the models under their licences | one command sets it up |
 | One test command for all test files | it runs everything; today only some groups are re-run after changes |

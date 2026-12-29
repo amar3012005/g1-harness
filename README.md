@@ -99,11 +99,11 @@ One agent is the robot's body, in rooms and at tables it has not seen. This is w
 
 ## What you need
 
-This repository is the harness, not the whole robot.
+This repository is the harness, not the whole robot. Clone [virtual-matrix-sandbox](https://github.com/amar3012005/virtual-matrix-sandbox) beside it and follow its README.
 
 | Needed | Where it is | In this repository? |
 |---|---|---|
-| Sandbox modules `teach.sonic`, `teach.pm_tracker`, `teach.rax_pick`, `teach.restack`, `teach.live` | `../virtual-matrix-sandbox`, or `G1_SANDBOX` | **no** |
+| Sandbox modules `teach.sonic`, `teach.pm_tracker`, `teach.rax_pick`, `teach.restack`, `teach.live` | `../virtual-matrix-sandbox`, or `G1_SANDBOX` | no, in [its own repository](https://github.com/amar3012005/virtual-matrix-sandbox) |
 | GEAR-SONIC balance controller, G1 and Dex3 models | the sandbox's `third_party/` | **no** |
 | Rooms and obstacle course | `../worlds` | **no** |
 | Python 3.12 with `mujoco` 4.2.0, `numpy` 2.2.6, `onnxruntime` 1.32.0 (the versions used here) | the sandbox's `.venv` | **no** |
