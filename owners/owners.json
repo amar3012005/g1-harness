@@ -1,10 +1,10 @@
 {
- "hand": {"skills": ["pick-up", "set-down"], "about": "Fingers and what is in them: grasping, holding, carrying, putting down, later pushing or punching.",
+ "hand": {"skills": ["pick-up", "set-down"], "habits": ["take"], "about": "Fingers and what is in them: grasping, holding, carrying, putting down, later pushing or punching.",
   "watch": "The hands. When do the fingers open and close, where on the object do they touch, from which side do they come, how is the object turned, does it slip, how is it let go, what happens after a bad grip."},
- "arm": {"skills": ["arm-motion"], "about": "Getting the hand to a place without shaking, jumping or swinging past it; the torso as far as it helps the arm.",
+ "arm": {"skills": ["arm-motion"], "habits": [], "about": "Getting the hand to a place without shaking, jumping or swinging past it; the torso as far as it helps the arm.",
   "watch": "Arms and torso. Which path does the hand take, does the torso turn or bend first, how fast is the approach far away and close by, do arm and body move at the same time, what does the free arm do."},
- "legs": {"skills": ["walk"], "about": "Walking, turning, stopping at the right place and staying upright. Runs by itself, like walking does in people.",
+ "legs": {"skills": ["walk"], "habits": ["go"], "about": "Walking, turning, stopping at the right place and staying upright. Runs by itself, like walking does in people.",
   "watch": "Feet, knees and hips. How many steps, how far does it stand from the rack, in which direction do the feet point, does it step while carrying, how does it bend down, how does it catch its balance after a push."},
- "eyes": {"skills": ["see"], "about": "Finding things, knowing where they are, checking whether a step worked.",
+ "eyes": {"skills": ["see"], "habits": [], "about": "Finding things, knowing where they are, checking whether a step worked.",
   "watch": "Head and attention, and the objects themselves. Where does it look before each move, does it look again after a mistake, what does each object look like, where does it start and where must it go, what tells a watcher that the step worked."}
 }

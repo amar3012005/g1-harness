@@ -16,6 +16,7 @@ What we got wrong, mostly the coding agent building this. Each has the rule it l
 | Simulator objects | a parked spare ball under the floor threw things off tables | check the empty world before blaming the skill |
 | "Unseen" thing also in rooms | the exam's tissue box stood in 3 of our rooms | exclude by 3D model, not by name |
 | First old-vs-new test | an agent read its own notes outside its folder; the pair did not count | write every rule before the round, including where notes may go |
+| The guide's example was the test task | the first plan of `./g1 learn` proves nothing about planning | an example never comes from a task we measure on |
 
 ## Diagnosis
 
@@ -48,6 +49,9 @@ What we got wrong, mostly the coding agent building this. Each has the rule it l
 | Live window filtered by name | announced runs were not visible | look at the window before saying it shows |
 | Said a run could be watched without opening the window | it could not | verify, then say |
 | Slow stop-and-think control | stops every 4-5 s, falls | agent says what; habits do how |
+| The live window filled a gap | a run from a saved moment jumps from second 1 to second 61; the window slid everything in between, so the mug "flew" for a minute while the physics was right | never draw what was not simulated; compare the window with the recorded physics |
+| Tested around the agent, not as the agent | trying a repair worked in my test and never started for the agent, which uses another start script | test with the exact command the agent gets |
+| A check in words with a hidden meaning | "facing it" meant the nearest edge; the legs took it for the middle and spent their tries finding out | a part reads exactly what the referee measures |
 | Too many turns and paid rounds | money and patience spent | cap each round; start paid work only on purpose |
 
 ## Research

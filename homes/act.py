@@ -7,6 +7,7 @@ python -m homes.act "INSTRUCTION" WORLD [--model NAME]      costs model calls;  
 Ideas: an agent that only picks finished skills, one look and one skill at a time, from WBC-Agent (arXiv 2612.32725, CC BY 4.0, no code published); an answer counts only for the picture it was based on, from Unitree RobotSkills (Apache-2.0).  Written anew."""
 import base64, json, math, os, re, subprocess, sys, threading, time
 import numpy as np
+import brain as B
 from . import shelf as SH, table as T
 HERE = os.path.dirname(os.path.abspath(__file__)); DT = .02; EARLY = 1.8      # metres before the end of a walk at which I begin to think about the next step
 MODEL = "claude-haiku-5-5"
@@ -110,7 +111,7 @@ def read(text):
 
 
 class Errand:
-    def __init__(self, w, goal, mind, shelf, early, most, say, exam): self.w, self.goal, self.mind, self.shelf, self.early, self.most, self.say, self.exam = w, goal, mind, shelf, early, most, say, exam; self.steps = []; self.think = self.pause = self.move = 0.; self.asked = self.early_used = 0; self.looks = []; self.log = open(os.path.join(HERE, "out", "e.log"), "a")
+    def __init__(self, w, goal, mind, shelf, early, most, say, exam): self.w, self.goal, self.mind, self.shelf, self.early, self.most, self.say, self.exam = w, goal, mind, shelf, early, most, say, exam; self.remembered = ""; self.steps = []; self.think = self.pause = self.move = 0.; self.asked = self.early_used = 0; self.looks = []; self.log = open(os.path.join(HERE, "out", "e.log"), "a")
     def hands(self): h = [s for s in ("left", "right") if self.w.holding(s)]; return "I feel something in my %s hand." % " and ".join(h) if h else "I feel something between my hands." if self.w.between() else "My hands are empty."
 
     def ask(self, text):
@@ -153,7 +154,7 @@ class Errand:
         w.tick = hooked; return box
 
     def go(self):
-        text = "My goal: %s\n%s" % (self.goal, self.hands()); ready = None; bad = 0
+        text = "My goal: %s\n%s%s" % (self.goal, self.hands(), self.remembered); ready = None; bad = 0
         while len(self.steps) < self.most:
             early = ready is not None; a = ready or self.ask(text); ready = None; paused = self.wait(a); step = dict(early=early, think_s=round(a.took, 2), pause_s=round(paused, 2), at_s=round((self.w.steps - self.w.t_errand) * DT, 1))
             if a.error: return "the model failed", a.error
@@ -195,19 +196,35 @@ class Errand:
             if i >= 0 and np.linalg.norm(d.xpos[i] - p) < .15: raise PermissionError("the %s in %s is an exam thing" % (kind, self.w.name))
 
 
+def recalled(b, goal, shelf):
+    """what I remember about goals like this: which skills did it, and how often that was measured"""
+    P = b.playbook(goal, {n: shelf.stable(n) for n in shelf.names()}); L = ["- `%s`: %s" % (p["skill"], ", ".join(x for x in ("worked %d of %d times, measured" % (p["worked"], p["of"]) if p["of"] else "", "%d more with an earlier version" % p["older"] if p["older"] else "", "%d more that I only believe" % p["believed"] if p["believed"] else "") if x)) for p in P[:3]]
+    return "\nWhat I did before for goals like this:\n" + "\n".join(L) if L else ""
+
+
+def experience(b, r):
+    """an errand becomes one memory.  Measured only if a referee said ok or not ok; what I believe about it stays a belief"""
+    S = [s for s in r["steps"] if s.get("skill")]; names = list(dict.fromkeys(s["skill"] for s in S)); v = {s["skill"]: s["version"] for s in S}; j = r["referee"].get("ok") if isinstance(r["referee"], dict) else None; m = isinstance(j, bool) and bool(r.get("record"))
+    t = "%s It ended: %s%s." % (" Then ".join("%s: %s, %s." % (s["skill"], "worked" if s["result"]["ok"] else "did not work", s["result"]["why"]) for s in S) or "I used no skill.", r["end"], " (%s)" % str(r["why"])[:200] if r["why"] else "")
+    return b.remember("executor", r["instruction"], t, "happened", " + ".join(names) or None, " + ".join(v[n] for n in names) or None, j if m else r["end"] == "finished", os.path.relpath(r["record"], os.path.dirname(HERE)) if r.get("record") else None, harness=m)
+
+
 def BOT(w): from .serve import Hands; return Hands(w)
 
 
-def run(instruction, world=None, robot=None, model=MODEL, mind=None, referee=None, shelf=None, label=None, noise=3, limit_s=240, most=12, early=True, exam=False, say=lambda x: None, record=True):
+def run(instruction, world=None, robot=None, model=MODEL, mind=None, referee=None, shelf=None, label=None, noise=3, limit_s=240, most=12, early=True, exam=False, say=lambda x: None, record=True, memory=None):
     """robot: a ready robot, or a function that makes one (it is asked for only when the model is ready); otherwise one is made in `world` and given back at the end.
     referee: function(robot) -> (after every 20 ms, at the end); both may be None; what the second one answers comes back as r["referee"], and the agent never sees it.
-    exam: exam things are allowed (only for the one who holds the exam)"""
+    exam: exam things are allowed (only for the one who holds the exam)
+    memory: the shared memory (brain.Brain).  Usually on; off in an exam, without a record, and with G1_BRAIN=0"""
+    mine = memory is None and record and not exam and B.on(); memory = B.Brain() if mine else memory
     shelf = shelf or SH.SHELF; mind = mind or Claude(model); own = robot is None or callable(robot); w = None; t0 = time.time()
     if own and robot is None and not exam: T.refuse(world)
     try:
+        told = recalled(memory, instruction, shelf) if memory else ""      # before the robot's time starts
         mind.start(WHO % ("\n".join("- " + shelf.line(n) for n in shelf.names()), *SIZE["front"], *SIZE["wide"])); from . import robot as R
         w = R.Robot(world, label=label or "Errand: " + instruction, limit_s=limit_s, noise=noise) if robot is None else robot() if own else robot
-        w.t0 = w.t_errand = w.steps; w.limit = w.steps + int(limit_s / DT); E = Errand(w, instruction, mind, shelf, early, most, say, exam); every, at_end = referee(w) if referee else (None, None); real = type(w).tick
+        w.t0 = w.t_errand = w.steps; w.limit = w.steps + int(limit_s / DT); E = Errand(w, instruction, mind, shelf, early, most, say, exam); E.remembered = told; every, at_end = referee(w) if referee else (None, None); real = type(w).tick
         if every:
             class Watched(type(w)):
                 def tick(s): real(s); every()
@@ -221,9 +238,11 @@ def run(instruction, world=None, robot=None, model=MODEL, mind=None, referee=Non
             except RuntimeError: pass
         r = dict(instruction=instruction, world=w.name, end=end, why=why, steps=E.steps, decisions=E.asked, thought_early=E.early_used, thinking_s=round(E.think, 1), waiting_s=round(E.pause, 1), moving_s=round(E.move, 1), robot_s=round((w.steps - w.t_errand) * DT, 1), real_s=round(time.time() - t0, 1), cost_usd=round(mind.cost, 4), tokens=mind.tokens, model=getattr(mind, "model", "stand-in"), skills={n: shelf.stable(n) for n in shelf.names()}, referee=at_end() if at_end else None)
         if record: r["record"] = keep(r, E, w)
+        if memory: r["memory"] = experience(memory, r)
         return r
     finally:
         mind.close()
+        if mine: memory.close(engine=True)
         if own and w is not None and hasattr(w, "done"): w.done()
 
 

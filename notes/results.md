@@ -22,9 +22,31 @@ All in MuJoCo simulation. None on a real robot. Small samples: read the last col
 | Path check vs bad arm paths | caught 83 of 83 | built test paths |
 | Salsa from video (sandbox) | score 67 → 79 | footwork and backward slide open |
 
+## First real run of the whole loop
+
+31 December 2026. `./g1 learn "Take the mug and put it on the other table."` The coordinator was Claude Opus 5.6, the body parts Claude Haiku 5.5, one robot. Nobody had solved this task before; no skill for putting something down existed.
+
+| | |
+|---|---|
+| Result | **not learned.** The proof at new places was never reached, nothing went on the shelf |
+| First practice place | goal reached in 7 of 13 runs. Of the other six, five stopped at a skill nobody had written yet, one stood turned away from the table |
+| Second practice place | 0 of 7 |
+| Written by agents | `put-down`, `line-up`, `set-down-held`. Repaired: `take`, `go`, inside this task only |
+| Cost | 12 finished jobs, $1.76 measured. Two more agents were interrupted; what they cost is not known. The cap was $3 |
+
+Why the second place failed, as far as the runs show: the robot stops turned away from the table edge; the mug hangs between two palms and slips while the hands move; one try takes 60 to 120 s of the 120 s allowed.
+
+What it shows about the loop: a fault does reach the right part, a part does write a new skill from a saved moment for 2 to 18 cents, and a run can be stopped and continued. What it shows against it: **twice the coordinator replaced a skill that worked at one place with a new, unwritten one**, and the work started over.
+
+What this run does not show:
+- That the coordinator plans well. The example in its guide was this very task. The example is a door now.
+- That memory helped. Nothing was run without it.
+- A clean number. The harness was repaired three times during the run (trying a repair did not start; new skills were counted as repairs; the parts were not told what their check measures).
+
 ## Never measured
 
 - Whether touch helps grasping.
 - Whether the new harness learns better than the old one.
 - Whether one agent per body part beats one agent.
 - Anything on real hardware.
+- Whether the shared memory helps.

@@ -64,7 +64,7 @@ Things, boxes and marks may stand `"on"` a table or a thing of the room, also in
 | `opened` | `thing` (a part), `at_least_deg` (5 to 170), `at_least_cm` (3 to 60), `at_most_deg` (1 to 60), `at_most_cm` (0.5 to 10) | the door or drawer is that far open, and the robot has touched it |
 | `thing_near` | `thing`, `to`, `within_cm` (2 to 100, 15) | its middle is that near to the middle of the other, and it is still |
 | `upright` | `thing`, `within_deg` (5 to 45, 20) | it is tilted no more than that |
-| `robot_near` | `to`, `within_m` (0.15 to 1.5, 0.6), `facing_deg` (5 to 90) | the trunk is that near to the nearest side of the thing, or the hips to the mark, and nothing taller than 1.6 m, like a wall, stands between |
+| `robot_near` | `to`, `within_m` (0.15 to 1.5, 0.6), `facing_deg` (5 to 90) | the trunk is that near to the nearest side of the thing, or the hips to the mark, my chest points to that same nearest spot within `facing_deg` (not to the middle of the thing), and nothing taller than 1.6 m, like a wall, stands between |
 | `robot_in_room` | `kind` (Kitchen, Bathroom, Bedroom, LivingRoom) | the hips are over the floor of such a room (home-... worlds) |
 | `looking_at` | `thing`, `within_deg` (3 to 30, 12) | it is that near to the middle of the straight-ahead camera, and nothing hides it |
 | `standing` | | upright, only the feet carry the robot |

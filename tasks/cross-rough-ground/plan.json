@@ -1,0 +1,81 @@
+{
+ "goal": "reach the orange pole on my feet over loose stones, slopes and steps.",
+ "checks": "words",
+ "stages": [
+  {
+   "name": "Find the pole and read the ground up to it",
+   "owner": "eyes",
+   "skill": "see",
+   "does": "Find the pole and read the ground up to it: stones, slope, edges up or down.",
+   "check": [
+    {
+     "says": "pole measured, ground ahead known"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Turn straight towards the next slope or edge while the groun",
+   "owner": "legs",
+   "skill": "walk",
+   "does": "Turn straight towards the next slope or edge while the ground is still level and get into a steady rhythm.",
+   "check": [
+    {
+     "says": "even landings left and right"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Cross it without stopping on it",
+   "owner": "legs",
+   "skill": "walk",
+   "does": "Cross it without stopping on it: about 3.1 to 3.2 landings per second when running, the same on stones, uphill, downhill and down steps (seen, counted).",
+   "check": [
+    {
+     "says": "body lean comes back after each landing"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Swing each arm with the opposite leg, elbows bent, torso clo",
+   "owner": "arm",
+   "skill": "arm-motion",
+   "does": "Swing each arm with the opposite leg, elbows bent, torso close to upright (seen).",
+   "check": [
+    {
+     "says": "nobody has said how to see it"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "After the last step down let the knee give way and take the ",
+   "owner": "legs",
+   "skill": "walk",
+   "does": "After the last step down let the knee give way and take the next step at once (seen).",
+   "check": [
+    {
+     "says": "lean small again within the next step"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Near the pole slow down on firm ground and stand",
+   "owner": "eyes",
+   "skill": "see",
+   "does": "Near the pole slow down on firm ground and stand.",
+   "check": [
+    {
+     "says": "standing near the pole. Stopping is not in the clip"
+    }
+   ],
+   "fail": "stop",
+   "helps": [
+    "legs"
+   ]
+  }
+ ]
+}

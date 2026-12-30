@@ -85,6 +85,41 @@ class TestRest(Box):
         open(os.path.join(d, "answer.json"), "w").write('{"a": "x", "b": []}'); self.assertEqual(runner.open_jobs([d]), [])
 
 
+class TestRound(Box):
+    """a whole round with made-up robot runs: what an agent reads first, what is remembered, and how a round is closed.  The real library, memory and runs are not touched"""
+    def setUp(self):
+        super().setUp(); import brain; from g1harness import bench, coordinator as C, library
+        self.brain, self.C = brain, C; self.old = (bench.run, bench.rooms, C.ROOT, dict(os.environ)); os.environ.update(G1_BRAIN_BOOK=os.path.join(self.d, "brain.jsonl"), G1_BRAIN_STORE=os.path.join(self.d, "store")); self.icarus = brain.Icarus; brain.Icarus = self.gone; self.L = Library(shutil.copytree(os.path.join(C.ROOT, "library"), os.path.join(self.d, "library"))); C.ROOT = self.d; shutil.copytree(os.path.join(self.old[2], "owners"), os.path.join(self.d, "owners")); self.m = Memory(os.path.join(self.d, "m.jsonl"))
+        def play(lib, step, versions, files, workers=1, shake=0, inside=False):
+            out = []
+            for v in versions:
+                good = bool(v); R = []
+                for i, _ in enumerate(files): w = Watcher(); r = make("t", step, good, "right" if good else "the gear tipped over", w.events, where=dict(shelf="upper")); R.append(dict(part="gear", room=i, shelf="upper", right=good, why=r.outcome, trace=["0.1 s reach"], picture=None, shake=shake, report=json.loads(r.json())))
+                out.append(R)
+            return out
+        bench.run, bench.rooms = play, lambda *a, **k: ["gear_%d.pkl" % i for i in range(6)]
+    def gone(self, *a): raise self.brain.Gone("no ICARUS in this test")
+    def tearDown(self):
+        from g1harness import bench
+        bench.run, bench.rooms, self.C.ROOT = self.old[:3]; self.brain.Icarus = self.icarus; os.environ.clear(); os.environ.update(self.old[3]); super().tearDown()
+    def begin(self): return self.C.begin("set down", self.L, self.m)
+    def test_what_fits_is_in_the_brief_and_the_result_is_kept(self):
+        b = self.brain.Brain(); b.remember("hand", "set down a gear", "A gear tips over when I open before it stands."); b.remember("legs", "cross rough ground", "Lift the feet."); d = self.begin(); t = open(os.path.join(d, "hand", "BRIEF.md")).read()
+        self.assertIn(self.brain.HEAD, t); self.assertIn("tips over when I open", t); self.assertEqual(self.C.open_rounds(), [d]); open(os.path.join(d, "hand", "skill", "new.py"), "w").write("x = 1"); json.dump(dict(cause="opened early", changed="wait", not_mine="", lesson="Wait until it stands."), open(os.path.join(d, "hand", "answer.json"), "w"))
+        r = self.C.finish(d, self.L, self.m)[0]; self.assertTrue(r["accepted"], r["why"]); E = b.all(); self.assertEqual([(e["truth"], e["worked"]) for e in E if e["skill"]], [("proven", True)]); self.assertTrue(any("Wait until it stands" in e["text"] and e["truth"] == "believed" for e in E)); self.assertEqual(self.C.open_rounds(), [])
+    def test_memory_can_be_switched_off(self):
+        self.brain.Brain().remember("hand", "set down a gear", "A gear tips over."); os.environ["G1_BRAIN"] = "0"; self.assertNotIn(self.brain.HEAD, open(os.path.join(self.begin(), "hand", "BRIEF.md")).read())
+    def test_a_round_can_be_given_up(self):
+        d = self.begin(); old = self.L.stable("set-down"); self.assertRaises(ValueError, self.C.give_up, d, " "); self.C.give_up(d, "nobody works on it"); self.assertEqual((self.C.open_rounds(), self.L.stable("set-down")), ([], old)); self.assertTrue(os.path.exists(os.path.join(d, "hand", "skill")))
+        with self.assertRaises(RuntimeError): self.C.give_up(d, "again")
+        with self.assertRaises(RuntimeError): self.C.finish(d, self.L, self.m)
+    def test_an_agent_started_by_the_harness_has_the_memory_tools(self):
+        import subprocess; got = []; real = runner.subprocess.run; runner.subprocess.run = lambda c, **k: got.append(c) or subprocess.CompletedProcess(c, 0, "{}", "")
+        try: runner._claude(self.d, 1); os.environ["G1_BRAIN"] = "0"; runner._claude(self.d, 1)
+        finally: runner.subprocess.run = real
+        self.assertIn("mcp__brain__recall", got[0]); self.assertIn("--mcp-config", got[0]); self.assertNotIn("--mcp-config", got[1])
+
+
 class TestWatch(Box):
     def setUp(self):
         super().setUp(); import cv2, numpy as np

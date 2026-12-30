@@ -7,6 +7,7 @@ from .gate import decide
 from .library import Library, digest
 from .memory import Memory
 from .report import Report
+import brain
 
 OWNERS = json.load(open(os.path.join(ROOT, "owners", "owners.json")))
 NEEDS = {"cause": ("text", "the one cause, with the numbers that show it"), "changed": ("text", "what you changed and why that removes the cause; empty if you changed nothing"), "not_mine": ("text", "empty, or whose fault it is and why"), "lesson": ("text", "one sentence worth remembering, true beyond this one room")}
@@ -62,7 +63,7 @@ def begin(step, lib=None, mem=None, take=None, folder=None, parts=None, noises=N
         S = [s for s in OWNERS[o]["skills"] if s in lib.names() and not lib.book(s)["protected"]]
         s = next((s for s in S if s.replace("-", " ") == step), S[0] if S else None)
         if s is None: continue                                           # protected (legs) or unknown: a person decides
-        w = os.path.join(d, o); runner.job(w, brief(o, step, s, failed, R, lib, mem), NEEDS, {"skill": lib.path(s), "RULES.md": os.path.join(ROOT, "owners", "RULES.md")}); J[o] = dict(folder=w, skill=s, base=lib.stable(s), rooms=[g["room"] for g in failed])
+        w = os.path.join(d, o); runner.job(w, brief(o, step, s, failed, R, lib, mem) + brain.section("%s %s %s: %s" % (step, s, o, "; ".join(sorted({x["report"]["outcome"] for g in failed[:4] for x in g["failed"][:1]})))), NEEDS, {"skill": lib.path(s), "RULES.md": os.path.join(ROOT, "owners", "RULES.md")}); J[o] = dict(folder=w, skill=s, base=lib.stable(s), rooms=[g["room"] for g in failed])
         for n in lib.names():
             if n != s and lib.stable(n): shutil.copytree(lib.path(n), os.path.join(w, "others", n), dirs_exist_ok=True)
     json.dump(dict(step=step, files=F, noises=list(noises), jobs=J, referees=[digest(p) for p in REFEREES], right=sum(r["right"] for r in R), of=len(R), left_over=[o for o in G if o not in J]), open(os.path.join(d, "round.json"), "w"), indent=1); json.dump(R, open(os.path.join(d, "stable.json"), "w")); return d
@@ -104,15 +105,29 @@ def finish(d, lib=None, mem=None, accept=True):
     """all answers are there: test every new version, one after the other, each against what is stable at that moment"""
     lib, mem = lib or Library(), mem or Memory(); r = json.load(open(os.path.join(d, "round.json"))); still = runner.open_jobs([j["folder"] for j in r["jobs"].values()])
     if os.path.exists(os.path.join(d, "result.json")): raise RuntimeError("this round is finished already")
+    b = brain.Brain() if brain.on() else None; file = os.path.relpath(os.path.join(d, "result.json"), ROOT)
     if still: raise RuntimeError("still open: " + ", ".join(still))
     if [digest(p) for p in REFEREES] != r["referees"]: raise RuntimeError("the harness itself was changed during the round; nothing is accepted")
     lib_ok(lib); out = []
     for o, j in r["jobs"].items():
-        a = runner.answer(j["folder"]); s = j["skill"]; w = os.path.join(j["folder"], "skill"); seen = "failures in rooms %s" % j["rooms"]; when = dict(step=r["step"])
+        a = runner.answer(j["folder"]); s = j["skill"]; b and brain.keep_answer(b, o, "%s: %s" % (r["step"], s), a, file); w = os.path.join(j["folder"], "skill"); seen = "failures in rooms %s" % j["rooms"]; when = dict(step=r["step"])
         if digest(w) == lib.version(s, j["base"])["sha256"]:
             mem.save(seen, "nothing", a["not_mine"] or "no change proposed", when, a["cause"], o, False); out.append(dict(owner=o, skill=s, version=None, accepted=False, why=[a["not_mine"] or "no change"])); continue
         v = lib.save(s, w, a["changed"], o, {n: lib.stable(n) for n in USES.get(s, [])}); now = lib.stable(s); ok, why, right, was, of = compare(lib, s, v, r["step"], r["files"], os.path.join(d, "gate_%s_%s.json" % (s, v)), r.get("noises", NOISES))
         lib.prove(s, v, dict(kind="gate", passed=ok, against=now, right=right, was=was, of=of, note="%d of %d right, stable had %d. %s" % (right, of, was, "; ".join(why))))
         if ok and accept: lib.promote(s, v)
+        b and b.remember("coordinator", "%s: %s" % (r["step"], s), "%s %s against the stable one: %d of %d right, before %d: %s" % (s, v, right, of, was, "accepted" if ok else "refused, " + "; ".join(why)), "happened", s, v, ok, file, harness=True)
         mem.save(seen, a["changed"], "%d of %d right, before %d: %s" % (right, of, was, "accepted" if ok else "refused, " + "; ".join(why)), when, a["cause"], o, ok, proof="%s %s" % (s, v)); out.append(dict(owner=o, skill=s, version=v, accepted=ok, right=right, was=was, of=of, why=why, lesson=a["lesson"]))
-    json.dump(out, open(os.path.join(d, "result.json"), "w"), indent=1); return out
+    json.dump(out, open(os.path.join(d, "result.json"), "w"), indent=1); b and b.close(engine=True); return out
+
+
+def open_rounds():
+    """rounds without a result.  While there is one, g1harness/ and owners/ must not be changed"""
+    R = os.path.join(ROOT, "runs"); return [os.path.join(R, n) for n in sorted(os.listdir(R)) if os.path.exists(os.path.join(R, n, "round.json")) and not os.path.exists(os.path.join(R, n, "result.json"))] if os.path.isdir(R) else []
+
+
+def give_up(d, why):
+    """closes a round without testing anything.  Nothing is accepted; every draft stays where it is"""
+    if os.path.exists(os.path.join(d, "result.json")): raise RuntimeError("this round is finished already")
+    if not str(why).strip(): raise ValueError("say why")
+    r = json.load(open(os.path.join(d, "round.json"))); out = [dict(owner=o, skill=j["skill"], version=None, accepted=False, given_up=True, why=["given up: " + why]) for o, j in r["jobs"].items()]; json.dump(out, open(os.path.join(d, "result.json"), "w"), indent=1); return out

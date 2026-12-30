@@ -69,6 +69,18 @@ def rows(run):
     except OSError: return 0
 
 
+def jump(run):
+    """the time at which the shown part begins: a run from a saved moment first stands at the start of its world for a second"""
+    j = meta(run)
+    if "zero" not in j:
+        n = min(rows(run), 200); w = 4 + j["nq"]
+        with open(os.path.join(DIR, run + ".bin"), "rb") as f: T = [struct.unpack("<f", (f.seek(4 * w * i), f.read(4))[1])[0] for i in range(n)]
+        z = [b for a, b in zip(T, T[1:]) if b - a > 1 or b < a]
+        if not z and n < 200: return 0.      # it may still come
+        j["zero"] = z[-1] if z else 0.
+    return j["zero"]
+
+
 def runs(n=14):
     L = sorted((f[:-5] for f in os.listdir(DIR) if f.endswith(".json")), key=lambda r: [int(x) for x in r.split("_")] if RUN.match(r) else [0], reverse=True); O = []
     for r in L[:400]:
@@ -94,7 +106,7 @@ def now():
     L = runs(); pid, who = turn(); O = []
     for i, r in enumerate(L):
         j = meta(r); t = last(r); age = time.time() - os.path.getmtime(os.path.join(DIR, r + ".bin")); state = "over" if i else "moving" if age < 1.2 else "still" if pid == int(r.split("_")[1]) else "over"
-        O.append(dict(id=r, label=j["label"], world=j["world"], started=j["started"], seconds=round(t[0], 1), fell=bool(t[2]), state=state))
+        O.append(dict(id=r, label=j["label"], world=j["world"], started=j["started"], seconds=round(t[0] - jump(r), 1), fell=bool(t[2]), state=state))
     says = []
     for f in glob.glob(os.path.join(HOMES, "*.thinking.log")):
         if time.time() - os.path.getmtime(f) < 900: says = [x.strip()[:260] for x in open(f, errors="replace").read().splitlines()[-200:] if x.strip()][-3:][::-1]

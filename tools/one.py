@@ -5,5 +5,6 @@ from g1harness import bench, cli
 _run = bench.run
 def run(lib, step, versions, files, workers=1, shake=0, inside=False): return _run(lib, step, versions, files, workers=1, shake=shake, inside=inside)
 bench.run = run
-try: cli.main(sys.argv[1:])
-except (KeyError, ValueError, PermissionError, RuntimeError, FileNotFoundError) as x: sys.exit("not done: %s" % (x.args[0] if x.args else x))
+if __name__ == "__main__":      # a robot runs in its own process, which reads this file again
+  try: cli.main(sys.argv[1:])
+  except (KeyError, ValueError, PermissionError, RuntimeError, FileNotFoundError) as x: sys.exit("not done: %s" % (x.args[0] if x.args else x))

@@ -23,3 +23,7 @@ homes/selftest/
 homes/selftest_versions/
 alone/me/*.jpg
 homes/[a-z]/*.jpg
+# the robot's own ICARUS store: made anew from memory/brain.jsonl
+brain/store/
+# what a goal went through: runs, jobs, its own shelf (proven plans are kept in homes/plans)
+learning/

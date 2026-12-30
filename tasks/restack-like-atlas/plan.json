@@ -1,0 +1,117 @@
+{
+ "goal": "five car parts stand in the left rack; each has a number and must stand upright in the frame with that number on the right rack (places 1 to 3 on the lower shelf, 4 to 6 on the upper one). The video shows a bigger robot doing the same kind of job with long parts and two hands. What we take from it is the order of things, not its two-handed grips.",
+ "checks": "words",
+ "stages": [
+  {
+   "name": "Look first",
+   "owner": "eyes",
+   "skill": "see",
+   "does": "Turn until the whole rack is in the picture; note every part, every number and which places are free.",
+   "check": [
+    {
+     "says": "five parts and five numbers have a place"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Stop square, one arm's length away",
+   "owner": "legs",
+   "skill": "walk",
+   "does": "Feet down, body still, floor free between toes and rack.",
+   "check": [
+    {
+     "says": "heading and distance measured, body lean steady"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Pick up",
+   "owner": "hand",
+   "skill": "pick-up",
+   "does": "Fingers open until the hand is really there; close; feel all fingers.",
+   "check": [
+    {
+     "says": "thumb and both fingers carry load, and the load stays while lifting"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Back straight away, then turn",
+   "owner": "legs",
+   "skill": "walk",
+   "does": "First step back facing the rack, turn only when the part is clear of it.",
+   "check": [
+    {
+     "says": "load unchanged, distance to the rack grown"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Carry low",
+   "owner": "hand",
+   "skill": "pick-up",
+   "does": "Part below the camera's line of sight, face ahead and slightly down.",
+   "check": [
+    {
+     "says": "load steady; the racks stay in the picture"
+    }
+   ],
+   "fail": "stop",
+   "helps": [
+    "eyes"
+   ]
+  },
+  {
+   "name": "Stop, look, measure the part in the hand again",
+   "owner": "eyes",
+   "skill": "see",
+   "does": "It may have moved during the walk.",
+   "check": [
+    {
+     "says": "place of the part's foot and of the frame both seen in the same picture"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Line up outside, then move in on one straight line",
+   "owner": "arm",
+   "skill": "arm-motion",
+   "does": "",
+   "check": [
+    {
+     "says": "hand error under 1 cm and quiet before it goes down"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Set down",
+   "owner": "hand",
+   "skill": "set-down",
+   "does": "Down upright, feel the shelf, open, go straight back out, never sideways.",
+   "check": [
+    {
+     "says": "touch felt before opening; fingers read zero before leaving"
+    }
+   ],
+   "fail": "stop"
+  },
+  {
+   "name": "Look again before turning away",
+   "owner": "eyes",
+   "skill": "see",
+   "does": "",
+   "check": [
+    {
+     "says": "the part stands in its frame in a new picture, the hand is empty, nothing lies on the floor. Then the next part"
+    }
+   ],
+   "fail": "stop"
+  }
+ ]
+}

@@ -43,12 +43,14 @@ def _closed(w, folder, module, function, args, ok_when):
     from journey import body as JB
     from . import serve as S
     old, opened = JB.Body, set(JB.OPEN); JB.Body = S.Hands; JB.OPEN |= S.MORE; w.t0 = w.steps
-    try: err, trace = JB.drive(w, folder, "import %s\n%s.%s(bot, **%r)\n" % (module, module, function, args), wall=100)
+    said = "\nif r is False or isinstance(r, dict) and not r.get('ok', True): raise RuntimeError('I say it did not work: %s' % (r.get('why', '') if isinstance(r, dict) else ''))" if ok_when == "said" else ""      # skills whose own code answers
+    try: err, trace = JB.drive(w, folder, "import %s\nr = %s.%s(bot, **%r)%s\n" % (module, module, function, args, said), wall=100)
     finally: JB.Body = old; JB.OPEN.clear(); JB.OPEN |= opened; w.v[:] = 0
     w.__dict__.setdefault("skill_trace", []).append((module, trace))      # for the record of the errand
     if w.fell: raise RuntimeError("fell")
-    ok, why, felt = _holding(w) if ok_when == "holding" else (not err, "my code ran to its end", {})
-    if err: felt["code_stopped"] = err[-300:]
+    ok, why, felt = _holding(w) if ok_when in ("holding", "empty") else (not err, "my code ran to its end" if not err else "my code did not get to its end", {})
+    if ok_when == "empty": ok = not ok and not err
+    if err: felt["code_stopped"] = err[-300:]; why = next((l.split("RuntimeError: ")[1] for l in err.splitlines() if "I say it did not work" in l and "RuntimeError: " in l), why)
     return dict(ok=bool(ok), why=why, measured=felt)
 
 
@@ -58,7 +60,7 @@ def _try(job):
     os.makedirs(job["out"], exist_ok=True)
     try:
         same = lambda: P.body() == job["body"]; early = same()
-        with _orders(job["uses"]): r = dict(table=_table, room=_room)[job["kind"]](job)
+        with _orders(job["uses"]): r = dict(table=_table, room=_room, plan=_plan)[job["kind"]](job)
         if not (early and same()): r = r | dict(ok=False, why="THE RUN BROKE: somebody changed the body code while it ran", broke=True)      # nobody could say what was tested
     except Exception as x: r = dict(ok=False, why="THE RUN BROKE: %s: %s" % (type(x).__name__, str(x)[:300]), broke=True)
     r = dict(seconds=0., calls=[], fingerprint=None, broke=False) | r; json.dump(r, open(os.path.join(job["out"], "result.json"), "w"), indent=1); return r | dict(job=job)
@@ -82,6 +84,15 @@ def _room(job):
         Q = np.array(w.reel); j = S.Server.__new__(S.Server); j.w = w; gap = j.gap(w.target); between = try_go.wall(w, w.reel[-1]); blocked = bool(between and any(x in between.lower() for x in ("wall", "door")) and "refrigerator" not in between.lower()); ok = bool(r["ok"] and not w.fell and gap <= 1. and not blocked)
         way = float(np.hypot(*np.diff(Q[::5, :2], axis=0).T).sum()); np.savez_compressed(os.path.join(job["out"], "motion.npz"), q=Q, world=job["place"]); return dict(ok=ok, why="there" if ok else "I fell" if w.fell else "says it is there, but stands %.2f m away%s" % (gap, ", behind " + between if blocked else "") if r["ok"] else r["why"], seconds=round((end - w.t0) * .02, 1), calls=["go_to"], fingerprint=P.hashlib.sha1(Q.tobytes()).hexdigest()[:16], facts=dict(says=bool(r["ok"]), gap_m=gap, between=between, fell=bool(w.fell), way_m=round(way, 1)))
     finally: w.done()
+
+
+def _plan(job):
+    """a skill that was learned as a stage of a plan is tried inside that plan (homes/learn); place: bench:TASK:NUMBER"""
+    from .learn import play as PY, loop as LO
+    from .bench import scene as BS
+    t, n = BS.split(job["place"])
+    if BS.purpose(n) == "exam": raise PermissionError(job["place"] + " is an exam place")
+    r = PY.one(dict(plan=json.load(open(os.path.join(LO.PLANS, t + ".json")))["plan"], world=job["place"], shelf=None, versions={}, folders=job["uses"], noise=job["noise"], label=job["label"], out=job["out"], keep=False)); return dict(ok=r["ok"], why=r["why"], seconds=r["seconds"], calls=[], fingerprint=P.hashlib.sha1(json.dumps([r["marks"], r["facts"]], sort_keys=True, default=str).encode()).hexdigest()[:16], broke=r["broke"])
 
 
 def _lost(job, why): return dict(ok=False, why="THE RUN BROKE: " + why, broke=True, seconds=0., calls=[], fingerprint=None, job=job)
@@ -255,14 +266,15 @@ class Shelf:
 
     def _show(self, name, c): self._keep(name, "skill.json", c); open(self.at(name, "SKILL.md.new"), "w").write(page(c)); os.replace(self.at(name, "SKILL.md.new"), self.at(name, "SKILL.md"))
 
-    def places(self, name, n=None): k = self.card(name)["test"]; return [tuple(p) if isinstance(p, list) else (p, USUAL) for p in k.get("places") or (T.SET if k["kind"] == "table" else ROOMS)][:n]
+    def places(self, name, n=None): k = self.card(name)["test"]; return [tuple(p) if isinstance(p, list) else (p, USUAL) for p in k.get("places") or (T.SET if k["kind"] == "table" else ["bench:%s:%d" % (k["plan"], i) for i in range(1, 11)] if k["kind"] == "plan" else ROOMS)][:n]
 
     def fresh(self, name, n):
         """places for one comparison that nobody could practise on: other ones every time"""
         import numpy as np
         k = self.card(name)["test"]; b = self.book(name); g = np.random.default_rng([200, len(b["gates"])]); out = []
         while len(out) < n:
-            if k["kind"] == "table": out += [("%s-%d" % (t, g.integers(100, 1000)), USUAL) for t in g.permutation(T.PRACTICE)]
+            if k["kind"] == "plan": out += [("bench:%s:%d" % (k["plan"], i), USUAL) for i in g.choice(range(100, 1000), n, replace=False)]
+            elif k["kind"] == "table": out += [("%s-%d" % (t, g.integers(100, 1000)), USUAL) for t in g.permutation(T.PRACTICE)]
             else: out += [(p, int(g.integers(100, 100000))) for p, _ in self.places(name)]
         return out[:n]
 
@@ -361,7 +373,7 @@ class Shelf:
 
 
 def kind(r):
-    p = T.purpose(r["place"]); return p if p else "practice" if r["noise"] < 100 else "check"
+    p = T.purpose(r["place"]) if not r["place"].startswith("bench:") else "practice" if int(r["place"].split(":")[2]) < 100 else "check"; return p if p else "practice" if r["noise"] < 100 else "check"
 
 
 def page(c):

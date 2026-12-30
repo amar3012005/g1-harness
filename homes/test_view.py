@@ -17,6 +17,8 @@ try:
     for r in list(seen.values())[:3]:
         t = time.time(); s = json.loads(get("scene?run=" + r["id"])); a = time.time() - t; K = sorted({g["mesh"] for g in s["geoms"] if "mesh" in g}); b = get("mesh?run=" + r["id"], K); x = [g["tex"] for g in s["geoms"] if "tex" in g]; x and get("tex?run=%s&key=%s" % (r["id"], x[0])); t = time.time(); f = get("frames?run=%s&from=0" % r["id"]); n, w = struct.unpack("<2I", f[:8]); D = np.frombuffer(f[8:], "<f4").reshape(n, w); q = D[:, 12:].reshape(n, -1, 7)[..., 3:]
         say("%s: %d shapes (%.0f MB), ready in %.1f s, %d moments in %.2f s" % (r["world"][:60], len(K), len(b) / 1e6, a, n, time.time() - t), n > 5 and w == 12 + 7 * s["n"] and np.isfinite(D).all() and np.abs(np.linalg.norm(q, axis=-1) - 1).max() < 1e-3 and (np.diff(D[:, 0]) > 0).all())
+    f = os.path.join(S.DIR, "1_1_1"); nq = 3; T = [i * .04 for i in range(25)] + [61.8 + i * .04 for i in range(100)]; open(f + ".bin", "wb").write(b"".join(struct.pack("<7f", t, *[0.] * 6) for t in T)); json.dump(dict(kind="homes", world="none", label="test", nq=nq, started=0), open(f + ".json", "w"))
+    say("a run from a saved moment begins at that moment: %.1f s" % S.jump("1_1_1"), abs(S.jump("1_1_1") - 61.8) < .01); [os.remove(f + e) for e in (".bin", ".json")]; say("the page never slides over a jump", "t-end>1" in get("").decode())
     pid = subprocess.run(["pgrep", "-P", str(p.pid)], capture_output=True, text=True).stdout.split(); [os.kill(int(x), 9) for x in pid]; f = None
     for _ in range(4):
         try: f = get("frames?run=%s&from=0" % L[0]["id"]); break

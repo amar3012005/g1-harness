@@ -6,9 +6,14 @@
 ./g1 rewatch TASK [--round RUNFOLDER]       watch again, with the failures from practice
 ./g1 use TASK N                             go back to an earlier watching
 ./g1 go TASK|RUNFOLDER                      next step: takes the answers that are there, says what is still open
+./g1 learn "GOAL" [--task NAME] [--video NAME] [--dollars 5]    one goal in plain words: plan it, practise it, hand each fault to its part, prove it (homes/learn).
+                                              The same line again goes on where it stopped.  ./g1 learn alone lists what there is
+./g1 plan FILE|TASK [--task NAME]             check a plan, or turn an old TASK.md into one
+./g1 replay JOBFOLDER [--whole]               a part tries its changed skill from the moment before its stage
 ./g1 improve "set down"|"pick up" [--rooms N]    one round: test, hand out the failures
+./g1 rounds                                   rounds that are still open;  ./g1 giveup RUNFOLDER --why TEXT closes one without accepting anything
 ./g1 try JOBFOLDER [--rooms shock|65000,...]     an agent tries its changed skill on the robot (counted)
-   add --agents claude to watch, rewatch, go or improve to let command line agents fill the open jobs"""
+   add --agents claude to learn, watch, rewatch, go or improve to let command line agents fill the open jobs"""
 import os, sys, json, glob, argparse
 from . import ROOT, runner
 from .library import Library
@@ -33,6 +38,25 @@ def _round(d, agents):
     for r in C.finish(d): print("%s, %s %s: %s%s" % (r["owner"], r["skill"], r["version"] or "", "ACCEPTED" if r["accepted"] else "not accepted", " (%d of %d, was %d) %s" % (r["right"], r["of"], r["was"], "; ".join(r["why"])) if r["version"] else ": " + r["why"][0]))
 
 
+def _learn(a):
+    from homes.learn import loop as O
+    if not a.goal:
+        for n in sorted(os.listdir(O.HOME)) if os.path.isdir(O.HOME) else []:
+            f = os.path.join(O.HOME, n, "state.json")
+            if os.path.exists(f): s = json.load(open(f)); print("%-50s %-9s %d runs, %.2f of %.2f $%s" % (n, s["step"], len(s["runs"]), s["spent"], s["dollars"], "  " + str(s["stopped"])[:160] if s["stopped"] else ""))
+        return
+    d = O.start(a.goal, a.task, a.video, a.dollars, a.name); print("learning/" + os.path.relpath(d, O.HOME), flush=True); x = O.Learn(d, a.agents, say=lambda *t: print(*t, flush=True)).go(); print(x if x == "done" else "stopped: " + x)
+
+
+def _plan(a):
+    from homes.learn import plan as PL
+    if os.path.isdir(os.path.join(ROOT, "tasks", a.what)): p = PL.convert(a.what); print("\n".join(PL.lines(p))); return print("tasks/%s/plan.json. Its checks are words: a plan to read, the robot cannot run it yet" % a.what)
+    if not a.task: raise ValueError("say --task: a plan is checked against the world it is for")
+    from homes import shelf as SH
+    from homes.bench import scene as S
+    p = json.load(open(os.path.join(os.environ.get("G1_FROM", "."), a.what))); p = p.get("plan", p); E = PL.check(p, S.concrete("bench:%s:1" % a.task), {n: SH.SHELF.card(n) for n in SH.SHELF.names()}); print("\n".join("- " + e for e in E) if E else "a good plan:\n" + "\n".join(PL.lines(p)))
+
+
 def main(a=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest="c", required=True); s.add_parser("help"); s.add_parser("skills"); q = s.add_parser("history"); q.add_argument("skill")
     q = s.add_parser("rollback"); q.add_argument("skill"); q.add_argument("--to"); q.add_argument("--why", default=""); q.add_argument("--together", action="store_true")
@@ -41,9 +65,15 @@ def main(a=None):
     q = s.add_parser("rewatch"); q.add_argument("task"); q.add_argument("--round")
     q = s.add_parser("use"); q.add_argument("task"); q.add_argument("number", type=int); q = s.add_parser("go"); q.add_argument("what"); q = s.add_parser("improve"); q.add_argument("step"); q.add_argument("--rooms", type=int)
     q = s.add_parser("try"); q.add_argument("folder"); q.add_argument("--rooms")
-    for n in ("watch", "rewatch", "go", "improve"): s.choices[n].add_argument("--agents", choices=("desk", "claude"), default="desk")
+    q = s.add_parser("learn"); q.add_argument("goal", nargs="?"); q.add_argument("--task"); q.add_argument("--video"); q.add_argument("--dollars", type=float); q.add_argument("--name"); q = s.add_parser("plan"); q.add_argument("what"); q.add_argument("--task"); q = s.add_parser("replay"); q.add_argument("folder"); q.add_argument("--whole", action="store_true"); s.add_parser("rounds"); q = s.add_parser("giveup"); q.add_argument("folder"); q.add_argument("--why", required=True)
+    for n in ("learn", "watch", "rewatch", "go", "improve"): s.choices[n].add_argument("--agents", choices=("desk", "claude"), default="desk")
     a = p.parse_args(a); L = Library()
     if a.c == "help": print(__doc__)
+    elif a.c == "learn": _learn(a)
+    elif a.c == "plan": _plan(a)
+    elif a.c == "replay": from homes.learn import loop as O; print(O.replay(os.path.join(os.environ.get("G1_FROM", "."), a.folder), a.whole))
+    elif a.c == "rounds": from . import coordinator as C; print("\n".join(os.path.relpath(d, ROOT) for d in C.open_rounds()) or "no open round")
+    elif a.c == "giveup": from . import coordinator as C; [print("%s, %s: %s" % (r["owner"], r["skill"], r["why"][0])) for r in C.give_up(os.path.abspath(os.path.join(os.environ.get("G1_FROM", "."), a.folder)), a.why)]
     elif a.c == "skills":
         for n in L.names(): b = L.book(n); print("%-11s %-5s %s of %d%s  %s" % (n, b["owner"], b["stable"], len(b["versions"]), "  protected" if b["protected"] else "", b["about"]))
     elif a.c == "history":
